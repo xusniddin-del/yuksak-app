@@ -490,7 +490,10 @@ button{font-family:inherit;cursor:pointer;border:none}
     // Server 10 MB gacha fayl qabul qiladi (base64 bilan ~13 MB)
     if (blob.size > 9.5 * 1024 * 1024) throw new Error("Fayl juda katta (" + (blob.size / 1048576).toFixed(1) + " MB). Telegram ichida oylarni alohida yuklang yoki ilovani brauzerda oching");
     note("Fayl Telegram uchun tayyorlanmoqda…");
-    const r = await P.__ytUpload(name, await toData(blob));
+    // Ba'zi telefon brauzerlari fayl turini yo'qotadi ("data:;base64," yoki octet-stream) — turini o'zimiz yozamiz
+    const mime = /\.pdf$/i.test(name) ? "application/pdf" : /\.png$/i.test(name) ? "image/png" : "image/jpeg";
+    const raw = await toData(blob), b64 = raw.slice(raw.indexOf(",") + 1);
+    const r = await P.__ytUpload(name, "data:" + mime + ";base64," + b64);
     if (!r || !r.ok || !r.url) throw new Error((r && r.message) || "Fayl serverga yuklanmadi");
     P.__ytReady(r.url, name);
     return "Tayyor ✓ Tepadagi «Yuklab olish» tugmasini bosing";
@@ -547,7 +550,7 @@ button{font-family:inherit;cursor:pointer;border:none}
     // joriy oyda hali kam dars bo'lsa — o'tgan oyni ko'rsatamiz
     const last = ALL[ALL.length - 1];
     if (last && last.m === CUR_M && !last.rows.some(r => r.ok) && ALL.length > 1) cur = ALL[ALL.length - 2].m;
-    note((ALL.length ? `${ALL.length} oy · ${TODAY.split("-").reverse().join(".")} gacha` : "") + (viaServer() ? " · Telegram rejimi" : "") + " · v9");
+    note((ALL.length ? `${ALL.length} oy · ${TODAY.split("-").reverse().join(".")} gacha` : "") + (viaServer() ? " · Telegram rejimi" : "") + " · v10");
     render();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   })();
