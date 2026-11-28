@@ -28,7 +28,13 @@
   function fileToImage(file) {
     return new Promise(function (ok, bad) {
       var url = URL.createObjectURL(file), img = new Image();
-      img.onload = function () { ok(img); }; img.onerror = function () { bad(new Error("Rasmni o'qib bo'lmadi")); };
+      img.onload = function () { if (img.width && img.height) ok(img); else fallback(); };
+      img.onerror = fallback;
+      function fallback() {
+        // Ba'zi telefonlarda <img> ocholmaydi, lekin createImageBitmap ochadi
+        if (window.createImageBitmap) createImageBitmap(file).then(function (bm) { ok(bm); }, function () { bad(new Error("Rasmni o'qib bo'lmadi")); });
+        else bad(new Error("Rasmni o'qib bo'lmadi"));
+      }
       img.src = url;
     });
   }

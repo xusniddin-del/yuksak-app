@@ -1718,7 +1718,7 @@ const monCapOf = iso => capF(MON_L[(+String(iso || TODAY).slice(5, 7) || 1) - 1]
 const _mon = new Date(_now); _mon.setDate(_now.getDate() - ((_now.getDay() + 6) % 7));
 // ILOVA VERSIYASI — har yangilanishda shu raqam va version.json dagi "v" birga oshiriladi.
 // Telefondagi ilova version.json da kattaroq raqam ko'rsa — «Yangilash» tugmasi chiqadi.
-const APP_VER = 11;
+const APP_VER = 12;
 const DAYS = ["Du", "Se", "Ch", "Pa", "Ju", "Sh"].map((short, i) => { const d = new Date(_mon); d.setDate(_mon.getDate() + i); return { short, num: d.getDate(), date: _iso(d), mon: MON_L[d.getMonth()] }; });
 const dayLabel = iso => { const d = DAYS.find(y => y.date === iso); if (d) return `${d.num}-${d.mon}`; if (!iso || !/^\d{4}-/.test(iso)) return iso || ""; return `${+iso.slice(8, 10)}-${MON_L[+iso.slice(5, 7) - 1]}`; };
 const WD_FULL = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
@@ -2236,13 +2236,14 @@ class Component extends DCLogic {
   }
   async sendChatImage(f) {
     if (!f) return;
-    // Telegram ba'zan galereya rasmining turini bo'sh beradi — shuning uchun nomiga ham qaraymiz
-    const looksImg = /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif|gif|bmp)$/i.test(f.name || "") || !f.type;
-    if (!looksImg) { this.flash("Faqat rasm yuborish mumkin"); return; }
+    // APK va Telegram'da galereya rasmi ko'pincha turi va kengaytmasiz keladi ("image:12345", octet-stream).
+    // Shuning uchun turiga qaramaymiz — rasm sifatida ochib ko'ramiz, ochilsa yuboramiz.
     if (f.size > 15 * 1024 * 1024) { this.flash("Rasm 15 MB dan katta bo'lmasin"); return; }
     const caption = (this.state.chatText || "").trim();
     let data;
-    try { data = await window.YTImg.resize(f, 1280, 0.8); } catch (er) { this.flash("Bu rasmni ochib bo'lmadi. Boshqa rasm tanlang yoki skrinshot qilib yuboring"); return; }
+    try { data = await window.YTImg.resize(f, 1280, 0.8); }
+    catch (er) { this.flash(/hei[cf]/i.test((f.type || "") + (f.name || "")) ? "Bu rasm HEIC formatida — telefon uni ocholmadi. Rasmni skrinshot qilib yuboring" : `Bu faylni rasm sifatida ochib bo'lmadi (${f.type || "turi yo'q"}). Boshqa rasm tanlang`); return; }
+    if (!data || data.length < 200) { this.flash("Rasm bo'sh chiqdi. Boshqa rasm tanlang"); return; }
     data = "data:image/jpeg;base64," + data.slice(data.indexOf(",") + 1);   // har doim JPG bo'lib ketadi
     const pid = "p" + Date.now();
     const ch = this.state.chat || { msgs: [], members: [] };
@@ -2250,7 +2251,7 @@ class Component extends DCLogic {
     setTimeout(() => { const el = document.getElementById("chat-end"); if (el) el.scrollIntoView({ block: "end" }); }, 50);
     const r = await this.call("upload", { name: "chat-" + Date.now() + ".jpg", data });
     if (!r.ok || !r.url) {
-      this.flash(r.message || "Rasm yuklanmadi");
+      this.flash("Rasm yuklanmadi: " + (r.message || "server javob bermadi"));
       this.setState(st => ({ chat: { ...st.chat, msgs: st.chat.msgs.filter(m => m.id !== pid) }, chatText: caption }));
       return;
     }
@@ -3162,12 +3163,13 @@ class Component extends DCLogic {
       onFile: async e => {
         const f = e.target.files && e.target.files[0]; e.target.value = "";
         if (!f) return;
-        const isImg = /^image\//.test(f.type), isPdf = f.type === "application/pdf" || /\.pdf$/i.test(f.name);
-        if (!isImg && !isPdf) { this.flash("Faqat rasm yoki PDF yuborish mumkin"); return; }
+        const isPdf = f.type === "application/pdf" || /\.pdf$/i.test(f.name || ""), isImg = !isPdf;   // PDF bo'lmasa — rasm deb ochib ko'ramiz
         if (f.size > 10 * 1024 * 1024) { this.flash("Fayl 10 MB dan katta bo'lmasin"); return; }
         this.setState({ upTask: t.id }); this.flash("Yuklanmoqda…");
         try {
-          const data = isImg ? await window.YTImg.resize(f, 1600, 0.82) : await window.YTImg.toBase64(f);
+          let data;
+          if (isImg) { try { data = await window.YTImg.resize(f, 1600, 0.82); } catch (e2) { this.flash("Faqat rasm yoki PDF yuborish mumkin"); return; } data = "data:image/jpeg;base64," + data.slice(data.indexOf(",") + 1); }
+          else data = await window.YTImg.toBase64(f);
           const r = await this.call("upload", { name: isImg ? (f.name || "rasm").replace(/\.\w+$/, "") + ".jpg" : f.name, data: isPdf ? data.replace(/^data:[^;]*;/, "data:application/pdf;") : data });
           if (!r.ok) { this.flash(r.message || "Yuklanmadi"); return; }
           submitHw(t, r.url, { thumb: r.thumb || "", mime: r.mime, fname: f.name });
