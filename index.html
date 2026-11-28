@@ -7,7 +7,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="config.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#2f6fe0">
+<meta name="theme-color" content="#17202c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -42,7 +42,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 </helmet>
 <div style="height:100dvh;display:flex;justify-content:center;background:#10151f">
 <div style="width:100%;max-width:560px;height:100dvh;flex-shrink:0;overflow:hidden;position:relative;display:flex;flex-direction:column;background:{{ bg }};transition:background 0.4s">
-    <div style="position:absolute;top:-120px;right:-80px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,0.18);filter:blur(60px);pointer-events:none"></div>
+    <div style="position:absolute;top:-120px;right:-80px;width:300px;height:300px;border-radius:50%;background:rgba(90,169,242,0.10);filter:blur(60px);pointer-events:none"></div>
     <div style="height:max(env(safe-area-inset-top), 6px);flex-shrink:0"></div>
 
     <div style="height:56px;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;padding:0 12px;flex-shrink:0;position:relative">
@@ -78,11 +78,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             </button>
           </sc-if>
           <button onClick="{{ openOyq }}" style="background:linear-gradient(135deg,#ffc94a 0%,#ff9f1a 100%);border-radius:20px;padding:14px;display:flex;gap:12px;align-items:center;color:#fff;text-align:left;box-shadow:0 10px 24px rgba(255,150,20,0.32)">
-            <span style="width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,0.28);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ph-fill ph-trophy" style="font-size:24px"></i></span>
+            <span style="width:44px;height:44px;border-radius:14px;background:#2c3747;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ph-fill ph-trophy" style="font-size:24px"></i></span>
             <div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:16px;font-weight:800">Oy o'quvchisi · Davomat</span><span style="font-size:12px;opacity:0.95">Eng yaxshi o'quvchi plakati va oylik davomat PDF</span></div>
             <i class="ph-bold ph-caret-right"></i>
           </button>
-          <button onClick="{{ v3.openChats }}" style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:20px;padding:14px;display:flex;gap:12px;align-items:center;color:#fff;text-align:left">
+          <button onClick="{{ v3.openChats }}" style="background:#222c3a;border:1px solid #2c3747;border-radius:20px;padding:14px;display:flex;gap:12px;align-items:center;color:#fff;text-align:left">
             <span style="width:44px;height:44px;border-radius:14px;background:linear-gradient(180deg,#4fb0ff,#1f7fea);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ph-fill ph-chats-circle" style="font-size:24px"></i></span>
             <div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:16px;font-weight:800">Guruh chatlari</span><span style="font-size:12px;opacity:0.9">O'quvchilar bilan yozishish · kim online</span></div>
             <i class="ph-bold ph-caret-right"></i>
@@ -104,7 +104,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           <sc-if value="{{ hasRest }}" hint-placeholder-val="{{ true }}">
             <span style="font-size:20px;font-weight:800;padding:6px 4px 0">Bugun yana</span>
             <sc-for list="{{ restToday }}" as="l" hint-placeholder-count="1">
-              <button onClick="{{ l.openGroup }}" style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:12px 14px;display:flex;gap:12px;align-items:center;color:#fff;text-align:left">
+              <button onClick="{{ l.openGroup }}" style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:12px 14px;display:flex;gap:12px;align-items:center;color:#fff;text-align:left">
                 <span style="{{ l.iconWrap }}"><i class="{{ l.icon }}" style="font-size:20px"></i></span>
                 <div style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1">
                   <span style="font-size:15px;font-weight:700">{{ l.group }}</span>
@@ -121,7 +121,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           </div>
           <div ref="{{ railRef }}" style="display:flex;gap:10px;overflow-x:auto;margin:0 -14px;padding:0 14px;scroll-snap-type:x mandatory;scroll-padding:0 14px;cursor:grab;user-select:none;touch-action:pan-x pan-y;overscroll-behavior-x:contain">
             <sc-for list="{{ groupCards }}" as="g" hint-placeholder-count="3">
-              <button onClick="{{ g.open }}" style="scroll-snap-align:start;flex:0 0 150px;background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:14px;color:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left">
+              <button onClick="{{ g.open }}" style="scroll-snap-align:start;flex:0 0 150px;background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:14px;color:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left">
                 <span style="{{ g.iconWrap }}"><i class="{{ g.icon }}" style="font-size:20px"></i></span>
                 <span style="font-size:14px;font-weight:700;line-height:1.2">{{ g.name }}</span>
                 <span style="font-size:12px;opacity:0.8">{{ g.count }} o'quvchi · {{ g.daysLabel }}</span>
@@ -129,7 +129,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             </sc-for>
           </div>
 
-          <button onClick="{{ goHw }}" style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;color:#fff;text-align:left">
+          <button onClick="{{ goHw }}" style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;color:#fff;text-align:left">
             <span style="width:42px;height:42px;border-radius:50%;background:linear-gradient(180deg,#ff6fae,#e8337f);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ph-fill ph-check-square" style="font-size:20px"></i></span>
             <div style="display:flex;flex-direction:column;flex:1">
               <span style="font-size:15px;font-weight:700">{{ pendingHw }} ta vazifa tekshirilmagan</span>
@@ -144,7 +144,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         <div style="display:flex;flex-direction:column;gap:12px">
           <button onClick="{{ openNewGroup }}" style="height:50px;border-radius:16px;background:#fff;color:#1f5fae;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px rgba(0,0,0,0.12)"><i class="ph-bold ph-plus"></i>Yangi guruh yaratish</button>
           <sc-for list="{{ groupCards }}" as="g" hint-placeholder-count="4">
-            <button onClick="{{ g.open }}" style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:12px;color:#fff;text-align:left">
+            <button onClick="{{ g.open }}" style="background:#222c3a;border:1px solid #2c3747;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:12px;color:#fff;text-align:left">
               <div style="display:flex;gap:12px;align-items:center;width:100%">
                 <span style="{{ g.iconWrapLg }}"><i class="{{ g.icon }}" style="font-size:24px"></i></span>
                 <div style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1">
@@ -189,7 +189,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             <span style="{{ grp.iconWrapXl }}"><i class="{{ grp.icon }}" style="font-size:36px"></i></span>
           </div>
 <sc-if value="{{ v2.isDir }}" hint-placeholder-val="{{ false }}">
-            <label style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:10px 14px;display:flex;align-items:center;gap:10px">
+            <label style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:10px 14px;display:flex;align-items:center;gap:10px">
               <i class="ph-fill ph-chalkboard-teacher" style="font-size:20px"></i><span style="font-size:13px;opacity:0.9">Ustoz</span>
               <select value="{{ v2.grpTeacher }}" onChange="{{ v2.onGrpTeacher }}" style="flex:1;min-width:0;height:36px;border-radius:10px;border:none;background:rgba(255,255,255,0.92);color:#14202e;font:inherit;font-size:14px;font-weight:700;padding:0 8px">
                 <sc-for list="{{ v2.teacherOpts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.l }}</option></sc-for>
@@ -202,7 +202,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             <button onClick="{{ grp.schedule }}" style="background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.3);border-radius:16px;height:66px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px"><i class="ph-fill ph-calendar-dots" style="font-size:22px"></i><span style="font-size:12px;font-weight:600">Jadval</span></button>
             <button onClick="{{ grp.hw }}" style="background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.3);border-radius:16px;height:66px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px"><i class="ph-fill ph-check-square" style="font-size:22px"></i><span style="font-size:12px;font-weight:600">Vazifalar</span></button>
           </div>
-          <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:2px 14px">
+          <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:2px 14px">
             <sc-for list="{{ grp.rows }}" as="r" hint-placeholder-count="5">
               <div style="{{ r.style }}"><span style="opacity:0.8">{{ r.label }}</span><span style="font-weight:700;text-align:right">{{ r.value }}</span></div>
             </sc-for>
@@ -212,7 +212,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             <button onClick="{{ grp.add }}" style="background:#fff;color:#1f5fae;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px"><i class="ph-bold ph-user-plus"></i>Qo'shish</button>
           </div>
           <sc-for list="{{ grp.members }}" as="s" hint-placeholder-count="4">
-            <button onClick="{{ s.open }}" style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.26);border-radius:16px;padding:10px 12px;display:flex;gap:12px;align-items:center;color:#fff;text-align:left">
+            <button onClick="{{ s.open }}" style="background:#222c3a;border:1px solid rgba(255,255,255,0.26);border-radius:16px;padding:10px 12px;display:flex;gap:12px;align-items:center;color:#fff;text-align:left">
               <div style="{{ s.avatarStyle }}">{{ s.initials }}</div>
               <div style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1">
                 <span style="font-size:15px;font-weight:700">{{ s.name }}</span>
@@ -269,7 +269,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           <sc-for list="{{ TE.sections }}" as="sec" hint-placeholder-count="3">
             <div style="display:flex;flex-direction:column;gap:8px">
               <span style="font-size:17px;font-weight:800;padding:0 4px">{{ sec.title }}</span>
-              <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:4px 14px">
+              <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:4px 14px">
                 <sc-for list="{{ sec.fields }}" as="f" hint-placeholder-count="3">
                   <label style="{{ f.rowStyle }}">
                     <span style="font-size:12px;opacity:0.85">{{ f.label }}</span>
@@ -286,7 +286,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           </sc-for>
           <div style="display:flex;flex-direction:column;gap:8px">
             <span style="font-size:17px;font-weight:800;padding:0 4px">Parolni o'zgartirish</span>
-            <div style="background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:4px 14px">
+            <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:4px 14px">
               <sc-for list="{{ TE.pwFields }}" as="p" hint-placeholder-count="3">
                 <div style="{{ p.rowStyle }}">
                   <label style="display:flex;flex-direction:column;gap:3px;flex:1;min-width:0">
@@ -294,7 +294,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                     <input type="{{ p.type }}" inputMode="numeric" maxLength="4" placeholder="••••" value="{{ p.value }}" onChange="{{ p.onChange }}" disabled="{{ p.disabled }}" style="{{ p.inputStyle }}">
                   </label>
                   <sc-if value="{{ p.hasCheck }}" hint-placeholder-val="{{ false }}"><i class="{{ p.checkIcon }}" style="{{ p.checkStyle }}"></i></sc-if>
-                  <button onClick="{{ p.toggle }}" aria-label="Parolni ko'rsatish" style="width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,0.16);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="{{ p.eyeIcon }}" style="font-size:20px"></i></button>
+                  <button onClick="{{ p.toggle }}" aria-label="Parolni ko'rsatish" style="width:40px;height:40px;border-radius:12px;background:#222c3a;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="{{ p.eyeIcon }}" style="font-size:20px"></i></button>
                 </div>
               </sc-for>
             </div>
@@ -312,7 +312,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           </div>
           <sc-if value="{{ login.isRole }}" hint-placeholder-val="{{ true }}">
             <sc-for list="{{ login.roles }}" as="r" hint-placeholder-count="3">
-              <button onClick="{{ r.pick }}" style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.3);border-radius:20px;padding:14px;display:flex;gap:14px;align-items:center;color:#fff;text-align:left">
+              <button onClick="{{ r.pick }}" style="background:#222c3a;border:1px solid rgba(255,255,255,0.3);border-radius:20px;padding:14px;display:flex;gap:14px;align-items:center;color:#fff;text-align:left">
                 <span style="{{ r.iconWrap }}"><i class="{{ r.icon }}" style="font-size:26px"></i></span>
                 <div style="display:flex;flex-direction:column;gap:2px;flex:1;min-width:0">
                   <span style="font-size:18px;font-weight:800">{{ r.title }}</span>
@@ -325,7 +325,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           </sc-if>
           <sc-if value="{{ login.isPin }}" hint-placeholder-val="{{ false }}">
             <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
-              <div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);border-radius:16px;padding:8px 14px 8px 8px">
+              <div style="display:flex;align-items:center;gap:10px;background:#222c3a;border:1px solid #2c3747;border-radius:16px;padding:8px 14px 8px 8px">
                 <span style="{{ login.roleIcon }}"><i class="{{ login.icon }}" style="font-size:18px"></i></span>
                 <div style="display:flex;flex-direction:column"><span style="font-size:14px;font-weight:800">{{ login.title }}</span><span style="font-size:11px;opacity:0.9">{{ login.sub }}</span></div>
               </div>
@@ -372,13 +372,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           </button>
           <button onClick="{{ v2.qr.toggle }}" style="align-self:center;background:transparent;color:#fff;font-size:12px;font-weight:600;opacity:0.9;text-decoration:underline;margin-top:-6px">Kodni qo'lda kiritish</button>
           <sc-if value="{{ v2.qr.manual }}" hint-placeholder-val="{{ false }}">
-            <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:12px;display:flex;gap:8px">
+            <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:12px;display:flex;gap:8px">
               <input inputMode="numeric" placeholder="______" value="{{ v2.qr.code }}" onChange="{{ v2.qr.onCode }}" style="flex:1;min-width:0;height:46px;border-radius:12px;border:none;background:rgba(255,255,255,0.95);color:#14202e;font:inherit;font-size:22px;font-weight:800;letter-spacing:6px;text-align:center;outline:none">
               <button onClick="{{ v2.qr.send }}" style="height:46px;padding:0 16px;border-radius:12px;background:#fff;color:#1f7a45;font-size:14px;font-weight:800">Yuborish</button>
             </div>
           </sc-if>
           <sc-if value="{{ me.hasNext }}" hint-placeholder-val="{{ true }}">
-            <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center">
+            <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center">
               <span style="{{ me.groupIcon }}"><i class="{{ me.icon }}" style="font-size:20px"></i></span>
               <div style="display:flex;flex-direction:column;flex:1;min-width:0">
                 <span style="font-size:12px;opacity:0.9">Keyingi dars</span>
@@ -390,20 +390,20 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           <span style="font-size:20px;font-weight:800;padding:6px 4px 0">Bugungi natija</span>
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
             <sc-for list="{{ me.today }}" as="t" hint-placeholder-count="3">
-              <div style="background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.28);border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center">
+              <div style="background:rgba(255,255,255,0.18);border:1px solid #2c3747;border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center">
                 <span style="font-size:18px;font-weight:800">{{ t.v }}</span><span style="font-size:11px;opacity:0.9">{{ t.l }}</span>
               </div>
             </sc-for>
           </div>
           <span style="font-size:20px;font-weight:800;padding:6px 4px 0">Oxirgi baholarim</span>
-          <div style="background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:12px;display:flex;align-items:flex-end;gap:4px;height:70px">
+          <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:12px;display:flex;align-items:flex-end;gap:4px;height:70px">
             <sc-for list="{{ me.grades }}" as="g" hint-placeholder-count="10">
               <div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px"><span style="font-size:10px;font-weight:800">{{ g.n }}</span><div style="{{ g.barStyle }}"></div></div>
             </sc-for>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-            <div style="background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);border-radius:16px;padding:12px;display:flex;flex-direction:column"><span style="font-size:11px;opacity:0.9">Davomatim</span><span style="font-size:22px;font-weight:800">{{ me.attPct }}</span></div>
-            <div style="background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);border-radius:16px;padding:12px;display:flex;flex-direction:column"><span style="font-size:11px;opacity:0.9">O'rtacha baho</span><span style="font-size:22px;font-weight:800">{{ me.avg }}</span></div>
+            <div style="background:#222c3a;border:1px solid #2c3747;border-radius:16px;padding:12px;display:flex;flex-direction:column"><span style="font-size:11px;opacity:0.9">Davomatim</span><span style="font-size:22px;font-weight:800">{{ me.attPct }}</span></div>
+            <div style="background:#222c3a;border:1px solid #2c3747;border-radius:16px;padding:12px;display:flex;flex-direction:column"><span style="font-size:11px;opacity:0.9">O'rtacha baho</span><span style="font-size:22px;font-weight:800">{{ me.avg }}</span></div>
           </div>
         </div>
       </sc-if>
@@ -411,7 +411,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <sc-if value="{{ is.s_hw }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:12px">
           <sc-for list="{{ me.tasks }}" as="t" hint-placeholder-count="3">
-            <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px">
+            <div style="background:#222c3a;border:1px solid #2c3747;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px">
               <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
                 <span style="font-size:15px;font-weight:700;line-height:1.3">{{ t.title }}</span>
                 <span style="{{ t.tagStyle }}">{{ t.statusLabel }}</span>
@@ -419,7 +419,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
               <span style="font-size:12px;opacity:0.9">Muddat: {{ t.due }}{{ t.gradeSuffix }}</span>
               <sc-if value="{{ t.canSubmit }}" hint-placeholder-val="{{ true }}">
                 <div style="display:flex;gap:6px">
-                  <input placeholder="GitHub / Figma havola yoki fayl nomi" value="{{ t.link }}" onChange="{{ t.onLink }}" style="flex:1;min-width:0;height:40px;border-radius:12px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.28);color:#fff;font:inherit;font-size:13px;padding:0 12px;outline:none">
+                  <input placeholder="GitHub / Figma havola yoki fayl nomi" value="{{ t.link }}" onChange="{{ t.onLink }}" style="flex:1;min-width:0;height:40px;border-radius:12px;background:rgba(255,255,255,0.14);border:1px solid #2c3747;color:#fff;font:inherit;font-size:13px;padding:0 12px;outline:none">
                   <button onClick="{{ t.submit }}" style="height:40px;padding:0 14px;border-radius:12px;background:#fff;color:#1f5fae;font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px"><i class="ph-bold ph-upload-simple"></i>Topshirish</button>
                 </div>
                 <label style="height:42px;border-radius:12px;background:rgba(255,255,255,0.92);color:#1f7a45;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer">
@@ -441,7 +441,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
               <span style="display:flex;align-items:center;gap:4px;font-size:15px;font-weight:800"><i class="ph-fill ph-coins" style="color:#ffd66b"></i>{{ b.coins }}</span>
             </div>
           </sc-for>
-          <div style="background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;margin-top:6px">
+          <div style="background:#222c3a;border:1px solid #2c3747;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;margin-top:6px">
             <span style="font-size:14px;font-weight:800">Coin qanday yig'iladi</span>
             <span style="font-size:12px;line-height:1.5;opacity:0.95">Darsga kelish +1 · Faol ishtirok +1 · Vazifa +1 · Do'stni olib kelish +50 · Reklama (50 kishi) +30</span>
           </div>
@@ -457,7 +457,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
               <span style="font-size:12px;opacity:0.9">{{ me.group }} · ustoz {{ T.name }}</span>
             </div>
           </div>
-          <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:4px">
+          <div style="background:#222c3a;border:1px solid #2c3747;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:4px">
             <span style="font-size:13px;font-weight:800;color:#d8ecff">Bugungi hisobot · {{ L.dnum }}</span>
             <sc-for list="{{ me.dailyLines }}" as="ln" hint-placeholder-count="4">
               <div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.14);font-size:14px"><span style="opacity:0.9">{{ ln.k }}</span><span style="font-weight:700;text-align:right">{{ ln.v }}</span></div>
@@ -472,13 +472,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           </sc-if>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
             <sc-for list="{{ me.kpis }}" as="k" hint-placeholder-count="4">
-              <div style="background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:2px">
+              <div style="background:#222c3a;border:1px solid #2c3747;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:2px">
                 <span style="font-size:11px;opacity:0.9">{{ k.l }}</span><span style="font-size:22px;font-weight:800">{{ k.v }}</span><span style="font-size:11px;opacity:0.85">{{ k.s }}</span>
               </div>
             </sc-for>
           </div>
           <span style="font-size:20px;font-weight:800;padding:6px 4px 0">Haftalik davomat</span>
-          <div style="background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:12px;display:flex;align-items:flex-end;gap:4px;height:90px">
+          <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:12px;display:flex;align-items:flex-end;gap:4px;height:90px">
             <sc-for list="{{ me.weeks }}" as="w" hint-placeholder-count="8">
               <div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px"><span style="font-size:9px;font-weight:700">{{ w.pct }}</span><div style="{{ w.barStyle }}"></div></div>
             </sc-for>
@@ -513,7 +513,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             <button onClick="{{ me.openReceipt }}" style="height:48px;border-radius:16px;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.35);color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px"><i class="ph-fill ph-receipt" style="font-size:20px"></i>Oxirgi chekni ko'rish</button>
           </sc-if>
           <span style="font-size:20px;font-weight:800;padding:6px 4px 0">To'lovlar tarixi</span>
-          <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:2px 14px">
+          <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:2px 14px">
             <sc-for list="{{ me.history }}" as="p" hint-placeholder-count="3">
               <div style="{{ p.rowStyle }}">
                 <div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:14px;font-weight:700">{{ p.month }} · {{ p.amountLabel }}</span><span style="font-size:12px;opacity:0.85">{{ p.dateLabel }} · {{ p.method }} · {{ p.status }}</span></div>
@@ -529,7 +529,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <sc-if value="{{ is.p_msgs }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:10px">
           <sc-for list="{{ me.msgs }}" as="m" hint-placeholder-count="4">
-            <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start">
+            <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start">
               <span style="{{ m.iconWrap }}"><i class="{{ m.icon }}" style="font-size:18px"></i></span>
               <div style="display:flex;flex-direction:column;gap:3px;flex:1;min-width:0">
                 <div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:14px;font-weight:800">{{ m.title }}</span><span style="font-size:11px;opacity:0.8;white-space:nowrap">{{ m.time }}</span></div>
@@ -542,7 +542,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
       <sc-if value="{{ is.bot }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:12px">
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.26);border-radius:16px;padding:5px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#222c3a;border:1px solid rgba(255,255,255,0.26);border-radius:16px;padding:5px">
             <sc-for list="{{ bot.recipients }}" as="r" hint-placeholder-count="2">
               <button onClick="{{ r.pick }}" style="{{ r.style }}">{{ r.label }}</button>
             </sc-for>
@@ -612,12 +612,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           <button onClick="{{ bot.sendTest }}" style="height:46px;border-radius:14px;background:#fff;color:#1f5fae;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px"><i class="ph-fill ph-paper-plane-tilt" style="font-size:18px"></i>Hozir sinov xabarini yuborish</button>
 
           <span style="font-size:17px;font-weight:800;padding:6px 4px 0">Yuborish qoidalari</span>
-          <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:2px 14px">
+          <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:2px 14px">
             <sc-for list="{{ bot.rules }}" as="r" hint-placeholder-count="5">
               <div style="{{ r.style }}"><span style="opacity:0.9">{{ r.label }}</span><span style="font-weight:700;text-align:right">{{ r.value }}</span></div>
             </sc-for>
           </div>
-          <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:2px 14px">
+          <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:2px 14px">
             <sc-for list="{{ bot.toggles }}" as="t" hint-placeholder-count="5">
               <div style="{{ t.rowStyle }}">
                 <span style="font-size:14px">{{ t.label }}</span>
@@ -649,7 +649,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
             <sc-for list="{{ rep.kpis }}" as="k" hint-placeholder-count="6">
-              <div style="background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:2px">
+              <div style="background:#222c3a;border:1px solid #2c3747;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:2px">
                 <span style="font-size:11px;opacity:0.9">{{ k.label }}</span>
                 <span style="font-size:22px;font-weight:800;line-height:1.1">{{ k.value }}</span>
                 <span style="font-size:11px;opacity:0.85">{{ k.sub }}</span>
@@ -658,14 +658,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           </div>
 
           <span style="font-size:17px;font-weight:800;padding:4px 4px 0">Prognoz</span>
-          <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:2px 14px">
+          <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:2px 14px">
             <sc-for list="{{ rep.forecast }}" as="r" hint-placeholder-count="4">
               <div style="{{ r.style }}"><span style="opacity:0.9">{{ r.label }}</span><span style="font-weight:800;text-align:right">{{ r.value }}</span></div>
             </sc-for>
           </div>
 
           <span style="font-size:17px;font-weight:800;padding:4px 4px 0">Haftalik davomat</span>
-          <div style="background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:14px 12px 10px;display:flex;flex-direction:column;gap:6px">
+          <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:14px 12px 10px;display:flex;flex-direction:column;gap:6px">
             <div style="display:flex;align-items:flex-end;gap:4px;height:90px">
               <sc-for list="{{ rep.weeks }}" as="w" hint-placeholder-count="9">
                 <div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px">
@@ -682,7 +682,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           </div>
 
           <span style="font-size:17px;font-weight:800;padding:4px 4px 0">Oxirgi baholar</span>
-          <div style="background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:12px;display:flex;align-items:flex-end;gap:4px;height:70px">
+          <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:12px;display:flex;align-items:flex-end;gap:4px;height:70px">
             <sc-for list="{{ rep.grades }}" as="g" hint-placeholder-count="12">
               <div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px">
                 <span style="font-size:10px;font-weight:800">{{ g.n }}</span>
@@ -692,7 +692,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           </div>
 
           <span style="font-size:17px;font-weight:800;padding:4px 4px 0">To'lovlar</span>
-          <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:2px 14px">
+          <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:2px 14px">
             <sc-for list="{{ rep.payments }}" as="p" hint-placeholder-count="3">
               <div style="{{ p.rowStyle }}">
                 <div style="display:flex;flex-direction:column;flex:1;min-width:0">
@@ -707,7 +707,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           <span style="font-size:17px;font-weight:800;padding:4px 4px 0">Faktlar</span>
           <div style="display:flex;flex-direction:column;gap:6px">
             <sc-for list="{{ rep.facts }}" as="f" hint-placeholder-count="4">
-              <div style="background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.26);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.4">
+              <div style="background:#222c3a;border:1px solid rgba(255,255,255,0.26);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.4">
                 <span style="{{ f.dot }}"></span><span>{{ f.text }}</span>
               </div>
             </sc-for>
@@ -731,7 +731,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
               <span style="font-size:12px;opacity:0.9">{{ pay.modeLabel }} · qoldi {{ pay.remaining }} so'm</span>
             </div>
           </div>
-          <div style="background:rgba(255,255,255,0.18);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.3);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px;align-items:center">
+          <div style="background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.3);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px;align-items:center">
             <span style="font-size:13px;opacity:0.9">To'lov summasi</span>
             <div style="display:flex;align-items:baseline;gap:6px;justify-content:center;width:100%">
               <input value="{{ pay.amount }}" onChange="{{ pay.onAmount }}" inputMode="numeric" placeholder="0" style="background:transparent;border:none;color:#fff;font:inherit;font-size:40px;font-weight:800;padding:0;outline:none;width:220px;text-align:right;letter-spacing:-0.02em">
@@ -753,7 +753,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             </sc-for>
           </div>
           <span style="font-size:13px;opacity:0.95;padding:0 4px;line-height:1.4">{{ pay.methodHint }}</span>
-          <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:4px 14px">
+          <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:4px 14px">
             <label style="display:flex;flex-direction:column;gap:3px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.18)">
               <span style="font-size:12px;opacity:0.85">Sana</span>
               <input type="date" value="{{ pay.date }}" onChange="{{ pay.onDate }}" style="background:transparent;border:none;color:#fff;font:inherit;font-size:16px;font-weight:600;padding:0;outline:none;width:100%;color-scheme:dark">
@@ -779,7 +779,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             <span style="{{ ng.preview }}"><i class="{{ ng.icon }}" style="font-size:34px"></i></span>
           </div>
           <sc-if value="{{ v2.isDir }}" hint-placeholder-val="{{ false }}">
-            <label style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:10px 14px;display:flex;align-items:center;gap:10px">
+            <label style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:10px 14px;display:flex;align-items:center;gap:10px">
               <i class="ph-fill ph-chalkboard-teacher" style="font-size:20px"></i><span style="font-size:13px;opacity:0.9">Ustoz</span>
               <select value="{{ v2.ngTeacher }}" onChange="{{ v2.onNgTeacher }}" style="flex:1;min-width:0;height:36px;border-radius:10px;border:none;background:rgba(255,255,255,0.92);color:#14202e;font:inherit;font-size:14px;font-weight:700;padding:0 8px">
                 <sc-for list="{{ v2.teacherOpts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.l }}</option></sc-for>
@@ -787,7 +787,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             </label>
           </sc-if>
           
-          <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:4px 14px">
+          <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:4px 14px">
             <label style="display:flex;flex-direction:column;gap:3px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.18)">
               <span style="font-size:12px;opacity:0.85">Guruh nomi</span>
               <input placeholder="Masalan: Frontend React #2" value="{{ ng.name }}" onChange="{{ ng.onName }}" style="background:transparent;border:none;color:#fff;font:inherit;font-size:16px;font-weight:600;padding:0;outline:none;width:100%">
@@ -807,13 +807,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           </div>
           <div style="display:flex;flex-direction:column;gap:8px">
             <span style="font-size:13px;font-weight:700;padding:0 4px">Dars kunlari</span>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.26);border-radius:16px;padding:5px">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#222c3a;border:1px solid rgba(255,255,255,0.26);border-radius:16px;padding:5px">
               <sc-for list="{{ ng.dayOpts }}" as="d" hint-placeholder-count="2">
                 <button onClick="{{ d.pick }}" style="{{ d.style }}">{{ d.label }}</button>
               </sc-for>
             </div>
           </div>
-          <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:4px 14px">
+          <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:4px 14px">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;border-bottom:1px solid rgba(255,255,255,0.18)">
               <label style="display:flex;flex-direction:column;gap:3px;padding:10px 0">
                 <span style="font-size:12px;opacity:0.85">Boshlanish vaqti</span>
@@ -848,7 +848,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           </div>
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
             <sc-for list="{{ stu.stats }}" as="st" hint-placeholder-count="3">
-              <div style="background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.28);border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:2px">
+              <div style="background:rgba(255,255,255,0.18);border:1px solid #2c3747;border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:2px">
                 <span style="font-size:20px;font-weight:800">{{ st.value }}</span>
                 <span style="font-size:11px;opacity:0.85">{{ st.label }}</span>
               </div>
@@ -856,12 +856,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           </div>
           <div style="display:flex;flex-direction:column;gap:8px">
             <span style="font-size:17px;font-weight:800;padding:4px 4px 0">To'lov · {{ L.mon }}</span>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.26);border-radius:16px;padding:5px">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#222c3a;border:1px solid rgba(255,255,255,0.26);border-radius:16px;padding:5px">
               <sc-for list="{{ stu.payModes }}" as="m" hint-placeholder-count="2">
                 <button onClick="{{ m.pick }}" style="{{ m.style }}">{{ m.label }}</button>
               </sc-for>
             </div>
-            <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px">
+            <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px">
               <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px">
                 <div style="display:flex;flex-direction:column;gap:2px">
                   <span style="font-size:12px;opacity:0.85">To'lashi kerak</span>
@@ -897,7 +897,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
               </sc-if>
             </div>
             <span style="font-size:13px;font-weight:700;padding:4px 4px 0">Imtiyoz</span>
-            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.26);border-radius:16px;padding:5px">
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#222c3a;border:1px solid rgba(255,255,255,0.26);border-radius:16px;padding:5px">
               <sc-for list="{{ stu.benefitTypes }}" as="b" hint-placeholder-count="3">
                 <button onClick="{{ b.pick }}" style="{{ b.style }}">{{ b.label }}</button>
               </sc-for>
@@ -910,7 +910,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
               </div>
             </sc-if>
             <sc-if value="{{ stu.hasPayments }}" hint-placeholder-val="{{ false }}">
-              <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:2px 14px">
+              <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:2px 14px">
                 <sc-for list="{{ stu.payments }}" as="p" hint-placeholder-count="1">
                   <div style="{{ p.rowStyle }}">
                     <span style="{{ p.iconWrap }}"><i class="{{ p.icon }}" style="font-size:16px"></i></span>
@@ -927,7 +927,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           <sc-for list="{{ stu.sections }}" as="sec" hint-placeholder-count="3">
             <div style="display:flex;flex-direction:column;gap:8px">
               <span style="font-size:17px;font-weight:800;padding:4px 4px 0">{{ sec.title }}</span>
-              <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:2px 14px">
+              <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:2px 14px">
                 <sc-for list="{{ sec.rows }}" as="r" hint-placeholder-count="3">
                   <div style="{{ r.style }}"><span style="opacity:0.8">{{ r.label }}</span><span style="font-weight:700;text-align:right">{{ r.value }}</span></div>
                 </sc-for>
@@ -937,7 +937,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           <div style="display:flex;flex-direction:column;gap:8px">
             <span style="font-size:17px;font-weight:800;padding:4px 4px 0">Bonus coin berish</span>
             <sc-for list="{{ stu.bonuses }}" as="b" hint-placeholder-count="2">
-              <button onClick="{{ b.give }}" style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;color:#fff;text-align:left">
+              <button onClick="{{ b.give }}" style="background:#222c3a;border:1px solid #2c3747;border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;color:#fff;text-align:left">
                 <span style="{{ b.iconWrap }}"><i class="{{ b.icon }}" style="font-size:20px"></i></span>
                 <div style="display:flex;flex-direction:column;gap:2px;flex:1;min-width:0">
                   <span style="font-size:15px;font-weight:700">{{ b.label }}</span>
@@ -960,7 +960,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
       <sc-if value="{{ is.schedule }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:14px">
-          <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px;background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:20px;padding:6px">
+          <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px;background:#222c3a;border:1px solid #2c3747;border-radius:20px;padding:6px">
             <sc-for list="{{ days }}" as="d" hint-placeholder-count="6">
               <button onClick="{{ d.pick }}" style="{{ d.style }}">
                 <span style="font-size:11px;font-weight:600">{{ d.short }}</span><span style="font-size:18px;font-weight:800">{{ d.num }}</span>
@@ -969,7 +969,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             </sc-for>
           </div>
           <sc-for list="{{ dayLessons }}" as="l" hint-placeholder-count="2">
-            <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px">
+            <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px">
               <div style="display:flex;gap:12px;align-items:center">
                 <span style="{{ l.iconWrap }}"><i class="{{ l.icon }}" style="font-size:20px"></i></span>
                 <div style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1">
@@ -988,7 +988,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             </div>
           </sc-for>
           <sc-if value="{{ noDayLessons }}" hint-placeholder-val="{{ false }}">
-            <div style="background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:28px;text-align:center;font-size:15px">Bu kunga dars belgilanmagan</div>
+            <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:28px;text-align:center;font-size:15px">Bu kunga dars belgilanmagan</div>
           </sc-if>
           <button onClick="{{ openAdd }}" style="height:50px;border-radius:16px;background:rgba(255,255,255,0.92);color:#3d2a6b;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px"><i class="ph-bold ph-plus"></i>Qo'shimcha dars</button>
         </div>
@@ -1013,13 +1013,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
               </div>
             </sc-for>
           </div>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.26);border-radius:18px;padding:5px">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#222c3a;border:1px solid rgba(255,255,255,0.26);border-radius:18px;padding:5px">
             <sc-for list="{{ hwFilters }}" as="f" hint-placeholder-count="3">
               <button onClick="{{ f.pick }}" style="{{ f.style }}">{{ f.label }}</button>
             </sc-for>
           </div>
           <sc-for list="{{ hwRows }}" as="h" hint-placeholder-count="3">
-            <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px">
+            <div style="background:#222c3a;border:1px solid #2c3747;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px">
               <div style="display:flex;gap:10px;align-items:center">
                 <div style="{{ h.avatarStyle }}">{{ h.initials }}</div>
                 <div style="display:flex;flex-direction:column;min-width:0;flex:1">
@@ -1059,7 +1059,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             </div>
           </sc-for>
           <sc-if value="{{ noHw }}" hint-placeholder-val="{{ false }}">
-            <div style="background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:28px;text-align:center;font-size:15px">Bu bo'limda vazifa yo'q</div>
+            <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:28px;text-align:center;font-size:15px">Bu bo'limda vazifa yo'q</div>
           </sc-if>
         </div>
       </sc-if>
@@ -1070,7 +1070,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             <span style="font-size:15px;font-weight:800">Coin qoidalari</span>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
               <sc-for list="{{ coinRules }}" as="cr" hint-placeholder-count="5">
-                <div style="background:rgba(255,255,255,0.28);border-radius:12px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;font-weight:600"><span>{{ cr.label }}</span><span style="font-weight:800;white-space:nowrap">+{{ cr.amount }}</span></div>
+                <div style="background:#2c3747;border-radius:12px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;font-weight:600"><span>{{ cr.label }}</span><span style="font-weight:800;white-space:nowrap">+{{ cr.amount }}</span></div>
               </sc-for>
             </div>
           </div>
@@ -1091,7 +1091,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           </div>
           <span style="font-size:20px;font-weight:800;padding:6px 4px 0">Guruhni tanlang</span>
           <sc-for list="{{ coinGroups }}" as="g" hint-placeholder-count="4">
-            <button onClick="{{ g.openCoins }}" style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:12px 14px;display:flex;gap:12px;align-items:center;color:#fff;text-align:left">
+            <button onClick="{{ g.openCoins }}" style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:12px 14px;display:flex;gap:12px;align-items:center;color:#fff;text-align:left">
               <span style="{{ g.iconWrapLg }}"><i class="{{ g.icon }}" style="font-size:22px"></i></span>
               <div style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1">
                 <span style="font-size:16px;font-weight:700">{{ g.name }}</span>
@@ -1109,7 +1109,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         <div style="display:flex;flex-direction:column;gap:14px">
           <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
             <sc-for list="{{ v2.dash.kpis }}" as="k" hint-placeholder-count="6">
-              <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:6px">
+              <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:6px">
                 <span style="{{ k.iconStyle }}"><i class="{{ k.icon }}" style="font-size:19px"></i></span>
                 <span style="font-size:11px;opacity:0.9">{{ k.l }}</span>
                 <span style="font-size:22px;font-weight:800;line-height:1">{{ k.v }}</span>
@@ -1118,7 +1118,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             </sc-for>
           </div>
           <span style="font-size:20px;font-weight:800;padding:6px 4px 0">Oylik daromad</span>
-          <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:14px 12px 10px;display:flex;flex-direction:column;gap:6px">
+          <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:14px 12px 10px;display:flex;flex-direction:column;gap:6px">
             <div style="display:flex;align-items:flex-end;gap:8px;height:140px">
               <sc-for list="{{ v2.dash.months }}" as="m" hint-placeholder-count="6">
                 <div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px"><span style="font-size:10px;font-weight:700;white-space:nowrap">{{ m.v }}</span><div style="{{ m.barStyle }}"></div></div>
@@ -1128,16 +1128,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           </div>
           <sc-if value="{{ v2.dash.hasGroups }}" hint-placeholder-val="{{ true }}">
             <span style="font-size:20px;font-weight:800;padding:6px 4px 0">Guruhlar davomati (shu oy)</span>
-            <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:10px">
+            <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:10px">
               <sc-for list="{{ v2.dash.groups }}" as="g" hint-placeholder-count="3">
                 <div style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;font-size:13px"><span>{{ g.name }}</span><span style="font-weight:800">{{ g.label }}</span></div><div style="height:8px;border-radius:6px;background:rgba(255,255,255,0.2)"><div style="{{ g.barStyle }}"></div></div></div>
               </sc-for>
             </div>
           </sc-if>
           <span style="font-size:20px;font-weight:800;padding:6px 4px 0">Qarzdorlar</span>
-          <sc-if value="{{ v2.dash.noDebtors }}" hint-placeholder-val="{{ false }}"><div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:14px;font-size:14px">🎉 Shu oy uchun qarzdor yo'q</div></sc-if>
+          <sc-if value="{{ v2.dash.noDebtors }}" hint-placeholder-val="{{ false }}"><div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:14px;font-size:14px">🎉 Shu oy uchun qarzdor yo'q</div></sc-if>
           <sc-if value="{{ v2.dash.hasDebtors }}" hint-placeholder-val="{{ true }}">
-            <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:4px 12px;display:flex;flex-direction:column">
+            <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:4px 12px;display:flex;flex-direction:column">
               <sc-for list="{{ v2.dash.debtors }}" as="d" hint-placeholder-count="3">
                 <div style="display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.15)">
                   <button onClick="{{ d.open }}" style="display:flex;flex-direction:column;flex:1;min-width:0;background:transparent;color:#fff;text-align:left"><span style="font-size:14px;font-weight:700">{{ d.name }}</span><span style="font-size:12px;opacity:0.85">{{ d.group }} · {{ d.status }}</span></button>
@@ -1149,7 +1149,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             </div>
           </sc-if>
           <span style="font-size:20px;font-weight:800;padding:6px 4px 0">Ustozlar</span>
-          <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:4px 14px">
+          <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:4px 14px">
             <sc-for list="{{ v2.dash.teachers }}" as="t" hint-placeholder-count="2">
               <div style="display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.15)"><div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:14px;font-weight:700">{{ t.name }}</span><span style="font-size:12px;opacity:0.85">{{ t.meta }}</span></div><span style="font-size:13px;font-weight:800">{{ t.att }}</span></div>
             </sc-for>
@@ -1198,9 +1198,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             <button onClick="{{ v2.teachersV.add }}" style="height:46px;border-radius:13px;background:linear-gradient(180deg,#b48cff,#7b4fe0);color:#fff;font-size:15px;font-weight:800">Qo'shish va parol yaratish</button>
             <span style="font-size:12px;color:#6b7684">Ustoz kirish ekranida "Ustoz" rolini tanlab, shu parol bilan kiradi va faqat o'z guruhlarini ko'radi. Guruhni ustozga guruh sahifasida biriktirasiz.</span>
           </div>
-          <sc-if value="{{ v2.teachersV.none }}" hint-placeholder-val="{{ false }}"><div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:14px;font-size:14px">Hali ustoz qo'shilmagan</div></sc-if>
+          <sc-if value="{{ v2.teachersV.none }}" hint-placeholder-val="{{ false }}"><div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:14px;font-size:14px">Hali ustoz qo'shilmagan</div></sc-if>
           <sc-for list="{{ v2.teachersV.list }}" as="t" hint-placeholder-count="2">
-            <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px">
+            <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px">
               <div style="display:flex;gap:12px;align-items:center">
                 <div style="{{ t.avatarStyle }}">{{ t.initials }}</div>
                 <div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:16px;font-weight:800">{{ t.name }}</span><span style="font-size:12px;opacity:0.85">{{ t.meta }}</span></div>
@@ -1235,7 +1235,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           <span style="font-size:20px;font-weight:800;padding:6px 4px 0">Do'kondagi sovg'alar</span>
           <sc-if value="{{ v2.shopAdmin.hasItems }}" hint-placeholder-val="{{ true }}">
             <sc-for list="{{ v2.shopAdmin.items }}" as="i" hint-placeholder-count="2">
-              <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:12px;display:flex;align-items:center;gap:12px">
+              <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:12px;display:flex;align-items:center;gap:12px">
                 <span style="width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,0.92);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">{{ i.icon }}</span>
                 <div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:15px;font-weight:800">{{ i.title }}</span><span style="font-size:12px;opacity:0.85">{{ i.meta }}</span></div>
                 <button onClick="{{ i.plus }}" title="+1 dona" style="width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,0.92);color:#17804a;font-size:16px"><i class="ph-bold ph-plus"></i></button>
@@ -1245,7 +1245,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           </sc-if>
           <sc-if value="{{ v2.shopAdmin.hasHistory }}" hint-placeholder-val="{{ false }}">
             <span style="font-size:20px;font-weight:800;padding:6px 4px 0">So'rovlar tarixi</span>
-            <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:4px 14px">
+            <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:4px 14px">
               <sc-for list="{{ v2.shopAdmin.history }}" as="o" hint-placeholder-count="3">
                 <div style="display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.15)"><div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:14px;font-weight:700">{{ o.who }}</span><span style="font-size:12px;opacity:0.85">{{ o.title }} · {{ o.price }} coin · {{ o.date }}</span></div><span style="{{ o.tagStyle }}">{{ o.statusLabel }}</span></div>
               </sc-for>
@@ -1260,10 +1260,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:600">Ishlatish mumkin</span><span style="font-size:40px;font-weight:800;line-height:1">{{ v2.sShop.avail }}</span><span style="font-size:12px;font-weight:600">Jami {{ v2.sShop.coins }} coin{{ v2.sShop.pendingLabel }}</span></div>
             <i class="ph-fill ph-gift" style="font-size:58px;opacity:0.9"></i>
           </div>
-          <sc-if value="{{ v2.sShop.noItems }}" hint-placeholder-val="{{ false }}"><div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:14px;font-size:14px">Do'konda hali sovg'a yo'q. Tez orada qo'shiladi! 🎁</div></sc-if>
+          <sc-if value="{{ v2.sShop.noItems }}" hint-placeholder-val="{{ false }}"><div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:14px;font-size:14px">Do'konda hali sovg'a yo'q. Tez orada qo'shiladi! 🎁</div></sc-if>
           <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
             <sc-for list="{{ v2.sShop.items }}" as="i" hint-placeholder-count="4">
-              <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:14px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">
+              <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:14px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">
                 <span style="width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,0.92);display:flex;align-items:center;justify-content:center;font-size:30px">{{ i.icon }}</span>
                 <span style="font-size:14px;font-weight:800;line-height:1.25;min-height:35px">{{ i.title }}</span>
                 <span style="display:flex;align-items:center;gap:4px;font-size:15px;font-weight:800"><i class="ph-fill ph-coins" style="color:#ffd66b"></i>{{ i.priceLabel }}</span>
@@ -1274,7 +1274,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           </div>
           <sc-if value="{{ v2.sShop.hasOrders }}" hint-placeholder-val="{{ false }}">
             <span style="font-size:20px;font-weight:800;padding:6px 4px 0">Mening so'rovlarim</span>
-            <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:4px 14px">
+            <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:4px 14px">
               <sc-for list="{{ v2.sShop.orders }}" as="o" hint-placeholder-count="2">
                 <div style="display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.15)"><div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:14px;font-weight:700">{{ o.title }}</span><span style="font-size:12px;opacity:0.85">{{ o.price }} coin · {{ o.date }}</span></div><span style="{{ o.tagStyle }}">{{ o.statusLabel }}</span></div>
               </sc-for>
@@ -1296,10 +1296,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             <span style="font-size:13px;opacity:0.9">{{ v3.sProf.group }} · {{ v3.sProf.coins }} coin</span>
             <sc-if value="{{ v3.sProf.hasPhoto }}" hint-placeholder-val="{{ false }}"><button onClick="{{ v3.sProf.removePhoto }}" style="background:transparent;color:#fff;font-size:12px;text-decoration:underline;opacity:0.9">Rasmni o'chirish</button></sc-if>
           </div>
-          <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:2px 14px">
+          <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:2px 14px">
             <sc-for list="{{ v3.sProf.rows }}" as="r" hint-placeholder-count="5"><div style="{{ r.style }}"><span style="opacity:0.85">{{ r.label }}</span><span style="font-weight:700;text-align:right">{{ r.value }}</span></div></sc-for>
           </div>
-          <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:14px;display:flex;align-items:center;gap:12px">
+          <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:14px;display:flex;align-items:center;gap:12px">
             <i class="ph-fill ph-lock-key" style="font-size:24px"></i>
             <div style="display:flex;flex-direction:column;flex:1"><span style="font-size:12px;opacity:0.85">Kirish parolim</span><span style="font-size:22px;font-weight:800;letter-spacing:4px">{{ v3.sProf.pw }}</span></div>
             <button onClick="{{ v3.sProf.togglePw }}" style="height:36px;padding:0 12px;border-radius:11px;background:rgba(255,255,255,0.92);color:#1f7a45;font-size:13px;font-weight:800">{{ v3.sProf.pwBtn }}</button>
@@ -1311,10 +1311,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
       <sc-if value="{{ is.chats }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:10px">
-          <sc-if value="{{ v3.roomsV.loading }}" hint-placeholder-val="{{ false }}"><div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:16px;font-size:14px;text-align:center">Yuklanmoqda…</div></sc-if>
-          <sc-if value="{{ v3.roomsV.none }}" hint-placeholder-val="{{ false }}"><div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:16px;font-size:14px">Hali guruh yo'q</div></sc-if>
+          <sc-if value="{{ v3.roomsV.loading }}" hint-placeholder-val="{{ false }}"><div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:16px;font-size:14px;text-align:center">Yuklanmoqda…</div></sc-if>
+          <sc-if value="{{ v3.roomsV.none }}" hint-placeholder-val="{{ false }}"><div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:16px;font-size:14px">Hali guruh yo'q</div></sc-if>
           <sc-for list="{{ v3.roomsV.list }}" as="r" hint-placeholder-count="3">
-            <button onClick="{{ r.open }}" style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:12px;display:flex;gap:12px;align-items:center;color:#fff;text-align:left">
+            <button onClick="{{ r.open }}" style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:12px;display:flex;gap:12px;align-items:center;color:#fff;text-align:left">
               <span style="{{ r.iconStyle }}"><i class="{{ r.icon }}" style="font-size:24px"></i></span>
               <div style="display:flex;flex-direction:column;flex:1;min-width:0;gap:2px">
                 <div style="display:flex;gap:8px;align-items:center"><span style="font-size:16px;font-weight:800;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.name }}</span><span style="font-size:11px;opacity:0.85">{{ r.time }}</span></div>
@@ -1373,7 +1373,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <sc-if value="{{ is.coinGroup }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:12px">
           <sc-for list="{{ coinRows }}" as="s" hint-placeholder-count="4">
-            <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px">
+            <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px">
               <div style="display:flex;gap:10px;align-items:center">
                 <span style="{{ s.rankStyle }}">{{ s.rank }}</span>
                 <div style="{{ s.avatarStyle }}">{{ s.initials }}</div>
@@ -1389,7 +1389,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
               </div>
               <div style="display:flex;align-items:center;gap:6px">
                 <button onClick="{{ s.minus }}" style="width:40px;height:38px;border-radius:11px;background:rgba(255,255,255,0.2);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center"><i class="ph-bold ph-minus"></i></button>
-                <input value="{{ s.custom }}" onChange="{{ s.onCustom }}" inputMode="numeric" placeholder="Boshqa miqdor" style="flex:1;min-width:0;height:38px;border-radius:11px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.28);color:#fff;font:inherit;font-size:14px;font-weight:600;padding:0 12px;outline:none;text-align:center">
+                <input value="{{ s.custom }}" onChange="{{ s.onCustom }}" inputMode="numeric" placeholder="Boshqa miqdor" style="flex:1;min-width:0;height:38px;border-radius:11px;background:rgba(255,255,255,0.14);border:1px solid #2c3747;color:#fff;font:inherit;font-size:14px;font-weight:600;padding:0 12px;outline:none;text-align:center">
                 <button onClick="{{ s.plus }}" style="width:40px;height:38px;border-radius:11px;background:#fff;color:#8a4b00;font-size:18px;display:flex;align-items:center;justify-content:center"><i class="ph-bold ph-plus"></i></button>
               </div>
             </div>
@@ -1411,19 +1411,19 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           </div>
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
             <sc-for list="{{ profileStats }}" as="st" hint-placeholder-count="3">
-              <div style="background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.28);border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:2px">
+              <div style="background:rgba(255,255,255,0.18);border:1px solid #2c3747;border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:2px">
                 <span style="font-size:22px;font-weight:800">{{ st.value }}</span>
                 <span style="font-size:11px;opacity:0.85">{{ st.label }}</span>
               </div>
             </sc-for>
           </div>
-          <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:2px 14px">
+          <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:2px 14px">
             <sc-for list="{{ profileRows }}" as="r" hint-placeholder-count="4">
               <div style="{{ r.style }}"><span style="opacity:0.8">{{ r.label }}</span><span style="font-weight:700;text-align:right">{{ r.value }}</span></div>
             </sc-for>
           </div>
           <span style="font-size:17px;font-weight:800;padding:4px 4px 0">Sozlamalar</span>
-          <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:2px 14px">
+          <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:2px 14px">
             <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.18);font-size:14px">
               <span style="display:flex;align-items:center;gap:10px"><i class="ph-fill ph-bell" style="font-size:18px"></i>Bildirishnomalar</span>
               <button onClick="{{ toggleNotif }}" style="{{ notifTrack }}"><span style="{{ notifKnob }}"></span></button>
@@ -1446,7 +1446,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         <div style="display:flex;flex-direction:column;gap:12px">
           <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">
             <sc-for list="{{ attStats }}" as="st" hint-placeholder-count="4">
-              <div style="background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.26);border-radius:14px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:2px">
+              <div style="background:#222c3a;border:1px solid rgba(255,255,255,0.26);border-radius:14px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:2px">
                 <span style="font-size:22px;font-weight:800;line-height:1">{{ st.n }}</span>
                 <span style="font-size:10px;opacity:0.9;text-align:center">{{ st.label }}</span>
                 <span style="{{ st.bar }}"></span>
@@ -1457,7 +1457,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           <button onClick="{{ v2.qrT.openFn }}" style="background:#fff;color:#2d3a7a;border-radius:16px;padding:13px 14px;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 18px rgba(0,0,0,0.15)"><i class="ph-bold ph-qr-code" style="font-size:20px"></i>QR orqali davomat</button>
           <button onClick="{{ markAll }}" style="align-self:flex-start;background:rgba(255,255,255,0.92);color:#2d3a7a;border-radius:12px;padding:8px 14px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px"><i class="ph-bold ph-checks"></i>Hammasi keldi</button>
           <sc-for list="{{ attRows }}" as="r" hint-placeholder-count="5">
-            <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px">
+            <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px">
               <div style="display:flex;gap:10px;align-items:center">
                 <div style="{{ r.avatarStyle }}">{{ r.initials }}</div>
                 <span style="font-size:15px;font-weight:700;flex:1">{{ r.name }}</span>
@@ -1494,7 +1494,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 <span style="{{ sec.iconWrap }}"><i class="{{ sec.icon }}" style="font-size:16px"></i></span>
                 <span style="font-size:19px;font-weight:800">{{ sec.title }}</span>
               </div>
-              <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:4px 14px">
+              <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:4px 14px">
                 <sc-for list="{{ sec.fields }}" as="f" hint-placeholder-count="4">
                   <label style="{{ f.rowStyle }}">
                     <span style="font-size:12px;opacity:0.85">{{ f.label }}</span>
@@ -1519,7 +1519,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
               <span style="width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,#b48cff,#7b4fe0);display:flex;align-items:center;justify-content:center;color:#fff"><i class="ph-fill ph-lock-key" style="font-size:16px"></i></span>
               <span style="font-size:19px;font-weight:800">Mini app paroli</span>
             </div>
-            <div style="background:rgba(255,255,255,0.16);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.28);border-radius:18px;padding:16px 14px;display:flex;flex-direction:column;gap:14px;align-items:center">
+            <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:16px 14px;display:flex;flex-direction:column;gap:14px;align-items:center">
               <div style="display:flex;gap:10px;justify-content:center">
                 <sc-for list="{{ pwBox.chars }}" as="c" hint-placeholder-count="4">
                   <span style="{{ c.style }}">{{ c.ch }}</span>
@@ -1565,10 +1565,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     </sc-if>
 
     <sc-if value="{{ showTabs }}" hint-placeholder-val="{{ true }}">
-      <div style="margin:0 12px 22px;display:grid;grid-template-columns:repeat({{ tabCount }},1fr);gap:2px;padding:5px;background:rgba(255,255,255,0.2);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,0.32);border-radius:24px;flex-shrink:0">
+      <div style="margin:0 12px 18px;display:grid;grid-template-columns:repeat({{ tabCount }},1fr);gap:2px;padding:5px;background:rgba(36,46,61,0.97);border:1px solid rgba(255,255,255,0.07);border-radius:33px;box-shadow:0 10px 30px rgba(0,0,0,0.45);flex-shrink:0">
         <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6">
           <button onClick="{{ t.go }}" style="{{ t.style }}">
-            <i class="ph-fill {{ t.icon }}" style="font-size:21px"></i><span style="font-size:10px;font-weight:600">{{ t.label }}</span>
+            <i class="{{ t.iconCls }}" style="font-size:22px"></i><span style="font-size:10.5px;font-weight:600">{{ t.label }}</span>
           </button>
         </sc-for>
       </div>
@@ -1718,7 +1718,7 @@ const monCapOf = iso => capF(MON_L[(+String(iso || TODAY).slice(5, 7) || 1) - 1]
 const _mon = new Date(_now); _mon.setDate(_now.getDate() - ((_now.getDay() + 6) % 7));
 // ILOVA VERSIYASI — har yangilanishda shu raqam va version.json dagi "v" birga oshiriladi.
 // Telefondagi ilova version.json da kattaroq raqam ko'rsa — «Yangilash» tugmasi chiqadi.
-const APP_VER = 12;
+const APP_VER = 13;
 const DAYS = ["Du", "Se", "Ch", "Pa", "Ju", "Sh"].map((short, i) => { const d = new Date(_mon); d.setDate(_mon.getDate() + i); return { short, num: d.getDate(), date: _iso(d), mon: MON_L[d.getMonth()] }; });
 const dayLabel = iso => { const d = DAYS.find(y => y.date === iso); if (d) return `${d.num}-${d.mon}`; if (!iso || !/^\d{4}-/.test(iso)) return iso || ""; return `${+iso.slice(8, 10)}-${MON_L[+iso.slice(5, 7) - 1]}`; };
 const WD_FULL = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
@@ -1774,36 +1774,36 @@ const FORM = [
   ]}
 ];
 const BG = {
-  home: "linear-gradient(170deg,#3a9ef0 0%,#5ab4e6 45%,#2f9a86 100%)",
-  groups: "linear-gradient(170deg,#2a9d8f 0%,#4fb3c6 55%,#3b86d1 100%)",
-  group: "linear-gradient(170deg,#2f86e0 0%,#5aaee8 55%,#3c9fc0 100%)",
-  student: "linear-gradient(170deg,#2f9a9a 0%,#56b2d0 55%,#3b7fd1 100%)",
-  schedule: "linear-gradient(170deg,#8f78d8 0%,#cf93c6 55%,#a873a6 100%)",
-  homework: "linear-gradient(170deg,#3d8fe0 0%,#68aee6 50%,#4c6fc4 100%)",
-  coins: "linear-gradient(170deg,#e0912f 0%,#e6a95a 45%,#c2733a 100%)",
-  profileEdit: "linear-gradient(170deg,#6f6fe0 0%,#9a8fe0 50%,#5c7fd0 100%)",
-  login: "linear-gradient(170deg,#2f6fe0 0%,#5a8fe8 45%,#7b5fd8 100%)",
-  s_home: "linear-gradient(170deg,#2fb06a 0%,#4fc0a0 50%,#2f9ac0 100%)",
-  s_hw: "linear-gradient(170deg,#2fa07a 0%,#4fb8a8 50%,#3a8fd0 100%)",
-  s_rank: "linear-gradient(170deg,#e0912f 0%,#e6a95a 45%,#c2733a 100%)",
-  p_home: "linear-gradient(170deg,#d0508f 0%,#e07fa8 45%,#8f6fd8 100%)",
-  p_pay: "linear-gradient(170deg,#c84a8a 0%,#d77aa0 45%,#7a5fd0 100%)",
-  p_msgs: "linear-gradient(170deg,#b8508f 0%,#cf80b0 45%,#6f6fd8 100%)",
-  bot: "linear-gradient(170deg,#2f86e0 0%,#4fa6e8 50%,#2a7fc0 100%)",
-  report: "linear-gradient(170deg,#6a5ad8 0%,#9a7fe0 50%,#5a6fd0 100%)",
-  payment: "linear-gradient(170deg,#1fa36a 0%,#45b98a 50%,#2a8fa0 100%)",
-  groupNew: "linear-gradient(170deg,#2a9d8f 0%,#4fb3c6 55%,#3b86d1 100%)",
-  coinGroup: "linear-gradient(170deg,#d8862a 0%,#e0a45c 50%,#b86a3a 100%)",
-  profile: "linear-gradient(170deg,#6f6fe0 0%,#9a8fe0 50%,#5c7fd0 100%)",
-  attendance: "linear-gradient(170deg,#4d6bbd 0%,#7a8fd4 50%,#5c5ea3 100%)",
-  add: "linear-gradient(170deg,#2f8fe6 0%,#55aee8 55%,#2e9f8e 100%)",
-  dash: "linear-gradient(170deg,#5a4fd0 0%,#8a6fe0 50%,#3f7fd0 100%)",
-  teachers: "linear-gradient(170deg,#6f5fe0 0%,#9a7fe0 50%,#5c7fd0 100%)",
-  shopAdmin: "linear-gradient(170deg,#d0508f 0%,#e07fa8 45%,#8f6fd8 100%)",
-  s_shop: "linear-gradient(170deg,#e0912f 0%,#e6a95a 45%,#c2733a 100%)",
-  chats: "linear-gradient(170deg,#3a6fd8 0%,#5a8fe8 50%,#6a5fd0 100%)",
-  chat: "linear-gradient(170deg,#6b8fbf 0%,#8fb0c8 50%,#7f9fb8 100%)",
-  s_prof: "linear-gradient(170deg,#2f9a9a 0%,#56b2d0 55%,#3b7fd1 100%)"
+  home: "#17202c",
+  groups: "#17202c",
+  group: "#17202c",
+  student: "#17202c",
+  schedule: "#17202c",
+  homework: "#17202c",
+  coins: "#17202c",
+  profileEdit: "#17202c",
+  login: "#17202c",
+  s_home: "#17202c",
+  s_hw: "#17202c",
+  s_rank: "#17202c",
+  p_home: "#17202c",
+  p_pay: "#17202c",
+  p_msgs: "#17202c",
+  bot: "#17202c",
+  report: "#17202c",
+  payment: "#17202c",
+  groupNew: "#17202c",
+  coinGroup: "#17202c",
+  profile: "#17202c",
+  attendance: "#17202c",
+  add: "#17202c",
+  dash: "#17202c",
+  teachers: "#17202c",
+  shopAdmin: "#17202c",
+  s_shop: "#17202c",
+  chats: "#17202c",
+  chat: "#17202c",
+  s_prof: "#17202c"
 };
 const AV = ["#ffbf3a,#ff9500", "#4fb0ff,#1f7fea", "#ff6fae,#e8337f", "#3ed17a,#1fa85a", "#b48cff,#7b4fe0"];
 const av = (id, size = 42) => `width:${size}px;height:${size}px;border-radius:50%;background:linear-gradient(180deg,${AV[id % AV.length]});display:flex;align-items:center;justify-content:center;font-weight:800;font-size:${Math.round(size * 0.36)}px;flex-shrink:0;border:2px solid rgba(255,255,255,0.6)`;
@@ -2416,7 +2416,7 @@ class Component extends DCLogic {
       onDate: e => setPF({ date: e.target.value }), onNote: e => setPF({ note: e.target.value }), onNotify: e => setPF({ notify: e.target.checked }),
       quick: [["Qolgani", PI.remaining], ["To'liq oy", PI.due], ["Yarmi", Math.round(PI.due / 2000) * 1000]].filter(([, v]) => v > 0).map(([l, v]) => ({ label: `${l} · ${money(v)}`, pick: () => setPF({ amount: money(v) }) })),
       methods: METHODS.map(m => ({ label: m.k, icon: m.icon, iconWrap: iw(m.c, 40, 20), pick: () => setPF({ method: m.k }),
-        style: `height:92px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:${F.method === m.k ? "#14202e" : "#fff"};background:${F.method === m.k ? "#fff" : "rgba(255,255,255,0.16)"};border:1px solid ${F.method === m.k ? "#fff" : "rgba(255,255,255,0.28)"};box-shadow:${F.method === m.k ? "0 8px 18px rgba(0,0,0,0.15)" : "none"}` }))
+        style: `height:92px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:${F.method === m.k ? "#14202e" : "#fff"};background:${F.method === m.k ? "#fff" : "#222c3a"};border:1px solid ${F.method === m.k ? "#fff" : "#2c3747"};box-shadow:${F.method === m.k ? "0 8px 18px rgba(0,0,0,0.15)" : "none"}` }))
     };
     const savePay = () => {
       const amt = toNum(F.amount);
@@ -2521,7 +2521,7 @@ class Component extends DCLogic {
         recipients: [["parent", "Ota-onaga"], ["student", "O'quvchiga"]].map(([k, l]) => ({ label: l, style: pill(s.botTo === k), pick: () => this.setState({ botTo: k }) })),
         linkIcon: tgId ? "ph-fill ph-check-circle" : "ph-fill ph-warning-circle",
         linkText: tgId ? `Telegram ID ${tgId} botga biriktirilgan` : "Telegram ID kiritilmagan — xabar yuborilmaydi",
-        days: DAYSIM.map(d => ({ ...d, pick: () => this.setState({ botDay: d.k }), style: `flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 12px;border-radius:13px;background:${D.k === d.k ? "#fff" : "rgba(255,255,255,0.16)"};color:${D.k === d.k ? "#14202e" : "#fff"}` })),
+        days: DAYSIM.map(d => ({ ...d, pick: () => this.setState({ botDay: d.k }), style: `flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 12px;border-radius:13px;background:${D.k === d.k ? "#fff" : "#222c3a"};color:${D.k === d.k ? "#14202e" : "#fff"}` })),
         dayLabel: D.date,
         msgs: msgs.map(m => ({ hasImage: false, note: "", ...m, hasNote: !!m.note, hasButtons: (m.buttons || []).length > 0, buttons: (m.buttons || []).map(b => ({ ...b, tap: () => this.flash(`"${b.label}" tugmasi bosildi`) })) })),
         hasSkip: !D.monthly && !unpaid && D.day >= 8,
@@ -2572,7 +2572,7 @@ class Component extends DCLogic {
     const attRows = roster.map(x => ({ name: x.name, initials: ini(x.name), avatarStyle: av(x.id, 36), present: la[x.id] === "keldi" || la[x.id] === "kech",
       coin: coinOf(x.id), hasCoin: coinOf(x.id) > 0,
       activeIcon: lac[x.id] ? "ph-fill ph-check-circle" : "ph-bold ph-circle",
-      activeStyle: `height:40px;border-radius:11px;padding:0 12px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:${lac[x.id] ? "#8a4b00" : "#fff"};background:${lac[x.id] ? "rgba(255,255,255,0.94)" : "rgba(255,255,255,0.16)"}`,
+      activeStyle: `height:40px;border-radius:11px;padding:0 12px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:${lac[x.id] ? "#8a4b00" : "#fff"};background:${lac[x.id] ? "rgba(255,255,255,0.94)" : "#222c3a"}`,
       toggleActive: () => this.setState(st => ({ actv: { ...st.actv, [attL.id]: { ...(st.actv[attL.id] || {}), [x.id]: !(st.actv[attL.id] || {})[x.id] } } })),
       opts: ATT.map(o => ({ label: o.label, pick: () => setAtt(x.id, o.k),
         style: `height:34px;border-radius:9px;font-size:12px;font-weight:700;background:${la[x.id] === o.k ? o.c : "transparent"};color:#fff;box-shadow:${la[x.id] === o.k ? "0 4px 10px rgba(0,0,0,0.18)" : "none"}` })),
@@ -2819,7 +2819,7 @@ class Component extends DCLogic {
       err: s.pinErr,
       dots: [0, 1, 2, 3].map(i => ({ style: `width:16px;height:16px;border-radius:50%;border:2px solid #fff;background:${i < s.pin.length ? "#fff" : "transparent"}` })),
       keys: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "del"].map(k => ({ label: k === "del" ? "⌫" : k, press: () => press(k),
-        style: k ? `height:64px;border-radius:50%;font-size:${k === "del" ? 22 : 26}px;font-weight:700;color:#fff;background:${k === "del" ? "transparent" : "rgba(255,255,255,0.18)"};border:${k === "del" ? "none" : "1px solid rgba(255,255,255,0.28)"}` : "visibility:hidden;height:64px" })),
+        style: k ? `height:64px;border-radius:50%;font-size:${k === "del" ? 22 : 26}px;font-weight:700;color:#fff;background:${k === "del" ? "transparent" : "rgba(255,255,255,0.18)"};border:${k === "del" ? "none" : "1px solid #2c3747"}` : "visibility:hidden;height:64px" })),
       back: () => this.setState({ loginRole: null, pin: "", pinErr: "" }),
       forgot: () => this.flash(LR && LR.k === "teacher" ? "Ustoz parolini tiklash: Apps Script → resetTeacherPin (0000 bo'ladi)" : "Botga /parol deb yozing — parolingizni yuboradi")
     };
@@ -2852,7 +2852,7 @@ class Component extends DCLogic {
             this.setState(st => ({ hw: h ? st.hw.map(x => x === h ? { ...x, status: "new", file, sent: "hozir" } : x) : [...st.hw, { id: Date.now(), sid: ME.id, g: ME.g, sent: "hozir", task: t.title, file, status: "new" }], subLink: { ...st.subLink, [t.id]: "" } }));
             this.flash("Vazifa ustozga yuborildi"); } }; }),
       board: mPeers.map((p, i) => ({ ...p, coins: p.coins || 0, rank: i + 1, initials: ini(p.name), avatarStyle: av(p.id, 36),
-        rowStyle: `display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;${p.id === ME.id ? "background:#fff;color:#14202e;box-shadow:0 8px 18px rgba(0,0,0,0.12)" : "background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.26)"}`,
+        rowStyle: `display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;${p.id === ME.id ? "background:#fff;color:#14202e;box-shadow:0 8px 18px rgba(0,0,0,0.12)" : "background:#222c3a;border:1px solid rgba(255,255,255,0.26)"}`,
         rankStyle: `width:26px;height:26px;border-radius:50%;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:${i === 0 ? "#ffd66b" : i === 1 ? "#e4e8ee" : i === 2 ? "#e8b07a" : "rgba(255,255,255,0.25)"};color:${i < 3 ? "#5a3a00" : "inherit"}` })),
       dailyLines: [{ k: "Davomat", v: ATTW[tSt] + (todayL ? ` (${todayL.time})` : "") }, { k: "Bahosi", v: String(tGr) }, { k: "Uyga vazifasi", v: (s.hw.find(x => x.sid === ME.id) ? "Topshirgan" : "Topshirilmagan") }, { k: "Bugungi coin", v: `+2 (jami ${ME.coins || 0})` }],
       hasReceipt: (ME.payments || []).some(p => p.receipt),
@@ -3267,8 +3267,8 @@ class Component extends DCLogic {
       receipt: { open: !!s.receipt }, receiptEl: s.receipt ? this.renderReceipt(s.receipt) : null,
       v2, v3, login, me, goParentPayTab: () => this.tab("p_pay"), showMap: () => this.flash("Manzil: " + (CFG.ADDRESS || "—")),
       logout: () => { this.doLogout(); this.setState({ screen: "login", stack: [], loginRole: null, pin: "" }); this.flash("Akkauntdan chiqdingiz"); },
-      tabs: tabDefs.map(([k, label, icon]) => ({ label, icon, go: () => this.tab(k),
-        style: `display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:52px;border-radius:18px;background:${scr === k ? "#fff" : "transparent"};color:${scr === k ? "#1f5fae" : "#fff"};box-shadow:${scr === k ? "0 4px 12px rgba(0,0,0,0.12)" : "none"}` })),
+      tabs: tabDefs.map(([k, label, icon]) => ({ label, icon, go: () => this.tab(k), iconCls: (scr === k ? "ph-fill " : "ph-bold ") + icon,
+        style: `display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:54px;border-radius:27px;background:${scr === k ? "#33425a" : "transparent"};color:${scr === k ? "#5aa9f2" : "#e6ebf1"}` })),
       pay, mainBtn: scr === "profileEdit" ? { show: true, label: "Saqlash", onClick: saveTeacher } : scr === "payment" ? { show: true, label: "To'lovni tasdiqlash", onClick: savePay } : scr === "groupNew" ? { show: true, label: "Guruhni yaratish", onClick: saveGroup } : scr === "add" ? { show: true, label: s.editId ? "O'zgarishlarni saqlash" : "O'quvchini saqlash", onClick: s.editId ? () => v3.saveEdit() : saveStudent } : scr === "attendance" ? { show: true, label: "Davomatni saqlash", onClick: saveAtt } : { show: false },
       jumps: [
         { label: "Kirish (rol + parol)", go: e => { e.preventDefault(); this.setState({ screen: "login", stack: [], loginRole: null, pin: "" }); } },
