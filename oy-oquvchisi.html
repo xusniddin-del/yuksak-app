@@ -471,7 +471,7 @@ button{font-family:inherit;cursor:pointer;border:none}
   async function snap(S, html) {
     const box = $("exportBox"); box.innerHTML = html || posterHtml(S, ALL);
     await Promise.all([...box.querySelectorAll("img")].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
-    const c = await window.html2canvas(box.firstElementChild, { scale: inTg() ? 1.4 : 2, backgroundColor: "#ecedf2", useCORS: true, logging: false });
+    const c = await window.html2canvas(box.firstElementChild, { scale: viaServer() ? 1.4 : 2, backgroundColor: "#ecedf2", useCORS: true, logging: false });
     box.innerHTML = ""; return c;
   }
   function saveBlob(blob, name) {
@@ -481,16 +481,19 @@ button{font-family:inherit;cursor:pointer;border:none}
   // Telegram ichida <a download> ishlamaydi: faylni serverga (Google Drive) yuklab, havolasini Telegram orqali ochamiz
   const P = (() => { try { return window.parent; } catch (e) { return null; } })();
   const inTg = () => { try { return !!(P && P.__ytInTg && P.__ytUpload); } catch (e) { return false; } };
+  // iPhone/iPad'da (ayniqsa o'rnatilgan ilovada) <a download> ham ishlamaydi — u yerda ham server orqali
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const viaServer = () => { try { return !!(P && P.__ytUpload && P.__ytReady && (P.__ytInTg || isIOS)); } catch (e) { return false; } };
   const toData = blob => new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = () => no(new Error("Faylni o'qib bo'lmadi")); fr.readAsDataURL(blob); });
   async function deliver(blob, name) {
-    if (!inTg()) { saveBlob(blob, name); return "Yuklab olindi"; }
+    if (!viaServer()) { saveBlob(blob, name); return "Yuklab olindi"; }
     // Server 10 MB gacha fayl qabul qiladi (base64 bilan ~13 MB)
     if (blob.size > 9.5 * 1024 * 1024) throw new Error("Fayl juda katta (" + (blob.size / 1048576).toFixed(1) + " MB). Telegram ichida oylarni alohida yuklang yoki ilovani brauzerda oching");
     note("Fayl Telegram uchun tayyorlanmoqda…");
     const r = await P.__ytUpload(name, await toData(blob));
     if (!r || !r.ok || !r.url) throw new Error((r && r.message) || "Fayl serverga yuklanmadi");
-    P.__ytOpen(r.url);
-    return "Fayl ochildi — u yerdan yuklab oling";
+    P.__ytReady(r.url, name);
+    return "Tayyor ✓ Tepadagi «Yuklab olish» tugmasini bosing";
   }
   const fname = m => `Oy_oquvchisi_${mLabel(m).replace(" ", "_")}`;
   async function run(btn, fn) {
@@ -504,7 +507,7 @@ button{font-family:inherit;cursor:pointer;border:none}
       note(`Tayyorlanmoqda… ${i + 1} / ${list.length}`);
       const c = await snap(list[i]);
       if (i) pdf.addPage([1080, 1350], "portrait");
-      pdf.addImage(c.toDataURL("image/jpeg", inTg() ? 0.8 : 0.93), "JPEG", 0, 0, 1080, 1350);
+      pdf.addImage(c.toDataURL("image/jpeg", viaServer() ? 0.8 : 0.93), "JPEG", 0, 0, 1080, 1350);
     }
     const msg = await deliver(pdf.output("blob"), name + ".pdf");
     note(`${msg} · PDF, ${list.length} bet`);
@@ -517,7 +520,7 @@ button{font-family:inherit;cursor:pointer;border:none}
       note(`Davomat tayyorlanmoqda… ${i + 1} / ${pages.length}`);
       const c = await snap(null, attHtml(pages[i]));
       if (i) pdf.addPage([1600, 1131], "landscape");
-      pdf.addImage(c.toDataURL("image/jpeg", inTg() ? 0.8 : 0.92), "JPEG", 0, 0, 1600, 1131);
+      pdf.addImage(c.toDataURL("image/jpeg", viaServer() ? 0.8 : 0.92), "JPEG", 0, 0, 1600, 1131);
     }
     const msg = await deliver(pdf.output("blob"), name + ".pdf");
     note(`${msg} · davomat PDF, ${pages.length} bet`);
