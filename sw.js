@@ -1,6 +1,6 @@
 // Yuksak ta'lim — ilovani telefonda tez ochilishi uchun fayllarni saqlab qo'yadi.
 // Ma'lumotlar (o'quvchilar, davomat) har doim serverdan olinadi, bu yerda saqlanmaydi.
-const CACHE = "yt-v8";
+const CACHE = "yt-v9";
 const CORE = ["./", "./index.html", "./config.js", "./support.js", "./student-analytics.js", "./face.js", "./manifest.webmanifest",
   "./vendor/react.production.min.js", "./vendor/react-dom.production.min.js", "./vendor/qrcode.js",
   "./vendor/phosphor-fill/style.css", "./vendor/phosphor-bold/style.css", "./icon-192.png"];
@@ -18,7 +18,7 @@ self.addEventListener("fetch", e => {
   const fresh = req.mode === "navigate" || /\.(html|js)$/.test(url.pathname) || url.pathname.endsWith("/");
   if (fresh) {
     // Avval internetdan (yangi versiya bo'lsa darhol), internet yo'q bo'lsa — saqlanganidan
-    e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(req, c)); return r; }).catch(() => caches.match(req, { ignoreSearch: true })));
+    e.respondWith(fetch(req, { cache: "no-cache" }).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(req, c)); return r; }).catch(() => caches.match(req, { ignoreSearch: true })));
   } else {
     e.respondWith(caches.match(req).then(m => m || fetch(req).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(req, c)); return r; })));
   }

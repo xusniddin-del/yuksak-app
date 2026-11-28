@@ -547,7 +547,7 @@ button{font-family:inherit;cursor:pointer;border:none}
     // joriy oyda hali kam dars bo'lsa — o'tgan oyni ko'rsatamiz
     const last = ALL[ALL.length - 1];
     if (last && last.m === CUR_M && !last.rows.some(r => r.ok) && ALL.length > 1) cur = ALL[ALL.length - 2].m;
-    note(ALL.length ? `${ALL.length} oy · ${TODAY.split("-").reverse().join(".")} gacha` : "");
+    note((ALL.length ? `${ALL.length} oy · ${TODAY.split("-").reverse().join(".")} gacha` : "") + (viaServer() ? " · Telegram rejimi" : "") + " · v9");
     render();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   })();
