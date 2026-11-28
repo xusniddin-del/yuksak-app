@@ -1649,7 +1649,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             </div>
           </div>
         </sc-if>
-        <iframe src="oy-oquvchisi.html?v=9" title="Oy o'quvchisi" style="flex:1;width:100%;max-width:700px;border:none;border-radius:14px;background:#e6eaf1"></iframe>
+        <iframe src="oy-oquvchisi.html?v=10" title="Oy o'quvchisi" style="flex:1;width:100%;max-width:700px;border:none;border-radius:14px;background:#e6eaf1"></iframe>
       </div>
     </sc-if>
     <sc-if value="{{ receipt.open }}" hint-placeholder-val="{{ false }}">
@@ -2154,11 +2154,14 @@ class Component extends DCLogic {
   }
   async sendChatImage(f) {
     if (!f) return;
-    if (!/^image\//.test(f.type)) { this.flash("Faqat rasm yuborish mumkin"); return; }
+    // Telegram ba'zan galereya rasmining turini bo'sh beradi — shuning uchun nomiga ham qaraymiz
+    const looksImg = /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif|gif|bmp)$/i.test(f.name || "") || !f.type;
+    if (!looksImg) { this.flash("Faqat rasm yuborish mumkin"); return; }
     if (f.size > 15 * 1024 * 1024) { this.flash("Rasm 15 MB dan katta bo'lmasin"); return; }
     const caption = (this.state.chatText || "").trim();
     let data;
-    try { data = await window.YTImg.resize(f, 1280, 0.8); } catch (er) { this.flash(er.message || "Rasmni o'qib bo'lmadi"); return; }
+    try { data = await window.YTImg.resize(f, 1280, 0.8); } catch (er) { this.flash("Bu rasmni ochib bo'lmadi. Boshqa rasm tanlang yoki skrinshot qilib yuboring"); return; }
+    data = "data:image/jpeg;base64," + data.slice(data.indexOf(",") + 1);   // har doim JPG bo'lib ketadi
     const pid = "p" + Date.now();
     const ch = this.state.chat || { msgs: [], members: [] };
     this.setState({ chatText: "", chat: { ...ch, msgs: [...ch.msgs, { id: pid, who: ch.me, name: "", text: caption, local: data, at: Date.now(), pending: true }] } });
