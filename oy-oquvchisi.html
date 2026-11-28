@@ -24,7 +24,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 .chip.on{background:linear-gradient(180deg,#ff8a45,#f26a21);color:#fff}
 .chip small{font-size:11px;font-weight:600;opacity:.8}
 .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.btn{height:40px;padding:0 14px;border-radius:12px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:7px;background:#eef2f7;color:#14202e}
+.btn{height:44px;padding:0 16px;border-radius:13px;font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:7px;background:#eef2f7;color:#14202e}
 .btn.main{background:linear-gradient(180deg,#ff8a45,#f26a21);color:#fff}
 .btn:disabled{opacity:.55}
 .note{font-size:12.5px;color:#5a6676}
@@ -165,7 +165,7 @@ button{font-family:inherit;cursor:pointer;border:none}
   <div class="tabs" id="tabs"><button data-t="poster" class="on"><i class="ph-fill ph-trophy"></i>Oy o'quvchisi</button><button data-t="att"><i class="ph-fill ph-calendar-check"></i>Davomat</button></div>
   <div class="months" id="months"></div>
   <div class="actions">
-    <button class="btn main" id="bPdf"><i class="ph-bold ph-file-pdf"></i>Shu oy · PDF</button>
+    <button class="btn main" id="bPdf"><i class="ph-bold ph-download-simple"></i>Shu oy · PDF</button>
     <button class="btn" id="bAll"><i class="ph-bold ph-files"></i>Barcha oylar · PDF</button>
     <button class="btn" id="bPng"><i class="ph-bold ph-image"></i>PNG (Instagram)</button>
     <span class="note" id="note"></span>
@@ -478,6 +478,18 @@ button{font-family:inherit;cursor:pointer;border:none}
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
   }
+  // Telegram ichida <a download> ishlamaydi: faylni serverga (Google Drive) yuklab, havolasini Telegram orqali ochamiz
+  const P = (() => { try { return window.parent; } catch (e) { return null; } })();
+  const inTg = () => { try { return !!(P && P.__ytInTg && P.__ytUpload); } catch (e) { return false; } };
+  const toData = blob => new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = () => no(new Error("Faylni o'qib bo'lmadi")); fr.readAsDataURL(blob); });
+  async function deliver(blob, name) {
+    if (!inTg()) { saveBlob(blob, name); return "Yuklab olindi"; }
+    note("Fayl Telegram uchun tayyorlanmoqda…");
+    const r = await P.__ytUpload(name, await toData(blob));
+    if (!r || !r.ok || !r.url) throw new Error((r && r.message) || "Fayl serverga yuklanmadi");
+    P.__ytOpen(r.url);
+    return "Fayl ochildi — u yerdan yuklab oling";
+  }
   const fname = m => `Oy_oquvchisi_${mLabel(m).replace(" ", "_")}`;
   async function run(btn, fn) {
     const all = [...document.querySelectorAll(".btn")]; all.forEach(b => b.disabled = true);
@@ -492,8 +504,8 @@ button{font-family:inherit;cursor:pointer;border:none}
       if (i) pdf.addPage([1080, 1350], "portrait");
       pdf.addImage(c.toDataURL("image/jpeg", 0.93), "JPEG", 0, 0, 1080, 1350);
     }
-    saveBlob(pdf.output("blob"), name + ".pdf");
-    note(`PDF yuklab olindi · ${list.length} bet`);
+    const msg = await deliver(pdf.output("blob"), name + ".pdf");
+    note(`${msg} · PDF, ${list.length} bet`);
   }
   async function makeAttPdf(months, name) {
     const pages = months.flatMap(m => attPages(m));
@@ -505,8 +517,8 @@ button{font-family:inherit;cursor:pointer;border:none}
       if (i) pdf.addPage([1600, 1131], "landscape");
       pdf.addImage(c.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 1600, 1131);
     }
-    saveBlob(pdf.output("blob"), name + ".pdf");
-    note(`Davomat PDF yuklab olindi · ${pages.length} bet`);
+    const msg = await deliver(pdf.output("blob"), name + ".pdf");
+    note(`${msg} · davomat PDF, ${pages.length} bet`);
   }
   $("bPdf").onclick = () => run(null, () => mode === "att" ? makeAttPdf([cur], `Davomat_${mLabel(cur).replace(" ", "_")}`) : makePdf([ALL.find(z => z.m === cur)], fname(cur)));
   $("bAll").onclick = () => run(null, () => mode === "att" ? makeAttPdf(ALL.map(z => z.m), `Davomat_${TODAY.split("-").reverse().join(".")}_gacha`) : makePdf(ALL.filter(z => z.rows.length), `Oy_oquvchilari_${TODAY}`));
@@ -515,8 +527,8 @@ button{font-family:inherit;cursor:pointer;border:none}
     const c = await snap(ALL.find(z => z.m === cur));
     const out = document.createElement("canvas"); out.width = 1080; out.height = 1350;
     out.getContext("2d").drawImage(c, 0, 0, 1080, 1350);
-    await new Promise(r => out.toBlob(b => { saveBlob(b, fname(cur) + ".png"); r(); }, "image/png"));
-    note("PNG yuklab olindi · 1080 × 1350");
+    const blob = await new Promise(r => out.toBlob(r, "image/png"));
+    note(`${await deliver(blob, fname(cur) + ".png")} · PNG 1080 × 1350`);
   });
 
   // ================= ISHGA TUSHIRISH =================
