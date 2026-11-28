@@ -77,16 +77,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
               <i class="ph-bold ph-caret-right"></i>
             </button>
           </sc-if>
-          <button onClick="{{ openOyq }}" style="background:linear-gradient(135deg,#ffc94a 0%,#ff9f1a 100%);border-radius:20px;padding:14px;display:flex;gap:12px;align-items:center;color:#fff;text-align:left;box-shadow:0 10px 24px rgba(255,150,20,0.32)">
-            <span style="width:44px;height:44px;border-radius:14px;background:#2c3747;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ph-fill ph-trophy" style="font-size:24px"></i></span>
-            <div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:16px;font-weight:800">Oy o'quvchisi · Davomat</span><span style="font-size:12px;opacity:0.95">Eng yaxshi o'quvchi plakati va oylik davomat PDF</span></div>
-            <i class="ph-bold ph-caret-right"></i>
-          </button>
-          <button onClick="{{ v3.openChats }}" style="background:#222c3a;border:1px solid #2c3747;border-radius:20px;padding:14px;display:flex;gap:12px;align-items:center;color:#fff;text-align:left">
-            <span style="width:44px;height:44px;border-radius:14px;background:linear-gradient(180deg,#4fb0ff,#1f7fea);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ph-fill ph-chats-circle" style="font-size:24px"></i></span>
-            <div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:16px;font-weight:800">Guruh chatlari</span><span style="font-size:12px;opacity:0.9">O'quvchilar bilan yozishish · kim online</span></div>
-            <i class="ph-bold ph-caret-right"></i>
-          </button>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+            <button onClick="{{ openOyq }}" style="background:linear-gradient(135deg,#ffc94a,#ff9f1a);border-radius:20px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;color:#2a1a00;text-align:left;min-height:112px">
+              <span style="width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,0.35);display:flex;align-items:center;justify-content:center"><i class="ph-fill ph-trophy" style="font-size:22px"></i></span>
+              <span style="display:flex;flex-direction:column"><span style="font-size:16px;font-weight:800">Oy o'quvchisi</span><span style="font-size:12.5px;opacity:0.8">Plakat va davomat PDF</span></span>
+            </button>
+            <button onClick="{{ v3.openChats }}" style="background:#222c3a;border-radius:20px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;color:#f2f5f8;text-align:left;min-height:112px">
+              <span style="width:40px;height:40px;border-radius:12px;background:#2f86ea;display:flex;align-items:center;justify-content:center"><i class="ph-fill ph-chats-circle" style="font-size:22px;color:#fff"></i></span>
+              <span style="display:flex;flex-direction:column"><span style="font-size:16px;font-weight:800">Guruh chatlari</span><span style="font-size:12.5px;color:#8b9bb0">Kim online</span></span>
+            </button>
+          </div>
           <sc-if value="{{ hero.show }}" hint-placeholder-val="{{ true }}">
             <div style="background:linear-gradient(135deg,#ffbf3a 0%,#ff9500 100%);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 28px rgba(255,140,0,0.35),inset 0 1px 0 rgba(255,255,255,0.5)">
               <div style="display:flex;justify-content:space-between;align-items:center">
@@ -350,60 +350,50 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
       <sc-if value="{{ is.s_home }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:14px">
-          <div style="display:flex;align-items:center;gap:12px;padding:0 4px">
+          <div style="display:flex;align-items:center;gap:12px;padding:0 2px">
             <div style="{{ me.avatarStyle }}">{{ me.initials }}</div>
             <div style="display:flex;flex-direction:column;flex:1;min-width:0">
-              <span style="font-size:19px;font-weight:800">Salom, {{ me.first }}!</span>
-              <span style="font-size:12px;opacity:0.9">{{ me.group }} · {{ me.level }}</span>
+              <span style="font-size:20px;font-weight:800">Salom, {{ me.first }}!</span>
+              <span style="font-size:13px;color:#8b9bb0">{{ me.group }}</span>
             </div>
+            <button onClick="{{ me.goShop }}" style="height:38px;border-radius:19px;background:#2b2a22;color:#ffd66b;font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px;padding:0 13px"><i class="ph-fill ph-coins" style="font-size:18px"></i>{{ me.coins }}</button>
           </div>
-          <div style="background:linear-gradient(135deg,#ffbf3a 0%,#ff9500 100%);border-radius:24px;padding:18px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 12px 28px rgba(255,140,0,0.35),inset 0 1px 0 rgba(255,255,255,0.5)">
-            <div style="display:flex;flex-direction:column;gap:2px">
-              <span style="font-size:13px;font-weight:600;opacity:0.95">Mening coinlarim</span>
-              <span style="font-size:40px;font-weight:800;line-height:1">{{ me.coins }}</span>
-              <span style="font-size:12px;font-weight:600">Guruhda {{ me.rank }}-o'rin / {{ me.peersCount }}</span>
-            </div>
-            <i class="ph-fill ph-coins" style="font-size:60px;opacity:0.9"></i>
-          </div>
-          <button onClick="{{ v2.qr.scan }}" style="background:#fff;color:#1f7a45;border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;text-align:left;box-shadow:0 10px 24px rgba(0,0,0,0.15)">
-            <span style="width:44px;height:44px;border-radius:14px;background:linear-gradient(180deg,#3ed17a,#1fa85a);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ph-bold ph-qr-code" style="font-size:24px"></i></span>
-            <div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:16px;font-weight:800">Darsga keldim</span><span style="font-size:12px;color:#4a6b57">Ustoz ekranidagi QR kodni skanerlang</span></div>
-            <i class="ph-bold ph-caret-right"></i>
-          </button>
-          <button onClick="{{ v2.qr.toggle }}" style="align-self:center;background:transparent;color:#fff;font-size:12px;font-weight:600;opacity:0.9;text-decoration:underline;margin-top:-6px">Kodni qo'lda kiritish</button>
-          <sc-if value="{{ v2.qr.manual }}" hint-placeholder-val="{{ false }}">
-            <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:12px;display:flex;gap:8px">
-              <input inputMode="numeric" placeholder="______" value="{{ v2.qr.code }}" onChange="{{ v2.qr.onCode }}" style="flex:1;min-width:0;height:46px;border-radius:12px;border:none;background:rgba(255,255,255,0.95);color:#14202e;font:inherit;font-size:22px;font-weight:800;letter-spacing:6px;text-align:center;outline:none">
-              <button onClick="{{ v2.qr.send }}" style="height:46px;padding:0 16px;border-radius:12px;background:#fff;color:#1f7a45;font-size:14px;font-weight:800">Yuborish</button>
-            </div>
-          </sc-if>
-          <sc-if value="{{ me.hasNext }}" hint-placeholder-val="{{ true }}">
-            <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center">
-              <span style="{{ me.groupIcon }}"><i class="{{ me.icon }}" style="font-size:20px"></i></span>
-              <div style="display:flex;flex-direction:column;flex:1;min-width:0">
-                <span style="font-size:12px;opacity:0.9">Keyingi dars</span>
-                <span style="font-size:16px;font-weight:800">{{ me.nextWhen }}</span>
-                <span style="font-size:12px;opacity:0.9">{{ me.nextRoom }}</span>
+          <div style="border-radius:24px;background:linear-gradient(135deg,#2f86ea,#1f5fb8);padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 28px rgba(31,95,184,0.35)">
+            <sc-if value="{{ me.hasNext }}" hint-placeholder-val="{{ true }}">
+              <span style="align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:0.06em;background:rgba(255,255,255,0.18);padding:5px 10px;border-radius:10px">KEYINGI DARS</span>
+              <div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:20px;font-weight:800">{{ me.nextWhen }}</span><span style="font-size:14px;color:#d7e8fb">{{ me.group }} · {{ me.nextRoom }}</span></div>
+            </sc-if>
+            <sc-if value="{{ me.noNext }}" hint-placeholder-val="{{ false }}"><span style="font-size:17px;font-weight:800">Yaqin kunlarda dars yo'q</span></sc-if>
+            <button onClick="{{ v2.qr.scan }}" style="height:48px;border-radius:15px;background:#fff;color:#1f5fb8;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px"><i class="ph-bold ph-qr-code" style="font-size:20px"></i>Darsga keldim — QR</button>
+            <button onClick="{{ v2.qr.toggle }}" style="align-self:center;background:transparent;color:#d7e8fb;font-size:12.5px;font-weight:600;text-decoration:underline;margin-top:-4px">Kodni qo'lda kiritish</button>
+            <sc-if value="{{ v2.qr.manual }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;gap:8px">
+                <input inputMode="numeric" placeholder="______" value="{{ v2.qr.code }}" onChange="{{ v2.qr.onCode }}" style="flex:1;min-width:0;height:46px;border-radius:12px;border:none;background:#fff;color:#14202e;font:inherit;font-size:22px;font-weight:800;letter-spacing:6px;text-align:center;outline:none">
+                <button onClick="{{ v2.qr.send }}" style="height:46px;padding:0 16px;border-radius:12px;background:#17202c;color:#fff;font-size:14px;font-weight:800">Yuborish</button>
               </div>
-            </div>
-          </sc-if>
-          <span style="font-size:20px;font-weight:800;padding:6px 4px 0">Bugungi natija</span>
+            </sc-if>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+            <sc-for list="{{ me.tiles }}" as="t" hint-placeholder-count="4">
+              <button onClick="{{ t.go }}" style="background:#222c3a;border-radius:20px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:112px;color:#f2f5f8;text-align:left">
+                <span style="{{ t.ic }}"><i class="{{ t.icon }}" style="font-size:22px;color:#fff"></i></span>
+                <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:20px;font-weight:800">{{ t.big }}</span><span style="font-size:13px;color:#8b9bb0">{{ t.label }}</span></span>
+              </button>
+            </sc-for>
+          </div>
+          <span style="font-size:18px;font-weight:800;padding:4px 2px 0">Bugungi natija</span>
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
             <sc-for list="{{ me.today }}" as="t" hint-placeholder-count="3">
-              <div style="background:rgba(255,255,255,0.18);border:1px solid #2c3747;border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center">
-                <span style="font-size:18px;font-weight:800">{{ t.v }}</span><span style="font-size:11px;opacity:0.9">{{ t.l }}</span>
+              <div style="background:#222c3a;border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center">
+                <span style="font-size:17px;font-weight:800">{{ t.v }}</span><span style="font-size:11px;color:#8b9bb0">{{ t.l }}</span>
               </div>
             </sc-for>
           </div>
-          <span style="font-size:20px;font-weight:800;padding:6px 4px 0">Oxirgi baholarim</span>
-          <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:12px;display:flex;align-items:flex-end;gap:4px;height:70px">
+          <span style="font-size:18px;font-weight:800;padding:4px 2px 0">Oxirgi baholarim</span>
+          <div style="background:#222c3a;border-radius:18px;padding:12px;display:flex;align-items:flex-end;gap:4px;height:70px">
             <sc-for list="{{ me.grades }}" as="g" hint-placeholder-count="10">
               <div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px"><span style="font-size:10px;font-weight:800">{{ g.n }}</span><div style="{{ g.barStyle }}"></div></div>
             </sc-for>
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-            <div style="background:#222c3a;border:1px solid #2c3747;border-radius:16px;padding:12px;display:flex;flex-direction:column"><span style="font-size:11px;opacity:0.9">Davomatim</span><span style="font-size:22px;font-weight:800">{{ me.attPct }}</span></div>
-            <div style="background:#222c3a;border:1px solid #2c3747;border-radius:16px;padding:12px;display:flex;flex-direction:column"><span style="font-size:11px;opacity:0.9">O'rtacha baho</span><span style="font-size:22px;font-weight:800">{{ me.avg }}</span></div>
           </div>
         </div>
       </sc-if>
@@ -432,18 +422,30 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       </sc-if>
 
       <sc-if value="{{ is.s_rank }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;flex-direction:column;gap:8px">
-          <sc-for list="{{ me.board }}" as="b" hint-placeholder-count="6">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span style="font-size:14px;color:#a3a9b3;padding:0 2px">Darsga kel, vazifa topshir, coin to'pla — yuqoriga chiq</span>
+          <div style="display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end;margin-top:14px">
+            <sc-for list="{{ me.podium }}" as="p" hint-placeholder-count="3">
+              <div style="{{ p.card }}">
+                <sc-if value="{{ p.crown }}" hint-placeholder-val="{{ false }}"><i class="ph-fill ph-crown-simple" style="position:absolute;top:-18px;left:50%;margin-left:-13px;font-size:26px;color:#ffd24a"></i></sc-if>
+                <div style="{{ p.avatarStyle }}">{{ p.initials }}</div>
+                <span style="{{ p.numStyle }}">{{ p.rank }}</span>
+                <span style="font-size:14px;font-weight:700;text-align:center;line-height:1.2">{{ p.short }}</span>
+                <span style="display:flex;align-items:center;gap:4px;font-size:15px;font-weight:800;color:#ffd24a"><i class="ph-fill ph-coins"></i>{{ p.coins }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <sc-for list="{{ me.rest }}" as="b" hint-placeholder-count="4">
             <div style="{{ b.rowStyle }}">
-              <span style="{{ b.rankStyle }}">{{ b.rank }}</span>
+              <span style="width:24px;font-size:15px;font-weight:700;color:#a3a9b3;text-align:center">{{ b.rank }}</span>
               <div style="{{ b.avatarStyle }}">{{ b.initials }}</div>
-              <span style="font-size:15px;font-weight:700;flex:1;min-width:0">{{ b.name }}</span>
+              <span style="font-size:15px;font-weight:700;flex:1;min-width:0">{{ b.label }}</span>
               <span style="display:flex;align-items:center;gap:4px;font-size:15px;font-weight:800"><i class="ph-fill ph-coins" style="color:#ffd66b"></i>{{ b.coins }}</span>
             </div>
           </sc-for>
-          <div style="background:#222c3a;border:1px solid #2c3747;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;margin-top:6px">
+          <div style="background:#222c3a;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;margin-top:4px">
             <span style="font-size:14px;font-weight:800">Coin qanday yig'iladi</span>
-            <span style="font-size:12px;line-height:1.5;opacity:0.95">Darsga kelish +1 · Faol ishtirok +1 · Vazifa +1 · Do'stni olib kelish +50 · Reklama (50 kishi) +30</span>
+            <span style="font-size:12.5px;line-height:1.5;color:#c9d3df">Darsga kelish +1 · Faol ishtirok +1 · Vazifa +1 · Do'stni olib kelish +50 · Reklama (50 kishi) +30</span>
           </div>
         </div>
       </sc-if>
@@ -1255,23 +1257,27 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       </sc-if>
 
       <sc-if value="{{ is.s_shop }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;flex-direction:column;gap:12px">
-          <div style="background:linear-gradient(135deg,#ffbf3a 0%,#ff9500 100%);border-radius:24px;padding:18px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 12px 28px rgba(255,140,0,0.35)">
-            <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:600">Ishlatish mumkin</span><span style="font-size:40px;font-weight:800;line-height:1">{{ v2.sShop.avail }}</span><span style="font-size:12px;font-weight:600">Jami {{ v2.sShop.coins }} coin{{ v2.sShop.pendingLabel }}</span></div>
-            <i class="ph-fill ph-gift" style="font-size:58px;opacity:0.9"></i>
+        <div style="display:flex;flex-direction:column;gap:12px;margin:-12px -14px 0;padding:18px 14px 0;border-radius:0 0 28px 28px;background:radial-gradient(90% 60% at 50% 10%,rgba(122,42,120,0.75) 0%,rgba(61,20,70,0.45) 55%,transparent 100%)">
+          <div style="display:flex;flex-direction:column;align-items:center">
+            <span style="width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1a8 0%,#ffd24a 35%,#e09a12 75%,#b8740b 100%);box-shadow:0 14px 40px rgba(242,163,33,0.45);display:flex;align-items:center;justify-content:center">
+              <span style="width:76px;height:76px;border-radius:50%;border:4px solid rgba(255,255,255,0.35);display:flex;align-items:center;justify-content:center"><i class="ph-fill ph-coins" style="font-size:36px;color:#8a5300"></i></span>
+            </span>
+            <span style="display:flex;align-items:baseline;gap:8px;margin-top:14px"><span style="font-size:44px;font-weight:800;line-height:1">{{ v2.sShop.avail }}</span><span style="font-size:19px;font-weight:700;opacity:0.85">coin</span></span>
+            <span style="font-size:14px;color:#e3c9e6;margin-top:6px">Sovg'aga almashtirish mumkin · jami {{ v2.sShop.coins }}</span>
           </div>
-          <sc-if value="{{ v2.sShop.noItems }}" hint-placeholder-val="{{ false }}"><div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:14px;font-size:14px">Do'konda hali sovg'a yo'q. Tez orada qo'shiladi! 🎁</div></sc-if>
-          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
-            <sc-for list="{{ v2.sShop.items }}" as="i" hint-placeholder-count="4">
-              <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:14px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">
-                <span style="width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,0.92);display:flex;align-items:center;justify-content:center;font-size:30px">{{ i.icon }}</span>
-                <span style="font-size:14px;font-weight:800;line-height:1.25;min-height:35px">{{ i.title }}</span>
-                <span style="display:flex;align-items:center;gap:4px;font-size:15px;font-weight:800"><i class="ph-fill ph-coins" style="color:#ffd66b"></i>{{ i.priceLabel }}</span>
-                <span style="font-size:11px;opacity:0.85">{{ i.stockLabel }}</span>
-                <button onClick="{{ i.buy }}" style="{{ i.btnStyle }};width:100%">{{ i.btnLabel }}</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span style="font-size:19px;font-weight:800">Sovg'alar</span><span style="font-size:12.5px;color:#e3c9e6">har hafta yangilanadi</span></div>
+          <sc-if value="{{ v2.sShop.noItems }}" hint-placeholder-val="{{ false }}"><div style="background:#222c3a;border-radius:18px;padding:14px;font-size:14px">Do'konda hali sovg'a yo'q. Tez orada qo'shiladi!</div></sc-if>
+          <sc-for list="{{ v2.sShop.items }}" as="i" hint-placeholder-count="4">
+            <div style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,210,74,0.3);border-radius:20px;padding:10px 12px 10px 10px;display:flex;align-items:center;gap:12px">
+              <span style="width:60px;height:60px;flex-shrink:0;border-radius:15px;background:linear-gradient(160deg,#ffb86b,#f26a21);display:flex;align-items:center;justify-content:center;font-size:30px">{{ i.icon }}</span>
+              <div style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0">
+                <span style="font-size:15.5px;font-weight:700;line-height:1.25">{{ i.title }}</span>
+                <span style="display:flex;align-items:center;gap:4px;font-size:17px;font-weight:800;color:#ffd24a"><i class="ph-fill ph-coins"></i>{{ i.priceLabel }}</span>
+                <span style="font-size:11.5px;color:#c9b6cf">{{ i.stockLabel }}</span>
               </div>
-            </sc-for>
-          </div>
+              <button onClick="{{ i.buy }}" style="{{ i.btnStyle }};flex-shrink:0;padding:0 14px">{{ i.btnLabel }}</button>
+            </div>
+          </sc-for>
           <sc-if value="{{ v2.sShop.hasOrders }}" hint-placeholder-val="{{ false }}">
             <span style="font-size:20px;font-weight:800;padding:6px 4px 0">Mening so'rovlarim</span>
             <div style="background:#222c3a;border:1px solid #2c3747;border-radius:18px;padding:4px 14px">
@@ -2839,6 +2845,21 @@ class Component extends DCLogic {
     const daysLeft = PAYDAY - +TODAY.slice(8, 10);
     const me = { ...ME, coins: ME.coins || 0, first: ME.name.split(" ")[0], initials: ini(ME.name), avatarStyle: av(ME.id, 48) + ";border:2px solid rgba(255,255,255,0.8)", group: MEG.name, icon: MEG.icon, groupIcon: iw(MEG.c, 44, 14),
       rank: myRank, peersCount: mPeers.length,
+      noNext: !nextL, goShop: () => this.tab("s_shop"),
+      tiles: [
+        ["ph-fill ph-check-square", TASKS.filter(t => { const h = s.hw.find(x => x.sid === ME.id && x.task === t.title); return !h || h.status === "rejected"; }).length + " ta yangi", "Vazifalar", "#9b7bf0", () => this.tab("s_hw")],
+        ["ph-fill ph-trophy", myRank + "-o'rin", "Guruh reytingi", "#f2a321", () => this.tab("s_rank")],
+        ["ph-fill ph-calendar-check", MR ? MR.attPct + "%" : "—", "Davomat", "#2fb25a", () => this.flash(MR ? `Davomat: ${MR.attended}/${MR.lessonsTotal} dars` : "Hali davomat yo'q")],
+        ["ph-fill ph-chats-circle", "Chat", "Guruh chati", "#2f86ea", () => this.tab("chat")]
+      ].map(([icon, big, label, c, go]) => ({ icon, big, label, go, ic: `width:40px;height:40px;border-radius:12px;background:${c};display:flex;align-items:center;justify-content:center` })),
+      podium: [1, 0, 2].filter(i => mPeers[i]).map(i => { const p = mPeers[i], top = i === 0, mine = p.id === ME.id;
+        return { rank: i + 1, crown: top, initials: ini(p.name), short: mine ? "Siz" : p.name.split(" ")[0], coins: p.coins || 0,
+          avatarStyle: av(p.id, top ? 64 : 52) + `;box-shadow:0 0 0 3px ${top ? "#ffd24a" : "rgba(255,255,255,0.25)"}`,
+          numStyle: `width:24px;height:24px;border-radius:50%;margin-top:-14px;background:${top ? "#ffd24a" : "#3a3f48"};color:${top ? "#3a2300" : "#fff"};font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #17202c`,
+          card: `position:relative;border-radius:20px;padding:${top ? 20 : 14}px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;background:${top ? "linear-gradient(180deg,rgba(255,210,74,0.22),rgba(255,210,74,0.06))" : "#222c3a"};border:1px solid ${top ? "rgba(255,210,74,0.55)" : "#2c3747"}${mine ? ";box-shadow:inset 0 0 0 2px #5aa9f2" : ""}` }; }),
+      rest: mPeers.slice(3).map((p, k) => { const mine = p.id === ME.id;
+        return { rank: k + 4, initials: ini(p.name), label: mine ? "Siz · " + p.name.split(" ")[0] : p.name, coins: p.coins || 0, avatarStyle: av(p.id, 40),
+          rowStyle: `display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:16px;background:${mine ? "rgba(255,210,74,0.12)" : "#222c3a"};border:1px solid ${mine ? "rgba(255,210,74,0.6)" : "transparent"}` }; }),
       hasNext: !!nextL, nextWhen: nextL ? `${nextL.date === TODAY ? "Bugun" : dayLabel(nextL.date)}, ${nextL.time}–${nextL.end}` : "", nextRoom: nextL ? nextL.room : "",
       today: [{ v: ATTW[tSt], l: "davomat" }, { v: String(tGr), l: "dars bahosi" }, { v: "+" + ((todayL && todayL.coins && todayL.coins[ME.id]) || 0), l: "bugungi coin" }],
       grades: (MR ? MR.grades.slice(-10) : []).map(g => ({ ...g, barStyle: `width:100%;max-width:16px;height:${g.n * 8}px;border-radius:5px 5px 2px 2px;background:${g.n >= 5 ? "#3ed17a" : g.n === 4 ? "#7cc4ff" : g.n === 3 ? "#ffd66b" : "#ff8a8a"}` })),
