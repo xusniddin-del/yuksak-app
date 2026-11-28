@@ -168,7 +168,7 @@ button{font-family:inherit;cursor:pointer;border:none}
     <button class="btn main" id="bPdf"><i class="ph-bold ph-download-simple"></i>Shu oy · PDF</button>
     <button class="btn" id="bAll"><i class="ph-bold ph-files"></i>Barcha oylar · PDF</button>
     <button class="btn" id="bPng"><i class="ph-bold ph-image"></i>PNG (Instagram)</button>
-    <span class="note" id="note"></span>
+    <span class="note" id="note"></span><span class="note" id="ver" style="margin-left:auto;opacity:.6"></span>
   </div>
   <div class="demo" id="demo" style="display:none">Bu namuna ma'lumot. Ilova ichidagi «Oy o'quvchisi · Davomat» tugmasi orqali ochsangiz, haqiqiy davomat bo'yicha chiqadi.</div>
 </div>
@@ -483,7 +483,9 @@ button{font-family:inherit;cursor:pointer;border:none}
   const inTg = () => { try { return !!(P && P.__ytInTg && P.__ytUpload); } catch (e) { return false; } };
   // iPhone/iPad'da (ayniqsa o'rnatilgan ilovada) <a download> ham ishlamaydi — u yerda ham server orqali
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  const viaServer = () => { try { return !!(P && P.__ytUpload && P.__ytReady && (P.__ytInTg || isIOS)); } catch (e) { return false; } };
+  // Telefonda (Telegram, APK ilova, o'rnatilgan sayt) blob yuklash ishonchsiz — hammasi server orqali
+  const isPhone = isIOS || /Android|Mobi|wv\)/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 0 && matchMedia("(pointer: coarse)").matches);
+  const viaServer = () => { try { return !!(P && P.__ytUpload && P.__ytReady && (P.__ytInTg || isPhone)); } catch (e) { return false; } };
   const toData = blob => new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = () => no(new Error("Faylni o'qib bo'lmadi")); fr.readAsDataURL(blob); });
   async function deliver(blob, name) {
     if (!viaServer()) { saveBlob(blob, name); return "Yuklab olindi"; }
@@ -550,7 +552,8 @@ button{font-family:inherit;cursor:pointer;border:none}
     // joriy oyda hali kam dars bo'lsa — o'tgan oyni ko'rsatamiz
     const last = ALL[ALL.length - 1];
     if (last && last.m === CUR_M && !last.rows.some(r => r.ok) && ALL.length > 1) cur = ALL[ALL.length - 2].m;
-    note((ALL.length ? `${ALL.length} oy · ${TODAY.split("-").reverse().join(".")} gacha` : "") + (viaServer() ? " · Telegram rejimi" : "") + " · v10");
+    note(ALL.length ? `${ALL.length} oy · ${TODAY.split("-").reverse().join(".")} gacha` : "");
+    $("ver").textContent = "v11" + (viaServer() ? " · telefon rejimi" : "");
     render();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   })();
