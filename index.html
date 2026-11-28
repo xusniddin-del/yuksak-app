@@ -1636,6 +1636,19 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           <span style="font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px"><i class="ph-fill ph-trophy" style="color:#ffc94a"></i>Oy o'quvchisi · Davomat</span>
           <button onClick="{{ closeOyq }}" style="background:rgba(255,255,255,0.15);color:#fff;border-radius:10px;height:38px;padding:0 14px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px"><i class="ph-bold ph-x"></i>Yopish</button>
         </div>
+        <sc-if value="{{ oyqLink.show }}" hint-placeholder-val="{{ false }}">
+          <div style="width:100%;max-width:700px;background:#fff;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,0.3)">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="width:40px;height:40px;border-radius:12px;background:#fde4d5;color:#f26a21;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ph-fill ph-file-arrow-down" style="font-size:22px"></i></span>
+              <div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:14px;font-weight:800;color:#17171c">Fayl tayyor ✓</span><span style="font-size:12px;color:#77777f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ oyqLink.name }}</span></div>
+              <button onClick="{{ oyqLink.close }}" aria-label="Yopish" style="width:32px;height:32px;border-radius:50%;background:#f1f1f5;color:#77777f;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ph-bold ph-x"></i></button>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button onClick="{{ oyqLink.download }}" style="flex:1;height:46px;border-radius:13px;background:linear-gradient(180deg,#ff8a45,#f26a21);color:#fff;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px"><i class="ph-bold ph-download-simple" style="font-size:19px"></i>Yuklab olish</button>
+              <button onClick="{{ oyqLink.open }}" style="height:46px;padding:0 14px;border-radius:13px;background:#f1f1f5;color:#17171c;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px"><i class="ph-bold ph-arrow-square-out"></i>Ochish</button>
+            </div>
+          </div>
+        </sc-if>
         <iframe src="oy-oquvchisi.html" title="Oy o'quvchisi" style="flex:1;width:100%;max-width:700px;border:none;border-radius:14px;background:#e6eaf1"></iframe>
       </div>
     </sc-if>
@@ -3190,7 +3203,19 @@ class Component extends DCLogic {
       goProfile: () => this.tab("profile"), goGroups: () => this.tab("groups"), goHw: () => this.setState({ screen: "homework", stack: [], hwFilter: "new" }),
       bot, openBotSettings: () => this.push("bot"),
       grp, stu, rep, pdfOpen: !!s.pdfOpen, closePdf: () => this.setState({ pdfOpen: false }),
-      oyqOpen: !!s.oyqOpen, closeOyq: () => this.setState({ oyqOpen: false }),
+      oyqOpen: !!s.oyqOpen, closeOyq: () => this.setState({ oyqOpen: false, oyqLink: null }),
+      // Tayyor fayl: Telegram havolani faqat tugma bosilganda ochadi — shuning uchun alohida tugma
+      oyqLink: !s.oyqLink ? { show: false } : {
+        show: true, name: s.oyqLink.name,
+        download: () => {
+          const L = s.oyqLink, tg = window.Telegram && window.Telegram.WebApp, id = (/\/d\/([^/]+)/.exec(L.url) || [])[1];
+          if (tg && tg.initData && tg.downloadFile && tg.isVersionAtLeast && tg.isVersionAtLeast("8.0") && id) {
+            try { tg.downloadFile({ url: "https://drive.google.com/uc?export=download&id=" + id, file_name: L.name }); return; } catch (e) {}
+          }
+          if (tg && tg.initData && tg.openLink) tg.openLink(L.url); else window.open(L.url, "_blank");
+        },
+        open: () => { const tg = window.Telegram && window.Telegram.WebApp; if (tg && tg.initData && tg.openLink) tg.openLink(s.oyqLink.url); else window.open(s.oyqLink.url, "_blank"); },
+        close: () => this.setState({ oyqLink: null }) },
       openOyq: () => {
         // Oy o'quvchisi sahifasiga kerakli ma'lumotlarni beramiz (fayllar va to'lovlarsiz — joy tejash uchun)
         const pack = withPhoto => ({
@@ -3206,6 +3231,7 @@ class Component extends DCLogic {
         window.__ytUpload = (name, data) => this.call("upload", { name, data });
         window.__ytOpen = u => { const tg = window.Telegram && window.Telegram.WebApp; if (tg && tg.initData && tg.openLink) tg.openLink(u); else window.open(u, "_blank"); };
         window.__ytInTg = !!(window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData);
+        window.__ytReady = (url, name) => this.setState({ oyqLink: { url, name } });
         this.flush(); this.setState({ oyqOpen: true });
       },
       days: DAYS.map(x => { const on = x.date === s.day; const has = s.lessons.some(l => l.date === x.date && l.status !== "cancel" && l.status !== "moved");
