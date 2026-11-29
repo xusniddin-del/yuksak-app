@@ -19,16 +19,11 @@ android {
 
     // Doimiy imzo: har yangi versiya eskisining ustidan o'rnatiladi (o'chirish shart emas)
     signingConfigs {
-        // Kalit GitHub Secrets'dan olinadi (APP_KEYSTORE_B64, APP_KEYSTORE_PASSWORD).
-        // Sirlar hali qo'shilmagan bo'lsa — eski kalit bilan (ilova buzilmasin).
+        // Kalit faqat GitHub Secrets'dan olinadi (APP_KEYSTORE_B64, APP_KEYSTORE_PASSWORD)
         create("ustozim") {
-            val ks = System.getenv("APP_KEYSTORE_FILE")
-            val pw = System.getenv("APP_KEYSTORE_PASSWORD")
-            if (ks != null && pw != null && file(ks).exists()) {
-                storeFile = file(ks); storePassword = pw; keyAlias = "ustozim"; keyPassword = pw
-            } else {
-                storeFile = file("ustozim-app.keystore"); storePassword = "ustozimapp"; keyAlias = "ustozim"; keyPassword = "ustozimapp"
-            }
+            val pw = System.getenv("APP_KEYSTORE_PASSWORD") ?: error("APP_KEYSTORE_PASSWORD sirri yo'q")
+            storeFile = file(System.getenv("APP_KEYSTORE_FILE") ?: error("APP_KEYSTORE_B64 sirri yo'q"))
+            storePassword = pw; keyAlias = "ustozim"; keyPassword = pw
         }
     }
 
