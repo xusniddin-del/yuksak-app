@@ -29,7 +29,7 @@
 <script src="student-analytics.js"></script>
 <script src="vendor/qrcode.js"></script>
 <style>
-.lt::placeholder{color:#8a94a3;opacity:1}html,body{height:100%;overscroll-behavior:none}body{margin:0;background:#2f6fe0;font-family:"Onest",system-ui,sans-serif;color:#fff}
+.lt::placeholder{color:#8a94a3;opacity:1}html,body{height:100%;overscroll-behavior:none}:root{color-scheme:dark}select option{background:#222c3a;color:#f2f5f8}body{margin:0;background:#2f6fe0;font-family:"Onest",system-ui,sans-serif;color:#fff}
 a{color:#7cc4ff}a:hover{color:#a8d8ff}
 input::placeholder,textarea::placeholder{color:rgba(255,255,255,0.6)}
 button{font-family:inherit;cursor:pointer;border:none}
@@ -52,7 +52,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         <span style="font-size:22px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">{{ title }}</span>
         <span style="font-size:12px;color:rgba(255,255,255,0.8)">{{ subtitle }}</span>
       </div>
-      <button style="background:rgba(255,255,255,0.2);color:#fff;width:34px;height:34px;border-radius:50%;justify-self:end;display:flex;align-items:center;justify-content:center"><i class="ph-bold ph-dots-three" style="font-size:18px"></i></button>
+      <button style="background:#2a3646;color:#fff;width:34px;height:34px;border-radius:50%;justify-self:end;display:flex;align-items:center;justify-content:center"><i class="ph-bold ph-dots-three" style="font-size:18px"></i></button>
     </div>
     </sc-if>
 
@@ -74,7 +74,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
           <sc-if value="{{ v2.isDir }}" hint-placeholder-val="{{ false }}">
             <button onClick="{{ v2.openDash }}" style="background:linear-gradient(135deg,#6a5ad8,#9a7fe0);border-radius:22px;padding:16px;display:flex;gap:12px;align-items:center;color:#fff;text-align:left;box-shadow:0 12px 28px rgba(90,70,200,0.35)">
-              <span style="width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,0.22);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ph-fill ph-chart-bar" style="font-size:26px"></i></span>
+              <span style="width:46px;height:46px;border-radius:14px;background:#2a3646;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ph-fill ph-chart-bar" style="font-size:26px"></i></span>
               <div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:17px;font-weight:800">Direktor paneli</span><span style="font-size:12px;opacity:0.9">{{ v2.dashHint }}</span></div>
               <i class="ph-bold ph-caret-right"></i>
             </button>
@@ -233,7 +233,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             </sc-if>
           </sc-if>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
-            <button onClick="{{ grp.archiveToggle }}" style="height:48px;border-radius:16px;background:rgba(255,255,255,0.22);border:1px solid rgba(255,255,255,0.35);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px"><i class="{{ grp.archiveIcon }}"></i>{{ grp.archiveLabel }}</button>
+            <button onClick="{{ grp.archiveToggle }}" style="height:48px;border-radius:16px;background:#2a3646;border:1px solid #33425a;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px"><i class="{{ grp.archiveIcon }}"></i>{{ grp.archiveLabel }}</button>
             <button onClick="{{ grp.del }}" style="height:48px;border-radius:16px;background:rgba(232,65,74,0.9);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px"><i class="ph-bold ph-trash"></i>O'chirish</button>
           </div>
         </div>
@@ -251,7 +251,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
               <input type="file" accept="image/*" onChange="{{ TE.onPhoto }}" style="position:absolute;width:1px;height:1px;opacity:0">
             </label>
             <div style="display:flex;gap:8px">
-              <label style="background:rgba(255,255,255,0.2);color:#fff;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px"><i class="ph-bold ph-upload-simple"></i>Rasm yuklash<input type="file" accept="image/*" onChange="{{ TE.onPhoto }}" style="position:absolute;width:1px;height:1px;opacity:0"></label>
+              <label style="background:#2a3646;color:#fff;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px"><i class="ph-bold ph-upload-simple"></i>Rasm yuklash<input type="file" accept="image/*" onChange="{{ TE.onPhoto }}" style="position:absolute;width:1px;height:1px;opacity:0"></label>
               <sc-if value="{{ TE.hasPhoto }}" hint-placeholder-val="{{ false }}">
                 <button onClick="{{ TE.removePhoto }}" style="background:rgba(232,65,74,0.85);color:#fff;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px"><i class="ph-bold ph-trash"></i>O'chirish</button>
               </sc-if>
@@ -334,7 +334,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           </div>
           <div style="border-radius:24px;background:linear-gradient(135deg,#2f86ea,#1f5fb8);padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 28px rgba(31,95,184,0.35)">
             <sc-if value="{{ me.hasNext }}" hint-placeholder-val="{{ true }}">
-              <span style="align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:0.06em;background:rgba(255,255,255,0.18);padding:5px 10px;border-radius:10px">KEYINGI DARS</span>
+              <span style="align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:0.06em;background:#2a3646;padding:5px 10px;border-radius:10px">KEYINGI DARS</span>
               <div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:20px;font-weight:800">{{ me.nextWhen }}</span><span style="font-size:14px;color:#d7e8fb">{{ me.group }} · {{ me.nextRoom }}</span></div>
             </sc-if>
             <sc-if value="{{ me.noNext }}" hint-placeholder-val="{{ false }}"><span style="font-size:17px;font-weight:800">Yaqin kunlarda dars yo'q</span></sc-if>
@@ -342,7 +342,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             <button onClick="{{ v2.qr.toggle }}" style="align-self:center;background:transparent;color:#d7e8fb;font-size:12.5px;font-weight:600;text-decoration:underline;margin-top:-4px">Kodni qo'lda kiritish</button>
             <sc-if value="{{ v2.qr.manual }}" hint-placeholder-val="{{ false }}">
               <div style="display:flex;gap:8px">
-                <input inputMode="numeric" placeholder="______" value="{{ v2.qr.code }}" onChange="{{ v2.qr.onCode }}" style="flex:1;min-width:0;height:46px;border-radius:12px;border:none;background:#fff;color:#14202e;font:inherit;font-size:22px;font-weight:800;letter-spacing:6px;text-align:center;outline:none">
+                <input inputMode="numeric" placeholder="______" value="{{ v2.qr.code }}" onChange="{{ v2.qr.onCode }}" style="flex:1;min-width:0;height:46px;border-radius:12px;border:none;background:#222c3a;color:#f2f5f8;font:inherit;font-size:22px;font-weight:800;letter-spacing:6px;text-align:center;outline:none">
                 <button onClick="{{ v2.qr.send }}" style="height:46px;padding:0 16px;border-radius:12px;background:#17202c;color:#fff;font-size:14px;font-weight:800">Yuborish</button>
               </div>
             </sc-if>
@@ -488,25 +488,25 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             <span style="font-size:13px;font-weight:600;opacity:0.95">{{ L.monCap }} oyi · {{ me.payMode }}</span>
             <span style="font-size:36px;font-weight:800;line-height:1">{{ me.due }} <span style="font-size:15px">so'm</span></span>
             <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600"><span>To'landi: {{ me.paidSum }}</span><span>Qoldi: {{ me.remaining }}</span></div>
-            <span style="font-size:12px;font-weight:700;background:rgba(255,255,255,0.25);border-radius:10px;padding:6px 10px;align-self:flex-start">{{ me.payStatus }} · {{ me.deadline }}</span>
+            <span style="font-size:12px;font-weight:700;background:#2a3646;border-radius:10px;padding:6px 10px;align-self:flex-start">{{ me.payStatus }} · {{ me.deadline }}</span>
           </div>
           <sc-if value="{{ me.unpaid }}" hint-placeholder-val="{{ false }}">
-            <div style="background:#fff;color:#14202e;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 24px rgba(0,0,0,0.15)">
+            <div style="background:#222c3a;color:#f2f5f8;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:none">
               <div style="display:flex;gap:10px;align-items:center"><i class="ph-fill ph-storefront" style="font-size:26px;color:#c2337a"></i><span style="font-size:16px;font-weight:800">To'lov markazda qabul qilinadi</span></div>
-              <span style="font-size:13px;line-height:1.45;color:#3d4753">Onlayn to'lov yo'q. To'lovni o'quv markaziga kelib, administrator huzurida naqd yoki karta (terminal) orqali qiling. Chek bot orqali yuboriladi.</span>
+              <span style="font-size:13px;line-height:1.45;color:#c9d3df">Onlayn to'lov yo'q. To'lovni o'quv markaziga kelib, administrator huzurida naqd yoki karta (terminal) orqali qiling. Chek bot orqali yuboriladi.</span>
               <div style="display:flex;flex-direction:column;gap:6px;font-size:13px">
                 <div style="display:flex;gap:8px"><i class="ph-fill ph-map-pin" style="color:#c2337a;font-size:16px"></i><span>{{ L.address }}</span></div>
                 <div style="display:flex;gap:8px"><i class="ph-fill ph-clock" style="color:#c2337a;font-size:16px"></i><span>Du–Sh, 09:00–19:00</span></div>
                 <div style="display:flex;gap:8px"><i class="ph-fill ph-user" style="color:#c2337a;font-size:16px"></i><span>Telefon: {{ L.phone }}</span></div>
               </div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-                <a href="tel:+998712000000" style="height:42px;border-radius:12px;background:#eef1f5;color:#14202e;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none"><i class="ph-fill ph-phone"></i>Qo'ng'iroq</a>
-                <button onClick="{{ showMap }}" style="height:42px;border-radius:12px;background:#eef1f5;color:#14202e;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px"><i class="ph-fill ph-navigation-arrow"></i>Xaritada</button>
+                <a href="tel:+998712000000" style="height:42px;border-radius:12px;background:#2a3646;color:#f2f5f8;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none"><i class="ph-fill ph-phone"></i>Qo'ng'iroq</a>
+                <button onClick="{{ showMap }}" style="height:42px;border-radius:12px;background:#2a3646;color:#f2f5f8;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px"><i class="ph-fill ph-navigation-arrow"></i>Xaritada</button>
               </div>
             </div>
           </sc-if>
           <sc-if value="{{ me.hasReceipt }}" hint-placeholder-val="{{ false }}">
-            <button onClick="{{ me.openReceipt }}" style="height:48px;border-radius:16px;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.35);color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px"><i class="ph-fill ph-receipt" style="font-size:20px"></i>Oxirgi chekni ko'rish</button>
+            <button onClick="{{ me.openReceipt }}" style="height:48px;border-radius:16px;background:#222c3a;color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px"><i class="ph-fill ph-receipt" style="font-size:20px"></i>Oxirgi chekni ko'rish</button>
           </sc-if>
           <span style="font-size:20px;font-weight:800;padding:6px 4px 0">To'lovlar tarixi</span>
           <div style="background:#222c3a;border-radius:18px;padding:2px 14px">
@@ -514,7 +514,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
               <div style="{{ p.rowStyle }}">
                 <div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:14px;font-weight:700">{{ p.month }} · {{ p.amountLabel }}</span><span style="font-size:12px;opacity:0.85">{{ p.dateLabel }} · {{ p.method }} · {{ p.status }}</span></div>
                 <sc-if value="{{ p.canReceipt }}" hint-placeholder-val="{{ false }}">
-                  <button onClick="{{ p.showReceipt }}" style="height:34px;padding:0 10px;border-radius:10px;background:#fff;color:#a8327a;font-size:12px;font-weight:800;display:flex;align-items:center;gap:5px;flex-shrink:0"><i class="ph-fill ph-receipt" style="font-size:15px"></i>Chek</button>
+                  <button onClick="{{ p.showReceipt }}" style="height:34px;padding:0 10px;border-radius:10px;background:rgba(90,169,242,0.16);color:#5aa9f2;font-size:12px;font-weight:800;display:flex;align-items:center;gap:5px;flex-shrink:0"><i class="ph-fill ph-receipt" style="font-size:15px"></i>Chek</button>
                 </sc-if>
               </div>
             </sc-for>
@@ -568,11 +568,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                   <div style="background:#182533;border-radius:14px 14px 14px 4px;padding:10px 12px;display:flex;flex-direction:column;gap:6px">
                     <sc-if value="{{ m.hasImage }}" hint-placeholder-val="{{ false }}">
                       <div style="background:linear-gradient(150deg,#6a5ad8,#3a9ef0);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;width:250px;box-sizing:border-box">
-                        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;font-weight:700;opacity:0.9">YUKSAK TA'LIM · {{ m.img.month }}</span><span style="font-size:10px;font-weight:700;background:rgba(255,255,255,0.25);border-radius:8px;padding:3px 7px">{{ m.img.level }}</span></div>
+                        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;font-weight:700;opacity:0.9">YUKSAK TA'LIM · {{ m.img.month }}</span><span style="font-size:10px;font-weight:700;background:#2a3646;border-radius:8px;padding:3px 7px">{{ m.img.level }}</span></div>
                         <span style="font-size:17px;font-weight:800;line-height:1.1">{{ m.img.name }}</span>
                         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
                           <sc-for list="{{ m.img.kpis }}" as="k" hint-placeholder-count="3">
-                            <div style="background:rgba(255,255,255,0.18);border-radius:8px;padding:6px;display:flex;flex-direction:column;align-items:center"><span style="font-size:15px;font-weight:800">{{ k.v }}</span><span style="font-size:9px;opacity:0.9">{{ k.l }}</span></div>
+                            <div style="background:#2a3646;border-radius:8px;padding:6px;display:flex;flex-direction:column;align-items:center"><span style="font-size:15px;font-weight:800">{{ k.v }}</span><span style="font-size:9px;opacity:0.9">{{ k.l }}</span></div>
                           </sc-for>
                         </div>
                         <div style="display:flex;align-items:flex-end;gap:3px;height:36px">
@@ -710,9 +710,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           </div>
 
           <span style="font-size:17px;font-weight:800;padding:4px 4px 0">Tavsiyalar</span>
-          <div style="background:rgba(255,255,255,0.92);color:#2b2350;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px">
+          <div style="background:#222c3a;color:#f2f5f8;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px">
             <sc-for list="{{ rep.recs }}" as="t" hint-placeholder-count="2">
-              <div style="display:flex;gap:8px;font-size:13px;font-weight:600;line-height:1.4"><i class="ph-fill ph-lightbulb" style="color:#7b4fe0;font-size:16px;flex-shrink:0"></i><span>{{ t }}</span></div>
+              <div style="display:flex;gap:8px;font-size:13px;font-weight:600;line-height:1.4"><i class="ph-fill ph-lightbulb" style="color:#a98bff;font-size:16px;flex-shrink:0"></i><span>{{ t }}</span></div>
             </sc-for>
           </div>
         </div>
@@ -735,7 +735,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">
               <sc-for list="{{ pay.quick }}" as="q" hint-placeholder-count="3">
-                <button onClick="{{ q.pick }}" style="background:rgba(255,255,255,0.22);color:#fff;border-radius:11px;padding:7px 12px;font-size:12px;font-weight:700">{{ q.label }}</button>
+                <button onClick="{{ q.pick }}" style="background:#2a3646;color:#fff;border-radius:11px;padding:7px 12px;font-size:12px;font-weight:700">{{ q.label }}</button>
               </sc-for>
             </div>
           </div>
@@ -750,14 +750,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           </div>
           <span style="font-size:13px;opacity:0.95;padding:0 4px;line-height:1.4">{{ pay.methodHint }}</span>
           <div style="background:#222c3a;border-radius:18px;padding:4px 14px">
-            <label style="display:flex;flex-direction:column;gap:3px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.18)">
+            <label style="display:flex;flex-direction:column;gap:3px;padding:10px 0;border-bottom:1px solid #2f3b4b">
               <span style="font-size:12px;opacity:0.85">Sana</span>
               <input type="date" value="{{ pay.date }}" onChange="{{ pay.onDate }}" style="background:transparent;border:none;color:#fff;font:inherit;font-size:16px;font-weight:600;padding:0;outline:none;width:100%;color-scheme:dark">
             </label>
-            <label style="display:flex;flex-direction:column;gap:3px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.18)">
+            <label style="display:flex;flex-direction:column;gap:3px;padding:10px 0;border-bottom:1px solid #2f3b4b">
               <span style="font-size:12px;opacity:0.85">Qabul qilgan administrator</span>
               <select value="{{ pay.admin }}" onChange="{{ pay.onAdmin }}" style="background:transparent;border:none;color:#fff;font:inherit;font-size:16px;font-weight:600;padding:0;outline:none;appearance:none;width:100%">
-                <sc-for list="{{ pay.admins }}" as="op" hint-placeholder-count="2"><option value="{{ op }}" style="color:#1b2a3a">{{ op }}</option></sc-for>
+                <sc-for list="{{ pay.admins }}" as="op" hint-placeholder-count="2"><option value="{{ op }}" >{{ op }}</option></sc-for>
               </select>
             </label>
             <label style="display:flex;flex-direction:column;gap:3px;padding:10px 0">
@@ -784,18 +784,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           </sc-if>
           
           <div style="background:#222c3a;border-radius:18px;padding:4px 14px">
-            <label style="display:flex;flex-direction:column;gap:3px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.18)">
+            <label style="display:flex;flex-direction:column;gap:3px;padding:10px 0;border-bottom:1px solid #2f3b4b">
               <span style="font-size:12px;opacity:0.85">Guruh nomi</span>
               <input placeholder="Masalan: Frontend React #2" value="{{ ng.name }}" onChange="{{ ng.onName }}" style="background:transparent;border:none;color:#fff;font:inherit;font-size:16px;font-weight:600;padding:0;outline:none;width:100%">
             </label>
             <label style="display:flex;flex-direction:column;gap:3px;padding:10px 0">
               <span style="font-size:12px;opacity:0.85">Kurs</span>
               <select value="{{ ng.course }}" onChange="{{ ng.onCourse }}" style="background:transparent;border:none;color:#fff;font:inherit;font-size:16px;font-weight:600;padding:0;outline:none;appearance:none;width:100%">
-                <sc-for list="{{ ng.courseOpts }}" as="op" hint-placeholder-count="4"><option value="{{ op }}" style="color:#1b2a3a">{{ op }}</option></sc-for>
+                <sc-for list="{{ ng.courseOpts }}" as="op" hint-placeholder-count="4"><option value="{{ op }}" >{{ op }}</option></sc-for>
               </select>
             </label>
             <sc-if value="{{ ng.isNewCourse }}" hint-placeholder-val="{{ false }}">
-              <label style="display:flex;flex-direction:column;gap:3px;padding:10px 0;border-top:1px solid rgba(255,255,255,0.18)">
+              <label style="display:flex;flex-direction:column;gap:3px;padding:10px 0;border-top:1px solid #2f3b4b">
                 <span style="font-size:12px;opacity:0.85">Yangi kurs nomi</span>
                 <input placeholder="Masalan: Mobil dasturlash" value="{{ ng.newCourse }}" onChange="{{ ng.onNewCourse }}" style="background:transparent;border:none;color:#fff;font:inherit;font-size:16px;font-weight:600;padding:0;outline:none;width:100%">
               </label>
@@ -810,7 +810,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             </div>
           </div>
           <div style="background:#222c3a;border-radius:18px;padding:4px 14px">
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;border-bottom:1px solid rgba(255,255,255,0.18)">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;border-bottom:1px solid #2f3b4b">
               <label style="display:flex;flex-direction:column;gap:3px;padding:10px 0">
                 <span style="font-size:12px;opacity:0.85">Boshlanish vaqti</span>
                 <input type="time" value="{{ ng.time }}" onChange="{{ ng.onTime }}" style="background:transparent;border:none;color:#fff;font:inherit;font-size:16px;font-weight:600;padding:0;outline:none;width:100%;color-scheme:dark">
@@ -820,10 +820,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 <input placeholder="12-xona" value="{{ ng.room }}" onChange="{{ ng.onRoom }}" style="background:transparent;border:none;color:#fff;font:inherit;font-size:16px;font-weight:600;padding:0;outline:none;width:100%">
               </label>
             </div>
-            <label style="display:flex;flex-direction:column;gap:3px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.18)">
+            <label style="display:flex;flex-direction:column;gap:3px;padding:10px 0;border-bottom:1px solid #2f3b4b">
               <span style="font-size:12px;opacity:0.85">Darajasi</span>
               <select value="{{ ng.level }}" onChange="{{ ng.onLevel }}" style="background:transparent;border:none;color:#fff;font:inherit;font-size:16px;font-weight:600;padding:0;outline:none;appearance:none;width:100%">
-                <sc-for list="{{ ng.levelOpts }}" as="op" hint-placeholder-count="3"><option value="{{ op }}" style="color:#1b2a3a">{{ op }}</option></sc-for>
+                <sc-for list="{{ ng.levelOpts }}" as="op" hint-placeholder-count="3"><option value="{{ op }}" >{{ op }}</option></sc-for>
               </select>
             </label>
             <label style="display:flex;flex-direction:column;gap:3px;padding:10px 0">
@@ -1000,20 +1000,20 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
       <sc-if value="{{ is.homework }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:12px">
-          <div style="background:rgba(255,255,255,0.94);color:#14202e;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 24px rgba(0,0,0,0.15)">
-            <div style="display:flex;align-items:center;gap:8px"><i class="ph-fill ph-notepad" style="font-size:22px;color:#1f7fea"></i><span style="font-size:16px;font-weight:800">Uyga vazifa berish</span></div>
-            <select value="{{ taskBox.group }}" onChange="{{ taskBox.onGroup }}" style="height:42px;border-radius:12px;border:1px solid #d5dbe3;padding:0 10px;font:inherit;font-size:14px;background:#f6f8fb;color:#14202e">
+          <div style="background:#222c3a;color:#f2f5f8;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:none">
+            <div style="display:flex;align-items:center;gap:8px"><i class="ph-fill ph-notepad" style="font-size:22px;color:#5aa9f2"></i><span style="font-size:16px;font-weight:800">Uyga vazifa berish</span></div>
+            <select value="{{ taskBox.group }}" onChange="{{ taskBox.onGroup }}" style="height:42px;border-radius:12px;border:1px solid #33425a;padding:0 10px;font:inherit;font-size:14px;background:#1b2532;color:#f2f5f8">
               <sc-for list="{{ taskBox.groups }}" as="gn" hint-placeholder-count="3"><option value="{{ gn }}">{{ gn }}</option></sc-for>
             </select>
-            <input class="lt" placeholder="Vazifa nomi, masalan: Kalkulyator ilovasi" value="{{ taskBox.title }}" onChange="{{ taskBox.onTitle }}" style="height:42px;border-radius:12px;border:1px solid #d5dbe3;padding:0 12px;font:inherit;font-size:14px;background:#f6f8fb;color:#14202e;outline:none">
+            <input class="lt" placeholder="Vazifa nomi, masalan: Kalkulyator ilovasi" value="{{ taskBox.title }}" onChange="{{ taskBox.onTitle }}" style="height:42px;border-radius:12px;border:1px solid #33425a;padding:0 12px;font:inherit;font-size:14px;background:#1b2532;color:#f2f5f8;outline:none">
             <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px">
-              <input type="date" value="{{ taskBox.due }}" onChange="{{ taskBox.onDue }}" style="height:42px;border-radius:12px;border:1px solid #d5dbe3;padding:0 10px;font:inherit;font-size:14px;background:#f6f8fb;color:#14202e;min-width:0">
+              <input type="date" value="{{ taskBox.due }}" onChange="{{ taskBox.onDue }}" style="height:42px;border-radius:12px;border:1px solid #33425a;padding:0 10px;font:inherit;font-size:14px;background:#1b2532;color:#f2f5f8;min-width:0">
               <button onClick="{{ taskBox.add }}" style="height:42px;padding:0 16px;border-radius:12px;background:#5aa9f2;color:#fff;font-size:14px;font-weight:800">Berish</button>
             </div>
             <sc-for list="{{ taskBox.list }}" as="t" hint-placeholder-count="2">
               <div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #eef0f3;font-size:13px">
-                <div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-weight:700">{{ t.title }}</span><span style="color:#6b7684;font-size:12px">Muddat: {{ t.dueLabel }} · {{ t.done }} ta topshirgan</span></div>
-                <button onClick="{{ t.remove }}" style="width:32px;height:32px;border-radius:10px;background:#fdecee;color:#e8414a;display:flex;align-items:center;justify-content:center"><i class="ph-bold ph-trash"></i></button>
+                <div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-weight:700">{{ t.title }}</span><span style="color:#8b9bb0;font-size:12px">Muddat: {{ t.dueLabel }} · {{ t.done }} ta topshirgan</span></div>
+                <button onClick="{{ t.remove }}" style="width:32px;height:32px;border-radius:10px;background:rgba(239,91,91,0.15);color:#f59a9a;display:flex;align-items:center;justify-content:center"><i class="ph-bold ph-trash"></i></button>
               </div>
             </sc-for>
           </div>
@@ -1033,7 +1033,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
               </div>
               <span style="font-size:14px;line-height:1.35">{{ h.task }}</span>
               <sc-if value="{{ h.hasThumb }}" hint-placeholder-val="{{ false }}">
-                <button onClick="{{ h.open }}" style="padding:0;border-radius:14px;overflow:hidden;background:rgba(255,255,255,0.14);display:block"><img src="{{ h.thumb }}" alt="Vazifa rasmi" style="width:100%;max-height:260px;object-fit:cover;display:block"></button>
+                <button onClick="{{ h.open }}" style="padding:0;border-radius:14px;overflow:hidden;background:#2a3646;display:block"><img src="{{ h.thumb }}" alt="Vazifa rasmi" style="width:100%;max-height:260px;object-fit:cover;display:block"></button>
               </sc-if>
               <button onClick="{{ h.open }}" style="display:flex;align-items:center;gap:8px;background:#2a3646;border-radius:12px;padding:8px 10px;font-size:13px;color:#fff;text-align:left">
                 <i class="{{ h.fileIcon }}" style="font-size:16px"></i><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ h.fileLabel }}</span><i class="ph-bold ph-arrow-square-out" style="opacity:0.8"></i>
@@ -1057,7 +1057,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
               <sc-if value="{{ h.isRejected }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;gap:8px;align-items:center;justify-content:space-between">
                   <span style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600"><i class="ph-fill ph-x-circle" style="color:#ffb0b0;font-size:18px"></i>Qayta topshiradi</span>
-                  <button onClick="{{ h.undo }}" style="background:rgba(255,255,255,0.2);color:#fff;border-radius:10px;padding:6px 12px;font-size:13px;font-weight:600">Qaytarish</button>
+                  <button onClick="{{ h.undo }}" style="background:#2a3646;color:#fff;border-radius:10px;padding:6px 12px;font-size:13px;font-weight:600">Qaytarish</button>
                 </div>
               </sc-if>
             </div>
@@ -1078,20 +1078,20 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
               </sc-for>
             </div>
           </div>
-          <div style="background:rgba(255,255,255,0.95);color:#14202e;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 24px rgba(0,0,0,0.15)">
+          <div style="background:#222c3a;color:#f2f5f8;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:none">
             <div style="display:flex;align-items:center;gap:8px"><i class="ph-fill ph-gift" style="font-size:22px;color:#e8337f"></i><span style="font-size:16px;font-weight:800;flex:1">Do'kon so'rovlari</span>
-              <sc-if value="{{ v2.isDir }}" hint-placeholder-val="{{ false }}"><button onClick="{{ v2.ordersBox.openShop }}" style="height:34px;padding:0 12px;border-radius:10px;background:#f1ecff;color:#5a3fc0;font-size:13px;font-weight:800">Sovg'alar</button></sc-if>
+              <sc-if value="{{ v2.isDir }}" hint-placeholder-val="{{ false }}"><button onClick="{{ v2.ordersBox.openShop }}" style="height:34px;padding:0 12px;border-radius:10px;background:rgba(169,139,255,0.16);color:#c3adff;font-size:13px;font-weight:800">Sovg'alar</button></sc-if>
             </div>
             <sc-if value="{{ v2.ordersBox.has }}" hint-placeholder-val="{{ false }}">
               <sc-for list="{{ v2.ordersBox.list }}" as="o" hint-placeholder-count="2">
                 <div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #eef0f3">
-                  <div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:14px;font-weight:700">{{ o.who }}</span><span style="font-size:12px;color:#6b7684">{{ o.title }} · {{ o.price }} coin · {{ o.group }}</span></div>
-                  <button onClick="{{ o.approve }}" style="width:38px;height:38px;border-radius:11px;background:#dff7e8;color:#17804a;font-size:18px"><i class="ph-bold ph-check"></i></button>
-                  <button onClick="{{ o.reject }}" style="width:38px;height:38px;border-radius:11px;background:#fde4e6;color:#c22f38;font-size:18px"><i class="ph-bold ph-x"></i></button>
+                  <div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:14px;font-weight:700">{{ o.who }}</span><span style="font-size:12px;color:#8b9bb0">{{ o.title }} · {{ o.price }} coin · {{ o.group }}</span></div>
+                  <button onClick="{{ o.approve }}" style="width:38px;height:38px;border-radius:11px;background:rgba(79,206,127,0.16);color:#4fce7f;font-size:18px"><i class="ph-bold ph-check"></i></button>
+                  <button onClick="{{ o.reject }}" style="width:38px;height:38px;border-radius:11px;background:rgba(239,91,91,0.15);color:#f59a9a;font-size:18px"><i class="ph-bold ph-x"></i></button>
                 </div>
               </sc-for>
             </sc-if>
-            <span style="font-size:12px;color:#6b7684">{{ v2.ordersBox.note }}</span>
+            <span style="font-size:12px;color:#8b9bb0">{{ v2.ordersBox.note }}</span>
           </div>
           <span style="font-size:20px;font-weight:800;padding:6px 4px 0">Guruhni tanlang</span>
           <sc-for list="{{ coinGroups }}" as="g" hint-placeholder-count="4">
@@ -1134,7 +1134,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             <span style="font-size:20px;font-weight:800;padding:6px 4px 0">Guruhlar davomati (shu oy)</span>
             <div style="background:#222c3a;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:10px">
               <sc-for list="{{ v2.dash.groups }}" as="g" hint-placeholder-count="3">
-                <div style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;font-size:13px"><span>{{ g.name }}</span><span style="font-weight:800">{{ g.label }}</span></div><div style="height:8px;border-radius:6px;background:rgba(255,255,255,0.2)"><div style="{{ g.barStyle }}"></div></div></div>
+                <div style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;font-size:13px"><span>{{ g.name }}</span><span style="font-weight:800">{{ g.label }}</span></div><div style="height:8px;border-radius:6px;background:#2a3646"><div style="{{ g.barStyle }}"></div></div></div>
               </sc-for>
             </div>
           </sc-if>
@@ -1143,10 +1143,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           <sc-if value="{{ v2.dash.hasDebtors }}" hint-placeholder-val="{{ true }}">
             <div style="background:#222c3a;border-radius:18px;padding:4px 12px;display:flex;flex-direction:column">
               <sc-for list="{{ v2.dash.debtors }}" as="d" hint-placeholder-count="3">
-                <div style="display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.15)">
+                <div style="display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #2f3b4b">
                   <button onClick="{{ d.open }}" style="display:flex;flex-direction:column;flex:1;min-width:0;background:transparent;color:#fff;text-align:left"><span style="font-size:14px;font-weight:700">{{ d.name }}</span><span style="font-size:12px;opacity:0.85">{{ d.group }} · {{ d.status }}</span></button>
                   <span style="font-size:13px;font-weight:800;white-space:nowrap">{{ d.sum }}</span>
-                  <button onClick="{{ d.remind }}" title="Ota-onaga eslatma" style="width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,0.92);color:#1f7fea;font-size:17px"><i class="ph-fill ph-paper-plane-tilt"></i></button>
+                  <button onClick="{{ d.remind }}" title="Ota-onaga eslatma" style="width:36px;height:36px;border-radius:11px;background:rgba(90,169,242,0.16);color:#5aa9f2;font-size:17px"><i class="ph-fill ph-paper-plane-tilt"></i></button>
                 </div>
               </sc-for>
               <span style="font-size:12px;opacity:0.85;padding:8px 0">{{ v2.dash.moreDebtors }}</span>
@@ -1155,7 +1155,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           <span style="font-size:20px;font-weight:800;padding:6px 4px 0">Ustozlar</span>
           <div style="background:#222c3a;border-radius:18px;padding:4px 14px">
             <sc-for list="{{ v2.dash.teachers }}" as="t" hint-placeholder-count="2">
-              <div style="display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.15)"><div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:14px;font-weight:700">{{ t.name }}</span><span style="font-size:12px;opacity:0.85">{{ t.meta }}</span></div><span style="font-size:13px;font-weight:800">{{ t.att }}</span></div>
+              <div style="display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #2f3b4b"><div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:14px;font-weight:700">{{ t.name }}</span><span style="font-size:12px;opacity:0.85">{{ t.meta }}</span></div><span style="font-size:13px;font-weight:800">{{ t.att }}</span></div>
             </sc-for>
           </div>
           <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
@@ -1168,39 +1168,39 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <sc-if value="{{ is.teachers }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:12px">
           <sc-if value="{{ v3.tEditV.open }}" hint-placeholder-val="{{ false }}">
-            <div style="background:rgba(255,255,255,0.95);color:#14202e;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 24px rgba(0,0,0,0.15)">
+            <div style="background:#222c3a;color:#f2f5f8;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:none">
               <div style="display:flex;align-items:center;gap:8px"><i class="ph-fill ph-pencil-simple" style="font-size:22px;color:#7b4fe0"></i><span style="font-size:16px;font-weight:800;flex:1">Ustozni tahrirlash</span>
-                <button onClick="{{ v3.tEditV.cancel }}" style="width:34px;height:34px;border-radius:10px;background:#eef1f5;color:#4a5563"><i class="ph-bold ph-x"></i></button></div>
-              <input class="lt" placeholder="Ism familiya" value="{{ v3.tEditV.d.name }}" onChange="{{ v3.tEditV.onName }}" style="height:42px;border-radius:12px;border:1px solid #d5dbe3;padding:0 12px;font:inherit;font-size:14px;background:#f6f8fb;color:#14202e;outline:none;min-width:0">
-              <input class="lt" placeholder="Telefon raqami" value="{{ v3.tEditV.d.phone }}" onChange="{{ v3.tEditV.onPhone }}" style="height:42px;border-radius:12px;border:1px solid #d5dbe3;padding:0 12px;font:inherit;font-size:14px;background:#f6f8fb;color:#14202e;outline:none;min-width:0">
-              <input class="lt" placeholder="Yo'nalishi" value="{{ v3.tEditV.d.spec }}" onChange="{{ v3.tEditV.onSpec }}" style="height:42px;border-radius:12px;border:1px solid #d5dbe3;padding:0 12px;font:inherit;font-size:14px;background:#f6f8fb;color:#14202e;outline:none;min-width:0">
-              <div style="display:flex;align-items:center;gap:8px;margin-top:4px"><i class="ph-fill ph-scan-smiley" style="font-size:22px;color:#1f7fea"></i><span style="font-size:15px;font-weight:800;flex:1">Face ID</span><span style="font-size:12px;color:#6b7684">{{ v3.tEditV.faceCount }}/3 rasm</span></div>
-              <span style="font-size:12px;color:#4a5563;line-height:1.4">Ustozning 3 ta aniq rasmini yuklang: to'g'ridan, chapdan va o'ngdan. Rasmda faqat ustoz bo'lsin, yuz yorug' va aniq ko'rinsin. Face ID yoqilgach, ustoz parolni kiritgandan keyin kamerada yuzini tasdiqlaydi.</span>
+                <button onClick="{{ v3.tEditV.cancel }}" style="width:34px;height:34px;border-radius:10px;background:#2a3646;color:#c9d3df"><i class="ph-bold ph-x"></i></button></div>
+              <input class="lt" placeholder="Ism familiya" value="{{ v3.tEditV.d.name }}" onChange="{{ v3.tEditV.onName }}" style="height:42px;border-radius:12px;border:1px solid #33425a;padding:0 12px;font:inherit;font-size:14px;background:#1b2532;color:#f2f5f8;outline:none;min-width:0">
+              <input class="lt" placeholder="Telefon raqami" value="{{ v3.tEditV.d.phone }}" onChange="{{ v3.tEditV.onPhone }}" style="height:42px;border-radius:12px;border:1px solid #33425a;padding:0 12px;font:inherit;font-size:14px;background:#1b2532;color:#f2f5f8;outline:none;min-width:0">
+              <input class="lt" placeholder="Yo'nalishi" value="{{ v3.tEditV.d.spec }}" onChange="{{ v3.tEditV.onSpec }}" style="height:42px;border-radius:12px;border:1px solid #33425a;padding:0 12px;font:inherit;font-size:14px;background:#1b2532;color:#f2f5f8;outline:none;min-width:0">
+              <div style="display:flex;align-items:center;gap:8px;margin-top:4px"><i class="ph-fill ph-scan-smiley" style="font-size:22px;color:#5aa9f2"></i><span style="font-size:15px;font-weight:800;flex:1">Face ID</span><span style="font-size:12px;color:#8b9bb0">{{ v3.tEditV.faceCount }}/3 rasm</span></div>
+              <span style="font-size:12px;color:#8b9bb0;line-height:1.4">Ustozning 3 ta aniq rasmini yuklang: to'g'ridan, chapdan va o'ngdan. Rasmda faqat ustoz bo'lsin, yuz yorug' va aniq ko'rinsin. Face ID yoqilgach, ustoz parolni kiritgandan keyin kamerada yuzini tasdiqlaydi.</span>
               <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
                 <sc-for list="{{ v3.tEditV.slots }}" as="f" hint-placeholder-count="3">
                   <div style="display:flex;flex-direction:column;gap:5px;align-items:stretch">
                     <label style="aspect-ratio:3/4;border-radius:14px;overflow:hidden;border:2px dashed #c3cad4;position:relative;cursor:pointer;display:block">
                       <input type="file" accept="image/*" onChange="{{ f.onFile }}" style="display:none">
                       <div style="{{ f.thumbStyle }}"></div>
-                      <sc-if value="{{ f.none }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#6b7684;font-size:12px;font-weight:700"><i class="ph-bold ph-camera-plus" style="font-size:24px"></i>Yuklash</span></sc-if>
+                      <sc-if value="{{ f.none }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#8b9bb0;font-size:12px;font-weight:700"><i class="ph-bold ph-camera-plus" style="font-size:24px"></i>Yuklash</span></sc-if>
                     </label>
                     <span style="font-size:12px;font-weight:800;text-align:center">{{ f.label }}</span>
-                    <span style="font-size:11px;color:#6b7684;text-align:center">{{ f.status }}</span>
-                    <sc-if value="{{ f.has }}" hint-placeholder-val="{{ false }}"><button onClick="{{ f.remove }}" style="height:28px;border-radius:9px;background:#fdecee;color:#c22f38;font-size:12px;font-weight:700">O'chirish</button></sc-if>
+                    <span style="font-size:11px;color:#8b9bb0;text-align:center">{{ f.status }}</span>
+                    <sc-if value="{{ f.has }}" hint-placeholder-val="{{ false }}"><button onClick="{{ f.remove }}" style="height:28px;border-radius:9px;background:rgba(239,91,91,0.15);color:#f59a9a;font-size:12px;font-weight:700">O'chirish</button></sc-if>
                   </div>
                 </sc-for>
               </div>
-              <button onClick="{{ v3.tEditV.save }}" style="height:46px;border-radius:13px;background:linear-gradient(180deg,#b48cff,#7b4fe0);color:#fff;font-size:15px;font-weight:800">Saqlash</button>
-              <sc-if value="{{ v3.tEditV.faceOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ v3.tEditV.faceOff }}" style="height:38px;border-radius:12px;background:#eef1f5;color:#c22f38;font-size:13px;font-weight:700">Face ID ni o'chirish</button></sc-if>
+              <button onClick="{{ v3.tEditV.save }}" style="height:46px;border-radius:13px;background:#5aa9f2;color:#fff;font-size:15px;font-weight:800">Saqlash</button>
+              <sc-if value="{{ v3.tEditV.faceOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ v3.tEditV.faceOff }}" style="height:38px;border-radius:12px;background:rgba(239,91,91,0.15);color:#f59a9a;font-size:13px;font-weight:700">Face ID ni o'chirish</button></sc-if>
             </div>
           </sc-if>
-          <div style="background:rgba(255,255,255,0.95);color:#14202e;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 24px rgba(0,0,0,0.15)">
+          <div style="background:#222c3a;color:#f2f5f8;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:none">
             <div style="display:flex;align-items:center;gap:8px"><i class="ph-fill ph-user-plus" style="font-size:22px;color:#7b4fe0"></i><span style="font-size:16px;font-weight:800">Yangi ustoz qo'shish</span></div>
-            <input placeholder="Ism familiya" value="{{ v2.teachersV.form.name }}" onChange="{{ v2.teachersV.onName }}" class="lt" style="height:42px;border-radius:12px;border:1px solid #d5dbe3;padding:0 12px;font:inherit;font-size:14px;background:#f6f8fb;color:#14202e;outline:none;min-width:0">
-            <input placeholder="Telefon raqami" value="{{ v2.teachersV.form.phone }}" onChange="{{ v2.teachersV.onPhone }}" class="lt" style="height:42px;border-radius:12px;border:1px solid #d5dbe3;padding:0 12px;font:inherit;font-size:14px;background:#f6f8fb;color:#14202e;outline:none;min-width:0">
-            <input placeholder="Yo'nalishi, masalan: Ingliz tili" value="{{ v2.teachersV.form.spec }}" onChange="{{ v2.teachersV.onSpec }}" class="lt" style="height:42px;border-radius:12px;border:1px solid #d5dbe3;padding:0 12px;font:inherit;font-size:14px;background:#f6f8fb;color:#14202e;outline:none;min-width:0">
-            <button onClick="{{ v2.teachersV.add }}" style="height:46px;border-radius:13px;background:linear-gradient(180deg,#b48cff,#7b4fe0);color:#fff;font-size:15px;font-weight:800">Qo'shish va parol yaratish</button>
-            <span style="font-size:12px;color:#6b7684">Ustoz kirish ekranida "Ustoz" rolini tanlab, shu parol bilan kiradi va faqat o'z guruhlarini ko'radi. Guruhni ustozga guruh sahifasida biriktirasiz.</span>
+            <input placeholder="Ism familiya" value="{{ v2.teachersV.form.name }}" onChange="{{ v2.teachersV.onName }}" class="lt" style="height:42px;border-radius:12px;border:1px solid #33425a;padding:0 12px;font:inherit;font-size:14px;background:#1b2532;color:#f2f5f8;outline:none;min-width:0">
+            <input placeholder="Telefon raqami" value="{{ v2.teachersV.form.phone }}" onChange="{{ v2.teachersV.onPhone }}" class="lt" style="height:42px;border-radius:12px;border:1px solid #33425a;padding:0 12px;font:inherit;font-size:14px;background:#1b2532;color:#f2f5f8;outline:none;min-width:0">
+            <input placeholder="Yo'nalishi, masalan: Ingliz tili" value="{{ v2.teachersV.form.spec }}" onChange="{{ v2.teachersV.onSpec }}" class="lt" style="height:42px;border-radius:12px;border:1px solid #33425a;padding:0 12px;font:inherit;font-size:14px;background:#1b2532;color:#f2f5f8;outline:none;min-width:0">
+            <button onClick="{{ v2.teachersV.add }}" style="height:46px;border-radius:13px;background:#5aa9f2;color:#fff;font-size:15px;font-weight:800">Qo'shish va parol yaratish</button>
+            <span style="font-size:12px;color:#8b9bb0">Ustoz kirish ekranida "Ustoz" rolini tanlab, shu parol bilan kiradi va faqat o'z guruhlarini ko'radi. Guruhni ustozga guruh sahifasida biriktirasiz.</span>
           </div>
           <sc-if value="{{ v2.teachersV.none }}" hint-placeholder-val="{{ false }}"><div style="background:#222c3a;border-radius:18px;padding:14px;font-size:14px">Hali ustoz qo'shilmagan</div></sc-if>
           <sc-for list="{{ v2.teachersV.list }}" as="t" hint-placeholder-count="2">
@@ -1208,13 +1208,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
               <div style="display:flex;gap:12px;align-items:center">
                 <div style="{{ t.avatarStyle }}">{{ t.initials }}</div>
                 <div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:16px;font-weight:800">{{ t.name }}</span><span style="font-size:12px;opacity:0.85">{{ t.meta }}</span></div>
-                <div style="display:flex;flex-direction:column;align-items:center;background:rgba(255,255,255,0.92);color:#14202e;border-radius:12px;padding:5px 10px"><span style="font-size:10px;color:#6b7684">parol</span><span style="font-size:17px;font-weight:800;letter-spacing:2px">{{ t.pin }}</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;background:#2a3646;color:#f2f5f8;border-radius:12px;padding:5px 10px"><span style="font-size:10px;color:#8b9bb0">parol</span><span style="font-size:17px;font-weight:800;letter-spacing:2px">{{ t.pin }}</span></div>
               </div>
               <span style="font-size:12px;opacity:0.9">{{ t.groupsLabel }}{{ t.phoneLabel }}</span>
               <span style="font-size:12px;font-weight:700">{{ t.faceLabel }}</span>
               <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
                 <button onClick="{{ t.edit }}" style="height:38px;border-radius:11px;background:#5aa9f2;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:5px"><i class="ph-bold ph-pencil-simple"></i>Tahrir</button>
-                <button onClick="{{ t.repin }}" style="height:38px;border-radius:11px;background:rgba(255,255,255,0.92);color:#5a3fc0;font-size:13px;font-weight:800">Yangi parol</button>
+                <button onClick="{{ t.repin }}" style="height:38px;border-radius:11px;background:#2a3646;color:#f2f5f8;font-size:13px;font-weight:800">Yangi parol</button>
                 <button onClick="{{ t.remove }}" style="height:38px;border-radius:11px;background:rgba(232,65,74,0.85);color:#fff;font-size:13px;font-weight:800">O'chirish</button>
               </div>
             </div>
@@ -1224,25 +1224,25 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
       <sc-if value="{{ is.shopAdmin }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:12px">
-          <div style="background:rgba(255,255,255,0.95);color:#14202e;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 24px rgba(0,0,0,0.15)">
+          <div style="background:#222c3a;color:#f2f5f8;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:none">
             <div style="display:flex;align-items:center;gap:8px"><i class="ph-fill ph-gift" style="font-size:22px;color:#e8337f"></i><span style="font-size:16px;font-weight:800">Sovg'a qo'shish</span></div>
-            <input placeholder="Sovg'a nomi, masalan: Brendli ruchka" value="{{ v2.shopAdmin.form.title }}" onChange="{{ v2.shopAdmin.onTitle }}" class="lt" style="height:42px;border-radius:12px;border:1px solid #d5dbe3;padding:0 12px;font:inherit;font-size:14px;background:#f6f8fb;color:#14202e;outline:none;min-width:0">
+            <input placeholder="Sovg'a nomi, masalan: Brendli ruchka" value="{{ v2.shopAdmin.form.title }}" onChange="{{ v2.shopAdmin.onTitle }}" class="lt" style="height:42px;border-radius:12px;border:1px solid #33425a;padding:0 12px;font:inherit;font-size:14px;background:#1b2532;color:#f2f5f8;outline:none;min-width:0">
             <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
-              <input inputMode="numeric" placeholder="Narxi (coin)" value="{{ v2.shopAdmin.form.price }}" onChange="{{ v2.shopAdmin.onPrice }}" class="lt" style="height:42px;border-radius:12px;border:1px solid #d5dbe3;padding:0 12px;font:inherit;font-size:14px;background:#f6f8fb;color:#14202e;outline:none;min-width:0">
-              <input inputMode="numeric" placeholder="Soni (dona)" value="{{ v2.shopAdmin.form.qty }}" onChange="{{ v2.shopAdmin.onQty }}" class="lt" style="height:42px;border-radius:12px;border:1px solid #d5dbe3;padding:0 12px;font:inherit;font-size:14px;background:#f6f8fb;color:#14202e;outline:none;min-width:0">
+              <input inputMode="numeric" placeholder="Narxi (coin)" value="{{ v2.shopAdmin.form.price }}" onChange="{{ v2.shopAdmin.onPrice }}" class="lt" style="height:42px;border-radius:12px;border:1px solid #33425a;padding:0 12px;font:inherit;font-size:14px;background:#1b2532;color:#f2f5f8;outline:none;min-width:0">
+              <input inputMode="numeric" placeholder="Soni (dona)" value="{{ v2.shopAdmin.form.qty }}" onChange="{{ v2.shopAdmin.onQty }}" class="lt" style="height:42px;border-radius:12px;border:1px solid #33425a;padding:0 12px;font:inherit;font-size:14px;background:#1b2532;color:#f2f5f8;outline:none;min-width:0">
             </div>
-            <div style="display:flex;flex-wrap:wrap;gap:6px;background:linear-gradient(135deg,#ff9fc8,#e8337f);border-radius:14px;padding:8px">
+            <div style="display:flex;flex-wrap:wrap;gap:6px;background:#1b2532;border-radius:14px;padding:8px">
               <sc-for list="{{ v2.shopAdmin.icons }}" as="ic" hint-placeholder-count="10"><button onClick="{{ ic.pick }}" style="{{ ic.style }}">{{ ic.ic }}</button></sc-for>
             </div>
-            <button onClick="{{ v2.shopAdmin.add }}" style="height:46px;border-radius:13px;background:linear-gradient(180deg,#ff6fae,#e8337f);color:#fff;font-size:15px;font-weight:800">Do'konga qo'shish</button>
+            <button onClick="{{ v2.shopAdmin.add }}" style="height:46px;border-radius:13px;background:#5aa9f2;color:#fff;font-size:15px;font-weight:800">Do'konga qo'shish</button>
           </div>
           <span style="font-size:20px;font-weight:800;padding:6px 4px 0">Do'kondagi sovg'alar</span>
           <sc-if value="{{ v2.shopAdmin.hasItems }}" hint-placeholder-val="{{ true }}">
             <sc-for list="{{ v2.shopAdmin.items }}" as="i" hint-placeholder-count="2">
               <div style="background:#222c3a;border-radius:18px;padding:12px;display:flex;align-items:center;gap:12px">
-                <span style="width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,0.92);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">{{ i.icon }}</span>
+                <span style="width:46px;height:46px;border-radius:14px;background:#2a3646;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">{{ i.icon }}</span>
                 <div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:15px;font-weight:800">{{ i.title }}</span><span style="font-size:12px;opacity:0.85">{{ i.meta }}</span></div>
-                <button onClick="{{ i.plus }}" title="+1 dona" style="width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,0.92);color:#17804a;font-size:16px"><i class="ph-bold ph-plus"></i></button>
+                <button onClick="{{ i.plus }}" title="+1 dona" style="width:36px;height:36px;border-radius:11px;background:rgba(79,206,127,0.16);color:#4fce7f;font-size:16px"><i class="ph-bold ph-plus"></i></button>
                 <button onClick="{{ i.remove }}" title="O'chirish" style="width:36px;height:36px;border-radius:11px;background:rgba(232,65,74,0.85);color:#fff;font-size:16px"><i class="ph-bold ph-trash"></i></button>
               </div>
             </sc-for>
@@ -1251,7 +1251,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             <span style="font-size:20px;font-weight:800;padding:6px 4px 0">So'rovlar tarixi</span>
             <div style="background:#222c3a;border-radius:18px;padding:4px 14px">
               <sc-for list="{{ v2.shopAdmin.history }}" as="o" hint-placeholder-count="3">
-                <div style="display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.15)"><div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:14px;font-weight:700">{{ o.who }}</span><span style="font-size:12px;opacity:0.85">{{ o.title }} · {{ o.price }} coin · {{ o.date }}</span></div><span style="{{ o.tagStyle }}">{{ o.statusLabel }}</span></div>
+                <div style="display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #2f3b4b"><div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:14px;font-weight:700">{{ o.who }}</span><span style="font-size:12px;opacity:0.85">{{ o.title }} · {{ o.price }} coin · {{ o.date }}</span></div><span style="{{ o.tagStyle }}">{{ o.statusLabel }}</span></div>
               </sc-for>
             </div>
           </sc-if>
@@ -1284,7 +1284,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             <span style="font-size:20px;font-weight:800;padding:6px 4px 0">Mening so'rovlarim</span>
             <div style="background:#222c3a;border-radius:18px;padding:4px 14px">
               <sc-for list="{{ v2.sShop.orders }}" as="o" hint-placeholder-count="2">
-                <div style="display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.15)"><div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:14px;font-weight:700">{{ o.title }}</span><span style="font-size:12px;opacity:0.85">{{ o.price }} coin · {{ o.date }}</span></div><span style="{{ o.tagStyle }}">{{ o.statusLabel }}</span></div>
+                <div style="display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #2f3b4b"><div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:14px;font-weight:700">{{ o.title }}</span><span style="font-size:12px;opacity:0.85">{{ o.price }} coin · {{ o.date }}</span></div><span style="{{ o.tagStyle }}">{{ o.statusLabel }}</span></div>
               </sc-for>
             </div>
           </sc-if>
@@ -1383,7 +1383,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 <div style="{{ m.bubbleStyle }}">
                   <sc-if value="{{ m.showName }}" hint-placeholder-val="{{ false }}"><span style="{{ m.nameColor }}">{{ m.name }}</span></sc-if>
                   <sc-if value="{{ m.isImg }}" hint-placeholder-val="{{ false }}">
-                    <div onClick="{{ m.openImg }}" role="button" style="margin:2px -5px 2px;border-radius:12px;overflow:hidden;background:#eef1f5;position:relative;cursor:pointer;line-height:0;width:240px;max-width:100%">
+                    <div onClick="{{ m.openImg }}" role="button" style="margin:2px -5px 2px;border-radius:12px;overflow:hidden;background:#2a3646;position:relative;cursor:pointer;line-height:0;width:240px;max-width:100%">
                       <img src="{{ m.img }}" alt="Rasm" loading="lazy" style="display:block;width:100%;height:auto;max-height:320px;object-fit:cover">
                       <sc-if value="{{ m.uploading }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:0;background:rgba(0,0,0,0.35);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;gap:6px"><i class="ph-bold ph-upload-simple"></i>Yuborilmoqda…</span></sc-if>
                     </div>
@@ -1417,14 +1417,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
               </div>
               <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">
                 <sc-for list="{{ s.actions }}" as="a" hint-placeholder-count="4">
-                  <button onClick="{{ a.give }}" style="height:52px;border-radius:12px;background:rgba(255,255,255,0.2);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px">
+                  <button onClick="{{ a.give }}" style="height:52px;border-radius:12px;background:#2a3646;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px">
                     <span style="font-size:15px;font-weight:800">+{{ a.amount }}</span><span style="font-size:10px;font-weight:600;opacity:0.9">{{ a.short }}</span>
                   </button>
                 </sc-for>
               </div>
               <div style="display:flex;align-items:center;gap:6px">
-                <button onClick="{{ s.minus }}" style="width:40px;height:38px;border-radius:11px;background:rgba(255,255,255,0.2);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center"><i class="ph-bold ph-minus"></i></button>
-                <input value="{{ s.custom }}" onChange="{{ s.onCustom }}" inputMode="numeric" placeholder="Boshqa miqdor" style="flex:1;min-width:0;height:38px;border-radius:11px;background:rgba(255,255,255,0.14);border:1px solid #2c3747;color:#fff;font:inherit;font-size:14px;font-weight:600;padding:0 12px;outline:none;text-align:center">
+                <button onClick="{{ s.minus }}" style="width:40px;height:38px;border-radius:11px;background:#2a3646;color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center"><i class="ph-bold ph-minus"></i></button>
+                <input value="{{ s.custom }}" onChange="{{ s.onCustom }}" inputMode="numeric" placeholder="Boshqa miqdor" style="flex:1;min-width:0;height:38px;border-radius:11px;background:#2a3646;border:1px solid #2c3747;color:#fff;font:inherit;font-size:14px;font-weight:600;padding:0 12px;outline:none;text-align:center">
                 <button onClick="{{ s.plus }}" style="width:40px;height:38px;border-radius:11px;background:rgba(255,210,74,0.14);color:#ffd24a;font-size:18px;display:flex;align-items:center;justify-content:center"><i class="ph-bold ph-plus"></i></button>
               </div>
             </div>
@@ -1545,7 +1545,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                     <sc-if value="{{ f.isSelect }}" hint-placeholder-val="{{ false }}">
                       <select value="{{ f.value }}" onChange="{{ f.onChange }}" style="background:transparent;border:none;color:#fff;font:inherit;font-size:16px;font-weight:600;padding:0;outline:none;appearance:none;width:100%">
                         <sc-for list="{{ f.options }}" as="op" hint-placeholder-count="3">
-                          <option value="{{ op }}" style="color:#1b2a3a">{{ op }}</option>
+                          <option value="{{ op }}" >{{ op }}</option>
                         </sc-for>
                       </select>
                     </sc-if>
@@ -1571,8 +1571,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
               </div>
               <div style="font-size:12px;opacity:0.85;text-align:center;line-height:1.4">Avtomatik yaratildi: 4 xonali raqam — kirish ekranida klaviaturadan teriladi.<br>Oson taxmin qilinmaydi (1234, 1111, 2010 kabi emas) va boshqa o'quvchilarnikiga o'xshamaydi.</div>
               <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%">
-                <button onClick="{{ pwBox.regen }}" style="height:44px;border-radius:13px;background:rgba(255,255,255,0.94);color:#5a3fc0;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px"><i class="ph-bold ph-arrows-clockwise" style="font-size:17px"></i>Yangi parol</button>
-                <button onClick="{{ pwBox.copy }}" style="height:44px;border-radius:13px;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.35);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px"><i class="ph-bold ph-copy" style="font-size:17px"></i>Nusxalash</button>
+                <button onClick="{{ pwBox.regen }}" style="height:44px;border-radius:13px;background:#2a3646;color:#f2f5f8;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px"><i class="ph-bold ph-arrows-clockwise" style="font-size:17px"></i>Yangi parol</button>
+                <button onClick="{{ pwBox.copy }}" style="height:44px;border-radius:13px;background:#222c3a;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px"><i class="ph-bold ph-copy" style="font-size:17px"></i>Nusxalash</button>
               </div>
             </div>
           </div>
@@ -1619,24 +1619,24 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     </sc-if>
 
     <sc-if value="{{ dialog.open }}" hint-placeholder-val="{{ false }}">
-      <div style="position:absolute;inset:0;background:rgba(10,20,40,0.45);display:flex;align-items:flex-end;z-index:5" onClick="{{ closeDialog }}">
-        <div onClick="{{ stop }}" style="background:#fff;color:#14202e;width:100%;padding:10px 18px 30px;border-radius:28px 28px 0 0;display:flex;flex-direction:column;gap:14px">
-          <div style="width:40px;height:5px;border-radius:3px;background:#d5dbe3;align-self:center"></div>
+      <div style="position:absolute;inset:0;background:rgba(5,10,18,0.6);display:flex;align-items:flex-end;z-index:5" onClick="{{ closeDialog }}">
+        <div onClick="{{ stop }}" style="background:#1f2936;color:#f2f5f8;width:100%;padding:10px 18px 30px;border-radius:28px 28px 0 0;display:flex;flex-direction:column;gap:14px">
+          <div style="width:40px;height:5px;border-radius:3px;background:#3a4658;align-self:center"></div>
           <div style="display:flex;flex-direction:column;gap:3px">
             <span style="font-size:22px;font-weight:800">{{ dialog.title }}</span>
-            <span style="font-size:14px;color:#5d6876">{{ dialog.sub }}</span>
+            <span style="font-size:14px;color:#8b9bb0">{{ dialog.sub }}</span>
           </div>
           <sc-if value="{{ dialog.isAdd }}" hint-placeholder-val="{{ false }}">
-            <label style="display:flex;flex-direction:column;gap:4px;background:#f1f4f8;border-radius:14px;padding:10px 14px"><span style="font-size:12px;color:#5d6876">Guruh</span>
-              <select value="{{ dialog.group }}" onChange="{{ dialog.onGroup }}" style="background:transparent;border:none;font:inherit;font-size:16px;font-weight:600;outline:none;padding:0;color:#14202e">
+            <label style="display:flex;flex-direction:column;gap:4px;background:#2a3646;border-radius:14px;padding:10px 14px"><span style="font-size:12px;color:#8b9bb0">Guruh</span>
+              <select value="{{ dialog.group }}" onChange="{{ dialog.onGroup }}" style="background:transparent;border:none;font:inherit;font-size:16px;font-weight:600;outline:none;padding:0;color:#f2f5f8">
                 <sc-for list="{{ groupNames }}" as="op" hint-placeholder-count="3"><option value="{{ op }}">{{ op }}</option></sc-for>
               </select>
             </label>
           </sc-if>
           <sc-if value="{{ dialog.hasTime }}" hint-placeholder-val="{{ false }}">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-              <label style="display:flex;flex-direction:column;gap:4px;background:#f1f4f8;border-radius:14px;padding:10px 14px"><span style="font-size:12px;color:#5d6876">Sana</span><input type="date" value="{{ dialog.date }}" onChange="{{ dialog.onDate }}" style="background:transparent;border:none;font:inherit;font-size:15px;font-weight:600;outline:none;padding:0;color:#14202e"></label>
-              <label style="display:flex;flex-direction:column;gap:4px;background:#f1f4f8;border-radius:14px;padding:10px 14px"><span style="font-size:12px;color:#5d6876">Vaqt</span><input type="time" value="{{ dialog.time }}" onChange="{{ dialog.onTime }}" style="background:transparent;border:none;font:inherit;font-size:15px;font-weight:600;outline:none;padding:0;color:#14202e"></label>
+              <label style="display:flex;flex-direction:column;gap:4px;background:#2a3646;border-radius:14px;padding:10px 14px"><span style="font-size:12px;color:#8b9bb0">Sana</span><input type="date" value="{{ dialog.date }}" onChange="{{ dialog.onDate }}" style="background:transparent;border:none;font:inherit;font-size:15px;font-weight:600;outline:none;padding:0;color:#f2f5f8"></label>
+              <label style="display:flex;flex-direction:column;gap:4px;background:#2a3646;border-radius:14px;padding:10px 14px"><span style="font-size:12px;color:#8b9bb0">Vaqt</span><input type="time" value="{{ dialog.time }}" onChange="{{ dialog.onTime }}" style="background:transparent;border:none;font:inherit;font-size:15px;font-weight:600;outline:none;padding:0;color:#f2f5f8"></label>
             </div>
           </sc-if>
           <sc-if value="{{ dialog.isRemove }}" hint-placeholder-val="{{ false }}">
@@ -1647,7 +1647,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             </div>
           </sc-if>
           <sc-if value="{{ dialog.isCancel }}" hint-placeholder-val="{{ false }}">
-            <label style="display:flex;flex-direction:column;gap:4px;background:#f1f4f8;border-radius:14px;padding:10px 14px"><span style="font-size:12px;color:#5d6876">Sabab</span><textarea placeholder="Masalan: ustoz kasal" value="{{ dialog.reason }}" onChange="{{ dialog.onReason }}" style="background:transparent;border:none;font:inherit;font-size:15px;outline:none;padding:0;min-height:60px;resize:none;color:#14202e"></textarea></label>
+            <label style="display:flex;flex-direction:column;gap:4px;background:#2a3646;border-radius:14px;padding:10px 14px"><span style="font-size:12px;color:#8b9bb0">Sabab</span><textarea placeholder="Masalan: ustoz kasal" value="{{ dialog.reason }}" onChange="{{ dialog.onReason }}" style="background:transparent;border:none;font:inherit;font-size:15px;outline:none;padding:0;min-height:60px;resize:none;color:#f2f5f8"></textarea></label>
           </sc-if>
           <sc-if value="{{ dialog.isParentPay }}" hint-placeholder-val="{{ false }}">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
@@ -1656,9 +1656,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
               </sc-for>
             </div>
           </sc-if>
-          <label style="{{ dialog.notifyStyle }}"><input type="checkbox" checked="{{ dialog.notify }}" onChange="{{ dialog.onNotify }}" style="width:20px;height:20px;accent-color:#1f7fea">O'quvchi va ota-onalarga xabar yuborish</label>
+          <label style="{{ dialog.notifyStyle }}"><input type="checkbox" checked="{{ dialog.notify }}" onChange="{{ dialog.onNotify }}" style="width:20px;height:20px;accent-color:#5aa9f2">O'quvchi va ota-onalarga xabar yuborish</label>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-            <button onClick="{{ closeDialog }}" style="height:50px;border-radius:16px;background:#eef1f5;color:#14202e;font-size:16px;font-weight:700">Yopish</button>
+            <button onClick="{{ closeDialog }}" style="height:50px;border-radius:16px;background:#2a3646;color:#f2f5f8;font-size:16px;font-weight:700">Yopish</button>
             <button onClick="{{ dialog.confirm }}" style="{{ dialog.ctaStyle }}">{{ dialog.cta }}</button>
           </div>
         </div>
@@ -1669,7 +1669,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <div style="position:fixed;inset:0;z-index:50;background:rgba(8,12,20,0.75);display:flex;flex-direction:column;align-items:center;padding:16px;gap:10px">
         <div style="width:100%;max-width:900px;display:flex;justify-content:space-between;align-items:center;color:#fff">
           <span style="font-size:16px;font-weight:700">O'quvchi hisoboti · A4</span>
-          <button onClick="{{ closePdf }}" style="background:rgba(255,255,255,0.15);color:#fff;border-radius:10px;height:38px;padding:0 14px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px"><i class="ph-bold ph-x"></i>Yopish</button>
+          <button onClick="{{ closePdf }}" style="background:#2a3646;color:#fff;border-radius:10px;height:38px;padding:0 14px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px"><i class="ph-bold ph-x"></i>Yopish</button>
         </div>
         <iframe src="hisobot.dc.html?download=1" title="Hisobot" style="flex:1;width:100%;max-width:900px;border:none;border-radius:14px;background:#e9edf2"></iframe>
       </div>
@@ -1688,25 +1688,25 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <div style="position:fixed;inset:0;z-index:50;background:rgba(8,12,20,0.8);display:flex;flex-direction:column;align-items:center;padding:12px;gap:10px">
         <div style="width:100%;max-width:700px;display:flex;justify-content:space-between;align-items:center;color:#fff">
           <span style="font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px"><i class="ph-fill ph-trophy" style="color:#ffc94a"></i>Oy o'quvchisi · Davomat</span>
-          <button onClick="{{ closeOyq }}" style="background:rgba(255,255,255,0.15);color:#fff;border-radius:10px;height:38px;padding:0 14px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px"><i class="ph-bold ph-x"></i>Yopish</button>
+          <button onClick="{{ closeOyq }}" style="background:#2a3646;color:#fff;border-radius:10px;height:38px;padding:0 14px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px"><i class="ph-bold ph-x"></i>Yopish</button>
         </div>
         <sc-if value="{{ oyqLink.show }}" hint-placeholder-val="{{ false }}">
-          <div style="width:100%;max-width:700px;background:#fff;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,0.3)">
+          <div style="width:100%;max-width:700px;background:#222c3a;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,0.3)">
             <div style="display:flex;align-items:center;gap:10px">
-              <span style="width:40px;height:40px;border-radius:12px;background:#fde4d5;color:#f26a21;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ph-fill ph-file-arrow-down" style="font-size:22px"></i></span>
-              <div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:14px;font-weight:800;color:#17171c">Fayl tayyor ✓</span><span style="font-size:12px;color:#77777f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ oyqLink.name }}</span></div>
-              <button onClick="{{ oyqLink.close }}" aria-label="Yopish" style="width:32px;height:32px;border-radius:50%;background:#f1f1f5;color:#77777f;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ph-bold ph-x"></i></button>
+              <span style="width:40px;height:40px;border-radius:12px;background:rgba(242,106,33,0.16);color:#ff9a5c;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ph-fill ph-file-arrow-down" style="font-size:22px"></i></span>
+              <div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:14px;font-weight:800;color:#f2f5f8">Fayl tayyor ✓</span><span style="font-size:12px;color:#8b9bb0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ oyqLink.name }}</span></div>
+              <button onClick="{{ oyqLink.close }}" aria-label="Yopish" style="width:32px;height:32px;border-radius:50%;background:#2a3646;color:#8b9bb0;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ph-bold ph-x"></i></button>
             </div>
             <sc-if value="{{ oyqLink.web }}" hint-placeholder-val="{{ false }}">
               <div style="display:flex;gap:8px">
                 <a href="{{ oyqLink.dlHref }}" target="_blank" rel="noopener" download="{{ oyqLink.name }}" style="flex:1;height:46px;border-radius:13px;background:linear-gradient(180deg,#ff8a45,#f26a21);color:#fff;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none"><i class="ph-bold ph-download-simple" style="font-size:19px"></i>Yuklab olish</a>
-                <a href="{{ oyqLink.viewHref }}" target="_blank" rel="noopener" style="height:46px;padding:0 14px;border-radius:13px;background:#f1f1f5;color:#17171c;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px;text-decoration:none"><i class="ph-bold ph-arrow-square-out"></i>Ochish</a>
+                <a href="{{ oyqLink.viewHref }}" target="_blank" rel="noopener" style="height:46px;padding:0 14px;border-radius:13px;background:#2a3646;color:#f2f5f8;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px;text-decoration:none"><i class="ph-bold ph-arrow-square-out"></i>Ochish</a>
               </div>
             </sc-if>
             <sc-if value="{{ oyqLink.tg }}" hint-placeholder-val="{{ false }}">
             <div style="display:flex;gap:8px">
               <button onClick="{{ oyqLink.download }}" style="flex:1;height:46px;border-radius:13px;background:linear-gradient(180deg,#ff8a45,#f26a21);color:#fff;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px"><i class="ph-bold ph-download-simple" style="font-size:19px"></i>Yuklab olish</button>
-              <button onClick="{{ oyqLink.open }}" style="height:46px;padding:0 14px;border-radius:13px;background:#f1f1f5;color:#17171c;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px"><i class="ph-bold ph-arrow-square-out"></i>Ochish</button>
+              <button onClick="{{ oyqLink.open }}" style="height:46px;padding:0 14px;border-radius:13px;background:#2a3646;color:#f2f5f8;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px"><i class="ph-bold ph-arrow-square-out"></i>Ochish</button>
             </div>
             </sc-if>
           </div>
@@ -1758,7 +1758,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       </div>
     </sc-if>
     <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
-      <div style="position:absolute;left:14px;right:14px;top:58px;background:rgba(255,255,255,0.96);color:#14202e;padding:12px 16px;border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,0.2);font-size:14px;font-weight:600;display:flex;gap:10px;align-items:center;z-index:6">
+      <div style="position:absolute;left:14px;right:14px;top:58px;background:#2a3646;color:#f2f5f8;padding:12px 16px;border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,0.2);font-size:14px;font-weight:600;display:flex;gap:10px;align-items:center;z-index:6">
         <i class="{{ toastIcon }}" style="{{ toastIconStyle }}"></i>{{ toast }}
       </div>
     </sc-if>
@@ -1782,7 +1782,7 @@ const monCapOf = iso => capF(MON_L[(+String(iso || TODAY).slice(5, 7) || 1) - 1]
 const _mon = new Date(_now); _mon.setDate(_now.getDate() - ((_now.getDay() + 6) % 7));
 // ILOVA VERSIYASI — har yangilanishda shu raqam va version.json dagi "v" birga oshiriladi.
 // Telefondagi ilova version.json da kattaroq raqam ko'rsa — «Yangilash» tugmasi chiqadi.
-const APP_VER = 15;
+const APP_VER = 16;
 const DAYS = ["Du", "Se", "Ch", "Pa", "Ju", "Sh"].map((short, i) => { const d = new Date(_mon); d.setDate(_mon.getDate() + i); return { short, num: d.getDate(), date: _iso(d), mon: MON_L[d.getMonth()] }; });
 const dayLabel = iso => { const d = DAYS.find(y => y.date === iso); if (d) return `${d.num}-${d.mon}`; if (!iso || !/^\d{4}-/.test(iso)) return iso || ""; return `${+iso.slice(8, 10)}-${MON_L[+iso.slice(5, 7) - 1]}`; };
 const WD_FULL = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
@@ -1871,7 +1871,7 @@ const BG = {
 };
 const AV = ["#ffbf3a,#ff9500", "#4fb0ff,#1f7fea", "#ff6fae,#e8337f", "#3ed17a,#1fa85a", "#b48cff,#7b4fe0"];
 const av = (id, size = 42) => `width:${size}px;height:${size}px;border-radius:50%;background:linear-gradient(180deg,${AV[id % AV.length]});display:flex;align-items:center;justify-content:center;font-weight:800;font-size:${Math.round(size * 0.36)}px;flex-shrink:0;border:2px solid rgba(255,255,255,0.6)`;
-const iw = (c, size, r) => `width:${size}px;height:${size}px;border-radius:${r}px;background:linear-gradient(180deg,${c});display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 6px 14px rgba(0,0,0,0.15)`;
+const iw = (c, size, r) => `width:${size}px;height:${size}px;border-radius:${r}px;color:#fff;background:linear-gradient(180deg,${/^#[0-9a-f]{3,8},#[0-9a-f]{3,8}$/i.test(c || "") ? c : "#6fb6ff,#2f86ea"});display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 6px 14px rgba(0,0,0,0.15)`;
 const ini = n => n.split(" ").map(w => w[0]).join("").slice(0, 2);
 const pill = (on, extra = "") => `height:36px;border-radius:13px;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:0 12px;background:${on ? "#fff" : "transparent"};color:${on ? "#14202e" : "#fff"};box-shadow:${on ? "0 4px 10px rgba(0,0,0,0.12)" : "none"};${extra}`;
 const gradeStyle = (on, h = 38) => `height:${h}px;border-radius:11px;font-size:16px;font-weight:800;background:${on ? "#5aa9f2" : "#2a3646"};color:${on ? "#fff" : "#c9d3df"}`;
@@ -1982,11 +1982,11 @@ class Component extends DCLogic {
     if (this.state.eReceipt) {
       return h("div", { key: "e" + r.key, style: { position: "absolute", inset: 0, zIndex: 3, display: "flex", flexDirection: "column", gap: 10, padding: "54px 12px 14px", background: "#0e1420", animation: "rcFade 0.3s ease both" } },
         h("div", { style: { display: "flex", alignItems: "center", gap: 8 } },
-          h("button", { onClick: () => this.setState({ eReceipt: false }), title: "Chekka qaytish", style: { width: 38, height: 38, borderRadius: 12, background: "rgba(255,255,255,0.14)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18 } }, h("i", { className: "ph-bold ph-arrow-left" })),
+          h("button", { onClick: () => this.setState({ eReceipt: false }), title: "Chekka qaytish", style: { width: 38, height: 38, borderRadius: 12, background: "#2a3646", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18 } }, h("i", { className: "ph-bold ph-arrow-left" })),
           h("div", { style: { flex: 1, minWidth: 0, height: 38, borderRadius: 12, background: "rgba(255,255,255,0.1)", display: "flex", alignItems: "center", gap: 7, padding: "0 12px", fontSize: 12, color: "rgba(255,255,255,0.85)" } },
             h("i", { className: "ph-fill ph-lock-simple", style: { color: "#3ed17a", fontSize: 14 } }),
             h("span", { style: { whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } }, eShort)),
-          h("button", { onClick: closeAll, title: "Yopish", style: { width: 38, height: 38, borderRadius: 12, background: "rgba(255,255,255,0.14)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18 } }, h("i", { className: "ph-bold ph-x" }))),
+          h("button", { onClick: closeAll, title: "Yopish", style: { width: 38, height: 38, borderRadius: 12, background: "#2a3646", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18 } }, h("i", { className: "ph-bold ph-x" }))),
         h("iframe", { src: eLocal, title: "Elektron chek", style: { flex: 1, width: "100%", border: "none", borderRadius: 18, background: "#0e1420" } }));
     }
     const zig = "polygon(" + ["0 0", "100% 0", "100% calc(100% - 8px)"].concat(Array.from({ length: 29 }, (_, i) => `${100 - (i + 0.5) * 100 / 29}% ${i % 2 ? "calc(100% - 8px)" : "100%"}`)).concat(["0 calc(100% - 8px)"]).join(",") + ")";
@@ -2019,8 +2019,8 @@ class Component extends DCLogic {
       h("div", { style: { marginTop: -16, paddingTop: 0, overflow: "hidden", width: 280, display: "flex", justifyContent: "center", filter: "drop-shadow(0 12px 16px rgba(0,0,0,0.35))" } },
         h("div", { style: { animation: anim ? "rcPrint 2.4s cubic-bezier(.4,0,.2,1) 0.15s both" : "none" } }, paper)),
       h("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, width: 280, marginTop: 16, animation: anim ? "rcFade 0.4s ease 2.6s both" : "none" } },
-        h("button", { onClick: () => this.sendReceipt(r, eQuery), style: { height: 46, borderRadius: 14, border: "none", background: "linear-gradient(180deg,#4fb0ff,#1f7fea)", color: "#fff", fontFamily: "inherit", fontSize: 14, fontWeight: 700, cursor: "pointer" } }, "Telegramga yuborish"),
-        h("button", { onClick: closeAll, style: { height: 46, borderRadius: 14, border: "none", background: "rgba(255,255,255,0.18)", color: "#fff", fontFamily: "inherit", fontSize: 14, fontWeight: 700, cursor: "pointer" } }, "Yopish"))
+        h("button", { onClick: () => this.sendReceipt(r, eQuery), style: { height: 46, borderRadius: 14, border: "none", background: "#5aa9f2", color: "#fff", fontFamily: "inherit", fontSize: 14, fontWeight: 700, cursor: "pointer" } }, "Telegramga yuborish"),
+        h("button", { onClick: closeAll, style: { height: 46, borderRadius: 14, border: "none", background: "#2a3646", color: "#fff", fontFamily: "inherit", fontSize: 14, fontWeight: 700, cursor: "pointer" } }, "Yopish"))
     );
   }
   makeReceipt(x, p, pi, no) {
@@ -2167,7 +2167,7 @@ class Component extends DCLogic {
     st.textContent = "@keyframes ytspin{to{transform:rotate(360deg)}}";
     document.head.appendChild(st);
     const ind = document.createElement("div"); ind.id = "yt-ptr";
-    ind.style.cssText = "position:fixed;left:50%;top:max(env(safe-area-inset-top),0px);z-index:70;width:42px;height:42px;margin-left:-21px;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;color:#1f7fea;font-size:22px;pointer-events:none;transform:translateY(-70px);opacity:0";
+    ind.style.cssText = "position:fixed;left:50%;top:max(env(safe-area-inset-top),0px);z-index:70;width:42px;height:42px;margin-left:-21px;border-radius:50%;background:#222c3a;color:#5aa9f2;box-shadow:0 6px 18px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;color:#5aa9f2;font-size:22px;pointer-events:none;transform:translateY(-70px);opacity:0";
     ind.innerHTML = '<i class="ph-bold ph-arrow-clockwise" style="display:block"></i>';
     document.body.appendChild(ind);
     const icon = ind.firstChild, sc = () => document.getElementById("yt-scroll"), LIMIT = 70;
@@ -2399,7 +2399,7 @@ class Component extends DCLogic {
     const members = inG(G.id);
     const leftList = s.students.filter(x => x.g === G.id && x.left);
     const grp = { ...G, count: members.length, iconWrapXl: iw(G.c, 80, 40) + ";border:3px solid rgba(255,255,255,0.7)",
-      rows: rows([["Dars kunlari", daysLabel(G)], ["Vaqti", `${G.time} – ${G.end}`], ["Xona", G.room], ["Darajasi", G.level], ["Oylik to'lov", G.fee + " so'm"], ["Boshlangan", G.start]]),
+      rows: rows([["Dars kunlari", daysLabel(G)], ["Vaqti", `${G.time} – ${G.end}`], ["Xona", G.room], ["Darajasi", G.level], ["Oylik to'lov", G.fee != null && G.fee !== "" ? G.fee + " so'm" : "—"], ["Boshlangan", G.start]]),
       archived: !!G.archived, archiveLabel: G.archived ? "Arxivdan chiqarish" : "Arxivga olish", archiveIcon: G.archived ? "ph-bold ph-arrow-counter-clockwise" : "ph-bold ph-archive",
       archiveToggle: () => {
         if (!G.archived && GROUPS.filter(g => !g.archived).length <= 1) { this.flash("Kamida bitta faol guruh qolishi kerak"); return; }
@@ -2412,7 +2412,7 @@ class Component extends DCLogic {
       leftMembers: leftList.map(x => ({ ...x, initials: ini(x.name), avatarStyle: av(x.id, 38) + ";opacity:0.7", leftReason: `Chiqarildi · ${x.leftReason || "sababsiz"}`,
         restore: () => { this.setState(st => ({ students: st.students.map(y => y.id === x.id ? { ...y, left: false } : y) })); this.flash(`${x.name} guruhga qaytarildi`); } })),
       members: members.map(x => ({ ...x, coins: x.coins || 0, payModeShort: x.payMode === "davomat" ? "Davomat bo'yicha" : "Oylik", dueShort: money(payInfo(x).due) + " so'm", stLabel: ST[payInfo(x).status][0], stBg: ST[payInfo(x).status][1], initials: ini(x.name), avatarStyle: av(x.id), payLabel: ST[payInfo(x).status][0],
-        payStyle: `font-size:11px;font-weight:700;padding:4px 8px;border-radius:9px;background:${payInfo(x).status === "paid" ? "rgba(255,255,255,0.22)" : payInfo(x).status === "free" ? "rgba(255,255,255,0.92);color:#1f7a45" : ST[payInfo(x).status][1]};color:#fff`,
+        payStyle: `font-size:11px;font-weight:700;padding:4px 8px;border-radius:9px;background:${payInfo(x).status === "paid" ? "#2a3646" : payInfo(x).status === "free" ? "rgba(79,206,127,0.16);color:#4fce7f" : ST[payInfo(x).status][1]};color:#fff`,
         open: () => this.push("student", { studentId: x.id }) })),
       attend: () => { const l = this.lessonFor(G.id); l ? this.openAtt(l.id) : this.flash("Bu guruhda hali dars yo'q — jadvalga dars qo'shing"); },
       schedule: () => { const l = this.state.lessons.find(x => x.g === G.id && x.date >= TODAY); this.setState({ screen: "schedule", stack: [], day: l ? l.date : TODAY }); },
@@ -2473,7 +2473,7 @@ class Component extends DCLogic {
       payments: (X.payments || []).map((p, i, arr) => { const m = METHODS.find(z => z.k === p.method) || METHODS[0];
         return { ...p, amountLabel: money(p.amount) + " so'm", icon: m.icon, iconWrap: iw(m.c, 34, 11), noteSuffix: p.note ? " · " + p.note : "", date: fmtDate(p.date),
           noteSuffix: (p.admin ? " · " + p.admin : "") + (p.note ? " · " + p.note : ""),
-          rowStyle: `display:flex;gap:10px;align-items:center;padding:10px 0;${i < arr.length - 1 ? "border-bottom:1px solid rgba(255,255,255,0.18)" : ""}`,
+          rowStyle: `display:flex;gap:10px;align-items:center;padding:10px 0;${i < arr.length - 1 ? "border-bottom:1px solid #2f3b4b" : ""}`,
           remove: () => { setStu({ payments: arr.filter((_, j) => j !== i) }); this.flash("To'lov o'chirildi"); } }; })
     };
     const F = s.payForm || { amount: "", method: "Naqd", date: TODAY, note: "", notify: true };
@@ -2523,8 +2523,8 @@ class Component extends DCLogic {
         forecast: rows(R.forecast.concat([{ label: "Kech qolish / sababsiz", value: `${R.late} / ${R.unexcused}` }]).map(f => [f.label, f.value])),
         weeks: R.weeks.slice(-10).map(w => ({ ...w, barStyle: `width:100%;max-width:22px;height:${Math.max(4, w.pct * 0.72)}px;border-radius:6px 6px 3px 3px;background:${w.pct >= 85 ? "#fff" : w.pct >= 60 ? "#ffd66b" : "#ff8a8a"}` })),
         grades: R.grades.map(g => ({ ...g, barStyle: `width:100%;max-width:16px;height:${g.n * 8}px;border-radius:5px 5px 2px 2px;background:${g.n >= 5 ? "#3ed17a" : g.n === 4 ? "#7cc4ff" : g.n === 3 ? "#ffd66b" : "#ff8a8a"}` })),
-        payments: R.payments.map((p, i, arr) => ({ ...p, rowStyle: `display:flex;gap:10px;align-items:center;padding:10px 0;${i < arr.length - 1 ? "border-bottom:1px solid rgba(255,255,255,0.18)" : ""}`,
-          tagStyle: `font-size:11px;font-weight:700;padding:4px 8px;border-radius:9px;color:#fff;white-space:nowrap;background:${p.pending ? "linear-gradient(180deg,#ff6b6b,#e8414a)" : /Qisman/.test(p.status) ? "linear-gradient(180deg,#ffbf3a,#ff9500)" : "rgba(255,255,255,0.22)"}` })),
+        payments: R.payments.map((p, i, arr) => ({ ...p, rowStyle: `display:flex;gap:10px;align-items:center;padding:10px 0;${i < arr.length - 1 ? "border-bottom:1px solid #2f3b4b" : ""}`,
+          tagStyle: `font-size:11px;font-weight:700;padding:4px 8px;border-radius:9px;color:#fff;white-space:nowrap;background:${p.pending ? "linear-gradient(180deg,#ff6b6b,#e8414a)" : /Qisman/.test(p.status) ? "linear-gradient(180deg,#ffbf3a,#ff9500)" : "#2a3646"}` })),
         facts: R.facts.map(f => ({ ...f, dot: `width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0;background:${TONE[f.tone]}` })),
         savePdf: () => { try { localStorage.setItem("ustoz-report-v1", JSON.stringify({ R, generated: LBL.dnum + " " + TODAY.slice(0, 4), student: { name: X.name, initials: ini(X.name), group: gById(X.g).name, teacher: X.teacher || s.teacher.name, level: X.level, phone: X.phone, birth: X.birth ? fmtDate(X.birth) : "—", pname: X.pname || "—", pphone: X.pphone || "—", address: X.address || "—", source: X.source || "—", coins: X.coins || 0, rank, groupSize: peers.length, payMode: PI.perLesson ? "Davomat bo'yicha" : "Oylik (to'liq)", benefit: bl || "Yo'q", due: money(PI.due), status: ST[PI.status][0] } })); } catch (e) {} this.setState({ pdfOpen: true }); }
       };
@@ -2599,7 +2599,7 @@ class Component extends DCLogic {
         sendTest: () => this.flash(tgId ? `Sinov xabari ${toParent ? "ota-onaga" : "o'quvchiga"} yuborildi` : "Avval Telegram ID kiriting"),
         rules: rows([["Kunlik hisobot", "har dars kuni 20:00"], ["To'lov muddati", "har oyning 15-sanasi"], ["To'lov eslatmasi", "muddatdan 7 kun oldin"], ["Qarzdorlik xabari", "15-sanadan keyin har kuni"], ["Oylik prognoz rasmi", "har oyning 1-sanasi"], ["Dars bekor qilinsa", "ustoz tasdiqlaganda darhol"]]),
         toggles: [["daily", "Kunlik hisobot"], ["payRemind", "To'lov eslatmasi"], ["overdue", "Qarzdorlik xabari"], ["monthly", "Oylik prognoz rasmi"], ["cancel", "Dars bekor qilinishi"]].map(([k, label], i, arr) => ({ label,
-          rowStyle: `display:flex;justify-content:space-between;align-items:center;padding:10px 0;${i < arr.length - 1 ? "border-bottom:1px solid rgba(255,255,255,0.18)" : ""}`,
+          rowStyle: `display:flex;justify-content:space-between;align-items:center;padding:10px 0;${i < arr.length - 1 ? "border-bottom:1px solid #2f3b4b" : ""}`,
           track: `width:48px;height:28px;border-radius:14px;padding:3px;display:flex;justify-content:${cfg[k] ? "flex-end" : "flex-start"};background:${cfg[k] ? "#3ed17a" : "rgba(255,255,255,0.3)"}`,
           toggle: () => this.setState(st2 => ({ botCfg: { ...st2.botCfg, [k]: !st2.botCfg[k] } })) }))
       };
@@ -2659,7 +2659,7 @@ class Component extends DCLogic {
     const setForm = (k, v) => this.setState(st => ({ form: { ...st.form, [k]: v } }));
     const formSections = FORM.map(sec => ({ title: sec.title, icon: sec.icon, iconWrap: iw(sec.c, 28, 14),
       fields: sec.fields.map((f, i) => ({ ...f, type: f.type || "text", mode: f.mode || "text", isSelect: !!f.options, isInput: !f.options,
-        rowStyle: `display:flex;flex-direction:column;gap:3px;padding:10px 0;${i < sec.fields.length - 1 ? "border-bottom:1px solid rgba(255,255,255,0.18)" : ""}`,
+        rowStyle: `display:flex;flex-direction:column;gap:3px;padding:10px 0;${i < sec.fields.length - 1 ? "border-bottom:1px solid #2f3b4b" : ""}`,
         ...(f.key === "group" ? { options: GROUPS.filter(g => !g.archived).map(g => g.name) } : {}),
         value: s.form[f.key] ?? "", onChange: e => setForm(f.key, e.target.value) })) }));
 
@@ -2687,7 +2687,7 @@ class Component extends DCLogic {
       `Ilovaga kirish uchun pastdagi «Ilovani ochish» tugmasini bosing va parolni kiriting. Parolni hech kimga bermang.`
     ].join("\n");
     const pwBox = {
-      chars: PW.split("").map((ch, i) => ({ ch, style: `width:46px;height:54px;border-radius:14px;background:rgba(255,255,255,0.94);color:${["#1f7fea", "#7b4fe0", "#e8337f", "#1fa85a"][i]};font-family:'JetBrains Mono',ui-monospace,monospace;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,0.15)` })),
+      chars: PW.split("").map((ch, i) => ({ ch, style: `width:46px;height:54px;border-radius:14px;background:#2a3646;color:${["#5aa9f2", "#a98bff", "#ff7fb0", "#4fce7f"][i]};font-family:'JetBrains Mono',ui-monospace,monospace;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,0.15)` })),
       regen: () => { this.setState(st => ({ form: { ...st.form, pw: genPw() }, pwSpin: (st.pwSpin || 0) + 1 })); },
       copy: () => { try { navigator.clipboard.writeText(PW).then(() => this.flash("Parol nusxalandi: " + PW), () => this.flash("Parol: " + PW)); } catch (e) { this.flash("Parol: " + PW); } },
       welcome: welcomeText,
@@ -2744,14 +2744,14 @@ class Component extends DCLogic {
       dialog = { open: true, ...d, isRemove: !!ds, isParentPay: d.mode === "parentPay",
         notifyStyle: d.mode === "parentPay" ? "display:none" : "display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;cursor:pointer",
         methods: [["Click", "ph-fill ph-device-mobile-camera"], ["Karta", "ph-fill ph-credit-card"]].map(([k, icon]) => ({ label: k, icon, pick: () => setD({ pm: k }),
-          style: `height:64px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:14px;font-weight:700;background:${d.pm === k ? "#14202e" : "#eef1f5"};color:${d.pm === k ? "#fff" : "#14202e"}` })),
+          style: `height:64px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:14px;font-weight:700;background:${d.pm === k ? "#5aa9f2" : "#2a3646"};color:${d.pm === k ? "#fff" : "#c9d3df"}` })),
         reasons: ["Kursni tugatdi", "Ko'chib ketdi", "To'lov qilmadi", "O'zi to'xtatdi"].map(r => ({ label: r, pick: () => setD({ reason: r }),
-          style: `height:42px;border-radius:12px;font-size:13px;font-weight:700;background:${d.reason === r ? "#14202e" : "#eef1f5"};color:${d.reason === r ? "#fff" : "#14202e"}` })),
+          style: `height:42px;border-radius:12px;font-size:13px;font-weight:700;background:${d.reason === r ? "#5aa9f2" : "#2a3646"};color:${d.reason === r ? "#fff" : "#c9d3df"}` })),
         isAdd: d.mode === "add", isCancel: d.mode === "cancel", hasTime: d.mode === "add" || d.mode === "move",
         title: { move: "Darsni ko'chirish", cancel: "Darsni bekor qilish", add: "Qo'shimcha dars", delGroup: "Guruhni o'chirish", removeStudent: "Kursdan chiqarish", parentPay: "Kurs to'lovi" }[d.mode],
         sub: d.mode === "parentPay" ? `${ME.name} · ${MON_NAME} oyi · ${money(MPI.remaining)} so'm` : ds ? `${ds.name} "${gById(ds.g).name}" guruhidan chiqariladi. Keyin guruh sahifasidan qaytarish mumkin.` : dg ? `"${dg.name}" guruhi, uning ${s.students.filter(x => x.g === dg.id).length} o'quvchisi va dars jadvali o'chiriladi. Buni qaytarib bo'lmaydi.` : l ? `${gById(l.g).name} · ${l.time}, ${dayLabel(l.date)}` : "Guruh, sana va vaqtni tanlang",
         cta: { move: "Ko'chirish", cancel: "Bekor qilish", add: "Qo'shish", delGroup: "O'chirish", removeStudent: "Chiqarish", parentPay: `${money(MPI.remaining)} so'm to'lash` }[d.mode],
-        ctaStyle: `height:50px;border-radius:16px;color:#fff;font-size:16px;font-weight:700;background:${d.mode === "cancel" || d.mode === "delGroup" || d.mode === "removeStudent" ? "linear-gradient(180deg,#ff6b6b,#e8414a)" : "linear-gradient(180deg,#4fb0ff,#1f7fea)"}`,
+        ctaStyle: `height:50px;border-radius:16px;color:#fff;font-size:16px;font-weight:700;background:${d.mode === "cancel" || d.mode === "delGroup" || d.mode === "removeStudent" ? "#ef5b5b" : "#5aa9f2"}`,
         onGroup: e => setD({ group: e.target.value }), onDate: e => setD({ date: e.target.value }), onTime: e => setD({ time: e.target.value }),
         onReason: e => setD({ reason: e.target.value }), onNotify: e => setD({ notify: e.target.checked }),
         confirm: () => {
@@ -2843,13 +2843,13 @@ class Component extends DCLogic {
           eyeIcon: sp[k] ? "ph-bold ph-eye-slash" : "ph-bold ph-eye",
           toggle: () => this.setState(st => ({ showPw: { ...(st.showPw || {}), [k]: !(st.showPw || {})[k] } })),
           hasCheck: !!chk, checkIcon: chk === "ok" ? "ph-fill ph-check-circle" : "ph-fill ph-x-circle", checkStyle: `font-size:22px;color:${chk === "ok" ? "#8ff0b4" : "#ffb0b0"}`,
-          rowStyle: `display:flex;align-items:center;gap:10px;padding:10px 0;${i < 2 ? "border-bottom:1px solid rgba(255,255,255,0.18)" : ""};opacity:${disabled ? 0.5 : 1}`,
+          rowStyle: `display:flex;align-items:center;gap:10px;padding:10px 0;${i < 2 ? "border-bottom:1px solid #2f3b4b" : ""};opacity:${disabled ? 0.5 : 1}`,
           inputStyle: "background:transparent;border:none;color:#fff;font:inherit;font-size:18px;font-weight:700;padding:0;outline:none;width:100%;letter-spacing:0.3em",
           onChange: e => setTD({ [k]: e.target.value.replace(/\D/g, "").slice(0, 4), ...(k === "oldPin" ? { pin: "", pin2: "" } : {}) }) }));
       })(),
       pwHint: (TD.oldPin || "").length === 4 && TD.oldPin !== PINS.teacher ? "Eski parol noto'g'ri." : (TD.oldPin || "").length < 4 ? "Parolni almashtirish uchun avval eski parolni kiriting. O'zgartirmasangiz bo'sh qoldiring." : "Eski parol to'g'ri. Endi yangi parolni kiriting.",
       sections: TF.map(sec => ({ title: sec.title, fields: sec.fields.map(([k, label, ph, kind], i, arr) => ({ label, placeholder: ph, value: TD[k] || "", isArea: kind === "area", isInput: kind !== "area", type: kind && kind !== "area" ? kind : "text",
-        rowStyle: `display:flex;flex-direction:column;gap:3px;padding:10px 0;${i < arr.length - 1 ? "border-bottom:1px solid rgba(255,255,255,0.18)" : ""}`,
+        rowStyle: `display:flex;flex-direction:column;gap:3px;padding:10px 0;${i < arr.length - 1 ? "border-bottom:1px solid #2f3b4b" : ""}`,
         onChange: e => setTD({ [k]: e.target.value }) })) }))
     };
     const saveTeacher = () => {
@@ -2912,7 +2912,7 @@ class Component extends DCLogic {
     const mPeers = [...inG(ME.g)].sort((a, b) => (b.coins || 0) - (a.coins || 0));
     const myRank = mPeers.findIndex(p => p.id === ME.id) + 1;
     const TASKS = (s.tasks || []).filter(t => t.g === ME.g).slice().reverse().map(t => ({ ...t, due: t.due ? dayLabel(t.due) : "muddatsiz" }));
-    const TST = { none: ["Topshirilmagan", "rgba(255,255,255,0.22)"], new: ["Tekshirilmoqda", "linear-gradient(180deg,#ffbf3a,#ff9500)"], accepted: ["Qabul qilindi", "linear-gradient(180deg,#3ed17a,#1fa85a)"], rejected: ["Rad etildi", "linear-gradient(180deg,#ff6b6b,#e8414a)"] };
+    const TST = { none: ["Topshirilmagan", "#2a3646"], new: ["Tekshirilmoqda", "linear-gradient(180deg,#ffbf3a,#ff9500)"], accepted: ["Qabul qilindi", "linear-gradient(180deg,#3ed17a,#1fa85a)"], rejected: ["Rad etildi", "linear-gradient(180deg,#ff6b6b,#e8414a)"] };
     const unpaidMe = MPI.status !== "paid" && MPI.status !== "free";
     const daysLeft = PAYDAY - +TODAY.slice(8, 10);
     const me = { ...ME, coins: ME.coins || 0, first: ME.name.split(" ")[0], initials: ini(ME.name), avatarStyle: av(ME.id, 48) + ";border:2px solid rgba(255,255,255,0.8)", group: MEG.name, icon: MEG.icon, groupIcon: iw(MEG.c, 44, 14),
@@ -2949,7 +2949,7 @@ class Component extends DCLogic {
             this.setState(st => ({ hw: h ? st.hw.map(x => x === h ? { ...x, status: "new", file, sent: "hozir" } : x) : [...st.hw, { id: Date.now(), sid: ME.id, g: ME.g, sent: "hozir", task: t.title, file, status: "new" }], subLink: { ...st.subLink, [t.id]: "" } }));
             this.flash("Vazifa ustozga yuborildi"); } }; }),
       board: mPeers.map((p, i) => ({ ...p, coins: p.coins || 0, rank: i + 1, initials: ini(p.name), avatarStyle: av(p.id, 36),
-        rowStyle: `display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;${p.id === ME.id ? "background:#fff;color:#14202e;box-shadow:none" : "background:#222c3a;border:1px solid rgba(255,255,255,0.26)"}`,
+        rowStyle: `display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;${p.id === ME.id ? "background:#2b5278;color:#fff" : "background:#222c3a"}`,
         rankStyle: `width:26px;height:26px;border-radius:50%;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:${i === 0 ? "#ffd66b" : i === 1 ? "#e4e8ee" : i === 2 ? "#e8b07a" : "rgba(255,255,255,0.25)"};color:${i < 3 ? "#5a3a00" : "inherit"}` })),
       dailyLines: [{ k: "Davomat", v: ATTW[tSt] + (todayL ? ` (${todayL.time})` : "") }, { k: "Bahosi", v: String(tGr) }, { k: "Uyga vazifasi", v: (s.hw.find(x => x.sid === ME.id) ? "Topshirgan" : "Topshirilmagan") }, { k: "Bugungi coin", v: `+2 (jami ${ME.coins || 0})` }],
       hasReceipt: (ME.payments || []).some(p => p.receipt),
@@ -2969,7 +2969,7 @@ class Component extends DCLogic {
         const rec = recorded.map(p => ({ month: monCapOf(p.date), amountLabel: money(p.amount) + " so'm", dateLabel: fmtDate(p.date), method: p.method, status: "To'langan",
           canReceipt: true, showReceipt: () => this.setState({ receipt: { ...p.receipt, key: Date.now() } }) }));
         const all = gen.concat(rec);
-        return all.map((p, i) => ({ ...p, rowStyle: `display:flex;gap:10px;align-items:center;padding:10px 0;${i < all.length - 1 ? "border-bottom:1px solid rgba(255,255,255,0.18)" : ""}` }));
+        return all.map((p, i) => ({ ...p, rowStyle: `display:flex;gap:10px;align-items:center;padding:10px 0;${i < all.length - 1 ? "border-bottom:1px solid #2f3b4b" : ""}` }));
       })(),
       msgs: [
         ...s.outbox.filter(o => o.g === ME.g).reverse().map(o => ({ icon: "ph-fill ph-calendar-x", iconWrap: iw("#ff6b6b,#e8414a", 36, 12), title: o.newWhen ? "Dars ko'chirildi" : "Dars bekor qilindi", time: o.time, text: `${MEG.name}: ${o.when}${o.newWhen ? " → " + o.newWhen : ""}${o.reason ? ". Sabab: " + o.reason : ""}` })),
@@ -3076,7 +3076,7 @@ class Component extends DCLogic {
       hasItems: SHOP.length > 0, noItems: SHOP.length === 0,
       items: SHOP.map(i => { const left = leftOf(i), can = left > 0 && avail >= i.price; return { ...i, icon: i.icon || "🎁", priceLabel: `${i.price} coin`, stockLabel: left > 0 ? `${left} ta qoldi` : "Tugagan",
         btnLabel: left <= 0 ? "Tugagan" : can ? "Olish" : `Yana ${i.price - avail} coin`,
-        btnStyle: `height:40px;padding:0 14px;border-radius:12px;font-size:14px;font-weight:800;${can ? "background:linear-gradient(180deg,#ffbf3a,#ff9500);color:#fff" : "background:rgba(255,255,255,0.25);color:rgba(255,255,255,0.85)"}`,
+        btnStyle: `height:40px;padding:0 14px;border-radius:12px;font-size:14px;font-weight:800;${can ? "background:linear-gradient(180deg,#ffbf3a,#ff9500);color:#fff" : "background:#2a3646;color:rgba(255,255,255,0.85)"}`,
         buy: () => { if (!can) return; this.setState(st => ({ orders: [...(st.orders || []), { id: "o" + Date.now(), sid: ME.id, itemId: i.id, title: i.title, price: i.price, status: "new", at: TODAY }] })); this.flash("So'rov yuborildi · ustoz tasdiqlagach coin yechiladi"); } }; }),
       orders: myOrders.slice().reverse().slice(0, 20).map(o => ({ ...o, statusLabel: ORD[o.status][0], tagStyle: tagSt(ORD[o.status][1], ORD[o.status][2]), date: dayLabel(o.at) })),
       hasOrders: myOrders.length > 0
@@ -3101,7 +3101,7 @@ class Component extends DCLogic {
       onTitle: e => this.setState({ shopForm: { ...SF, title: e.target.value } }),
       onPrice: e => this.setState({ shopForm: { ...SF, price: e.target.value.replace(/\D/g, "") } }),
       onQty: e => this.setState({ shopForm: { ...SF, qty: e.target.value.replace(/\D/g, "") } }),
-      icons: ["🎁", "🖊️", "📓", "🎧", "👕", "🍫", "🎮", "📚", "⌨️", "🏆"].map(ic => ({ ic, pick: () => this.setState({ shopForm: { ...SF, icon: ic } }), style: `width:40px;height:40px;border-radius:12px;font-size:20px;background:${SF.icon === ic ? "#fff" : "rgba(255,255,255,0.2)"}` })),
+      icons: ["🎁", "🖊️", "📓", "🎧", "👕", "🍫", "🎮", "📚", "⌨️", "🏆"].map(ic => ({ ic, pick: () => this.setState({ shopForm: { ...SF, icon: ic } }), style: `width:40px;height:40px;border-radius:12px;font-size:20px;background:${SF.icon === ic ? "#5aa9f2" : "#2a3646"}` })),
       add: () => {
         if (!SF.title.trim() || !toNum(SF.price)) { this.flash("Sovg'a nomi va narxini kiriting"); return; }
         this.setState(st => ({ shop: [...(st.shop || []), { id: "i" + Date.now(), title: SF.title.trim(), price: toNum(SF.price), qty: toNum(SF.qty) || 1, icon: SF.icon }], shopForm: { title: "", price: "", qty: "", icon: "🎁" } }));
@@ -3174,7 +3174,7 @@ class Component extends DCLogic {
           { l: "Davomat (oy)", v: avgAtt === null ? "—" : avgAtt + "%", s: `${monthLs.length} ta dars`, c: "#ffbf3a,#ff9500", icon: "ph-fill ph-list-checks" },
           { l: "Do'kon so'rovlari", v: String(pendingOrders.length), s: "tasdiq kutmoqda", c: "#4fd1c5,#1f9e94", icon: "ph-fill ph-gift" }
         ].map(k => ({ ...k, iconStyle: iw(k.c, 36, 11) })),
-        months: months.map(m => ({ ...m, v: m.sum ? short(m.sum) : "", barStyle: `width:100%;max-width:34px;height:${Math.max(4, Math.round(m.sum / maxM * 110))}px;border-radius:8px 8px 3px 3px;background:${m.cur ? "linear-gradient(180deg,#ffd66b,#ff9500)" : "rgba(255,255,255,0.75)"}` })),
+        months: months.map(m => ({ ...m, v: m.sum ? short(m.sum) : "", barStyle: `width:100%;max-width:34px;height:${Math.max(4, Math.round(m.sum / maxM * 110))}px;border-radius:8px 8px 3px 3px;background:${m.cur ? "linear-gradient(180deg,#ffd66b,#ff9500)" : "#3a4658"}` })),
         groups: grpAtt.map(g => ({ ...g, label: g.pct + "%", barStyle: `height:100%;width:${g.pct}%;border-radius:6px;background:${g.pct >= 85 ? "#3ed17a" : g.pct >= 60 ? "#ffbf3a" : "#ff6b6b"}` })), hasGroups: grpAtt.length > 0,
         debtors: debt.slice(0, 15).map(({ x, pi }) => ({ name: x.name, group: gById(x.g).name, sum: money(pi.remaining) + " so'm", status: pi.status === "partial" ? "Qisman" : "To'lamagan",
           remind: async () => { const r = await this.call("remind", { sid: x.id }); this.flash(r.message || (r.ok ? "Eslatma yuborildi" : "Yuborilmadi")); },
@@ -3346,7 +3346,7 @@ class Component extends DCLogic {
       onSpec: e => this.setState({ tEdit: { ...tEd, spec: e.target.value } }),
       faceOn: !!(tEd.face && Object.keys(tEd.face).length), faceCount: Object.keys(tEd.face || {}).length,
       slots: FACE_SLOTS.map(([k, label]) => { const f = (tEd.face || {})[k]; const busy = s.faceBusy === k;
-        return { k, label, has: !!f, none: !f, busy, thumbStyle: `width:100%;height:100%;background:#eef1f5${f ? `;background-image:url(${f.thumb});background-size:cover;background-position:center` : ""}`,
+        return { k, label, has: !!f, none: !f, busy, thumbStyle: `width:100%;height:100%;background:#2a3646${f ? `;background-image:url(${f.thumb});background-size:cover;background-position:center` : ""}`,
           status: busy ? "Tekshirilmoqda…" : f ? "✓ Yuz topildi" : "Rasm yuklang",
           onFile: async e => {
             const file = e.target.files && e.target.files[0]; e.target.value = "";
