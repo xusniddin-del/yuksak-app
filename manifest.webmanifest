@@ -1,9 +1,9 @@
 {
-  "name": "Yuksak ta'lim",
-  "short_name": "Yuksak ta'lim",
-  "description": "Yuksak ta'lim o'quv markazi: dars jadvali, davomat, vazifalar, coinlar va to'lovlar",
+  "name": "USTOZIM APP",
+  "short_name": "Ustozim",
+  "description": "USTOZIM APP — Yuksak ta'lim o'quv markazi: dars jadvali, davomat, vazifalar, coinlar va to'lovlar",
   "id": "./",
-  "start_url": "./index.html?source=app",
+  "start_url": "./index.html?source=app&v=17",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
