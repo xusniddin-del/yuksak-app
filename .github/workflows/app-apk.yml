@@ -29,8 +29,19 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Imzo kaliti (Secrets'dan)
+        env:
+          KS_B64: ${{ secrets.APP_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/app.jks"
+            echo "APP_KEYSTORE_FILE=$RUNNER_TEMP/app.jks" >> "$GITHUB_ENV"
+          fi
+
       - name: APK yig'ish
         working-directory: android-app
+        env:
+          APP_KEYSTORE_PASSWORD: ${{ secrets.APP_KEYSTORE_PASSWORD }}
         run: gradle assembleRelease --no-daemon --stacktrace
 
       - name: Nomlash

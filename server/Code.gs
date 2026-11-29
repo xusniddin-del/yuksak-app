@@ -221,11 +221,32 @@ function findStudent_(d, id) { return d.students.filter(function (x) { return St
 function findTeacher_(d, id) { return d.teachers.filter(function (t) { return t.id === id; })[0]; }
 function myGroupIds_(d, tid) { return d.groups.filter(function (g) { return g.teacherId === tid; }).map(function (g) { return g.id; }); }
 
+// ===================== URINISH LIMITI (parolni terib topishdan himoya) =====================
+// Telegram orqali kirgan har bir odam: 15 daqiqada 5 ta xato. Telegram'siz (sayt/APK) kirishlar
+// umumiy hisoblanadi: 1 soatda 15 ta xato bo'lsa, 1 soat blok. Telegram'dagi foydalanuvchilarga ta'sir qilmaydi.
+function limKey_(scope, user) { return "lim:" + scope + ":" + (user ? "u" + user.id : "anon"); }
+function limCfg_(user) { return user ? { max: 5, sec: 900 } : { max: 15, sec: 3600 }; }
+function limBlocked_(scope, user) { var n = Number(CacheService.getScriptCache().get(limKey_(scope, user)) || 0); return n >= limCfg_(user).max; }
+function limFail_(scope, user) {
+  var c = CacheService.getScriptCache(), k = limKey_(scope, user), cfg = limCfg_(user);
+  var n = Number(c.get(k) || 0) + 1; c.put(k, String(n), cfg.sec);
+  if (n === cfg.max) log_("blok", scope + " · " + (user ? "tg " + user.id : "Telegram'siz") + " · " + n + " ta xato");
+}
+function limMsg_(user) { return { ok: false, error: "limit", message: "Juda ko'p xato urinish. " + (user ? "15 daqiqadan" : "1 soatdan") + " keyin qayta urinib ko'ring" }; }
+
 function login_(b) {
   var d = readAll_();
   var pin = String(b.pin || "");
   var user = tgUser_(b.initData);
+  var scope = b.role === "student" ? "st" : "staff";
+  if (limBlocked_(scope, user)) return limMsg_(user);
   var bad = { ok: false, error: "pin", message: "Parol noto'g'ri, qayta urinib ko'ring" };
+  var r = loginCheck_(b, d, pin, user, bad);
+  if (r === bad) limFail_(scope, user);
+  return r;
+}
+function loginCheck_(b, d, pin, user, bad) {
+  if (!/^\d{4,8}$/.test(pin)) return bad;
   var isDirPin = pin === String(d.pins.teacher || CFG.DEFAULT_TEACHER_PIN);
   if (b.role === "director" || (b.role === "teacher" && isDirPin)) {
     if (!isDirPin) return bad;
@@ -1031,7 +1052,9 @@ function devApi_(b) {
   var a = b.action, m = smsDevs_();
   if (a === "d_pair") {
     var code = String(b.code || "").replace(/\D/g, "");
-    var cache = CacheService.getScriptCache(), key = cache.get("smspair:" + code);
+    if (limBlocked_("pair", null)) return { ok: false, error: "code", msg: "Juda ko'p xato urinish. 1 soatdan keyin qayta urinib ko'ring." };
+    var cache = CacheService.getScriptCache(), key = code.length === 6 ? cache.get("smspair:" + code) : null;
+    if (!key) limFail_("pair", null);
     if (!key) return { ok: false, error: "code", msg: "Kod noto'g'ri yoki muddati o'tgan. Ilovadan yangi kod oling." };
     cache.remove("smspair:" + code);
     var tok = Utilities.getUuid().replace(/-/g, "");
