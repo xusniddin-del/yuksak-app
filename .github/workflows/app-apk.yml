@@ -1,0 +1,52 @@
+name: USTOZIM APP APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'android-app/**'
+      - '.github/workflows/app-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Android SDK litsenziyalari
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: APK yig'ish
+        working-directory: android-app
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Nomlash
+        run: cp android-app/app/build/outputs/apk/release/app-release.apk USTOZIM-APP.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: USTOZIM-APP
+          path: USTOZIM-APP.apk
+
+      - name: Release (doimiy havola)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view ustozim-app >/dev/null 2>&1; then
+            gh release create ustozim-app --title "USTOZIM APP (Android)" --notes "USTOZIM APP Android ilovasi. Yuklab olish: USTOZIM-APP.apk" --latest=false
+          fi
+          gh release upload ustozim-app USTOZIM-APP.apk --clobber
+          gh release edit ustozim-app --notes "USTOZIM APP Android ilovasi v1.0.${{ github.run_number }}. Yuklab olish: USTOZIM-APP.apk" --latest=false

@@ -1739,6 +1739,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         </div>
       </div>
     </sc-if>
+    <sc-if value="{{ newApk.show }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:79;display:flex;justify-content:center;pointer-events:none">
+        <div style="pointer-events:auto;width:100%;max-width:520px;background:#14202e;color:#fff;border-radius:18px;padding:12px 12px 12px 12px;display:flex;align-items:center;gap:12px;box-shadow:0 12px 32px rgba(0,0,0,0.35)">
+          <img src="logo.jpg" alt="" style="width:44px;height:44px;border-radius:13px;object-fit:cover;flex-shrink:0">
+          <div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:15px;font-weight:800">Yangi ilova chiqdi</span><span style="font-size:12px;opacity:0.75;line-height:1.3">USTOZIM APP ni o'rnating</span></div>
+          <button onClick="{{ newApk.later }}" aria-label="Keyinroq" style="background:none;color:rgba(255,255,255,0.6);font-size:13px;font-weight:700;padding:0 4px">Keyin</button>
+          <a href="{{ newApk.url }}" target="_blank" rel="noopener" style="height:40px;padding:0 14px;border-radius:12px;background:#5aa9f2;color:#fff;font-size:14px;font-weight:800;flex-shrink:0;display:flex;align-items:center;text-decoration:none">Yuklab olish</a>
+        </div>
+      </div>
+    </sc-if>
     <sc-if value="{{ oyqOpen }}" hint-placeholder-val="{{ false }}">
       <div style="position:fixed;inset:0;z-index:50;background:rgba(8,12,20,0.8);display:flex;flex-direction:column;align-items:center;padding:12px;gap:10px">
         <div style="width:100%;max-width:700px;display:flex;justify-content:space-between;align-items:center;color:#fff">
@@ -1837,7 +1847,7 @@ const monCapOf = iso => capF(MON_L[(+String(iso || TODAY).slice(5, 7) || 1) - 1]
 const _mon = new Date(_now); _mon.setDate(_now.getDate() - ((_now.getDay() + 6) % 7));
 // ILOVA VERSIYASI — har yangilanishda shu raqam va version.json dagi "v" birga oshiriladi.
 // Telefondagi ilova version.json da kattaroq raqam ko'rsa — «Yangilash» tugmasi chiqadi.
-const APP_VER = 17;
+const APP_VER = 18;
 const DAYS = ["Du", "Se", "Ch", "Pa", "Ju", "Sh"].map((short, i) => { const d = new Date(_mon); d.setDate(_mon.getDate() + i); return { short, num: d.getDate(), date: _iso(d), mon: MON_L[d.getMonth()] }; });
 const dayLabel = iso => { const d = DAYS.find(y => y.date === iso); if (d) return `${d.num}-${d.mon}`; if (!iso || !/^\d{4}-/.test(iso)) return iso || ""; return `${+iso.slice(8, 10)}-${MON_L[+iso.slice(5, 7) - 1]}`; };
 const WD_FULL = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
@@ -2107,6 +2117,7 @@ class Component extends DCLogic {
   openAtt(lid) { this.push("attendance", { attLesson: lid }); }
   // ===================== SERVER BILAN ISHLASH =====================
   componentDidMount() {
+    try { const t = Number(localStorage.getItem("yt_apk_later") || 0); if (Date.now() - t < 3 * 864e5) this.setState({ apkLater: true }); } catch (e) {}
     this._api = (window.APP_CONFIG || {}).API_URL || "";
     this._saved = {}; this._pending = new Set(); this._groupsJson = "[]";
     const tg = window.Telegram && window.Telegram.WebApp;
@@ -3513,6 +3524,9 @@ class Component extends DCLogic {
       goProfile: () => this.tab("profile"), goGroups: () => this.tab("groups"), goHw: () => this.setState({ screen: "homework", stack: [], hwFilter: "new" }),
       bot, openBotSettings: () => this.push("bot"),
       grp, stu, rep, pdfOpen: !!s.pdfOpen, closePdf: () => this.setState({ pdfOpen: false }),
+      newApk: { show: !s.newVer && !s.apkLater && s.screen !== "login" && /source=apk/.test(location.search) && !/UstozimApp/.test(navigator.userAgent),
+        url: "https://github.com/xusniddin-del/yuksak-app/releases/download/ustozim-app/USTOZIM-APP.apk",
+        later: () => { this.setState({ apkLater: true }); try { localStorage.setItem("yt_apk_later", String(Date.now())); } catch (e) {} } },
       newVer: s.newVer ? { show: true, note: s.newVer.note || "Yangi imkoniyatlar va tuzatishlar", label: s.newVerBusy ? "Yangilanmoqda…" : "Yangilash",
         go: () => this.doUpdate(), later: () => this.setState({ newVer: null }) } : { show: false },
       oyqOpen: !!s.oyqOpen, closeOyq: () => this.setState({ oyqOpen: false, oyqLink: null }),
