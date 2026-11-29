@@ -57,6 +57,14 @@ class MainActivity : Activity() {
         st.allowFileAccess = false
         st.mediaPlaybackRequiresUserGesture = false
         st.cacheMode = WebSettings.LOAD_DEFAULT
+        // Ekranga moslash: sahifadagi viewport (width=device-width) ishlasin, telefon shrift o'lchami dizaynni buzmasin
+        st.useWideViewPort = true
+        st.loadWithOverviewMode = true
+        st.textZoom = 100
+        st.setSupportZoom(false)
+        st.builtInZoomControls = false
+        st.displayZoomControls = false
+        st.layoutAlgorithm = WebSettings.LayoutAlgorithm.NORMAL
         st.userAgentString = st.userAgentString + " UstozimApp/1"
         CookieManager.getInstance().setAcceptCookie(true)
         CookieManager.getInstance().setAcceptThirdPartyCookies(web, true)
