@@ -1,5 +1,5 @@
 /**
- * Yuksak ta'lim — Mini app serveri va Telegram bot (Google Apps Script)
+ * USTOZIM APP (Yuksak ta'lim) — Mini app serveri va Telegram bot (Google Apps Script)
  * ---------------------------------------------------------------------
  * Baza: shu skript ulangan Google Jadval.
  *   DB         — ilova ma'lumotlari (JSON, qo'lda tahrirlamang)
@@ -16,7 +16,10 @@ var CFG = {
   PAY_DEADLINE_DAY: 15,           // to'lov muddati (oyning shu kunigacha)
   SESSION_DAYS: 30,               // kirish necha kun eslab qolinadi
   DEFAULT_TEACHER_PIN: "0000",
-  TZ: "Asia/Tashkent"
+  TZ: "Asia/Tashkent",
+  SMS_PHONE: "90 832-44-36",      // har bir SMS oxirida chiqadigan raqam
+  SMS_APK: "https://github.com/xusniddin-del/yuksak-app/releases/latest/download/UstozimSMS.apk",
+  APP_BASE: "https://xusniddin-del.github.io/yuksak-app/"
 };
 var KEYS = ["groups", "students", "lessons", "hw", "tasks", "att", "grades", "actv", "custom", "outbox", "botCfg", "teacher", "pins", "notif", "seq", "teachers", "shop", "orders"];
 var MON = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
@@ -83,6 +86,7 @@ function withDefaults_(d) {
   d.custom = d.custom || {};
   d.outbox = d.outbox || [];
   d.botCfg = d.botCfg || { daily: true, payRemind: true, overdue: true, monthly: true, cancel: true };
+  ["smsAtt", "smsPay", "smsMonthly", "smsAbs"].forEach(function (k) { if (d.botCfg[k] === undefined) d.botCfg[k] = true; });
   d.teacher = d.teacher || { name: "Ustoz", spec: "", phone: "", tg: "", email: "", dirs: "", exp: "", branch: "", birth: "", bio: "", photo: null };
   d.pins = d.pins || { teacher: CFG.DEFAULT_TEACHER_PIN };
   if (d.notif === undefined) d.notif = true;
@@ -183,6 +187,8 @@ function api_(b) {
   var a = b.action;
   if (a === "ping") return { ok: true };
   if (a === "login") return login_(b);
+  if (a === "pub") return pubReport_(b);
+  if (a && a.indexOf("d_") === 0) return devApi_(b);
   if (a === "faceLogin") return faceLogin_(b);
   var sess = session_(b.token);
   if (!sess) return { ok: false, error: "auth", message: "Qaytadan kiring" };
@@ -204,6 +210,9 @@ function api_(b) {
   if (a === "qr") return qrCheck_(sess, b);
   if (a === "att") return attOf_(sess, b);
   if (a === "remind") return remind_(sess, b);
+  if (a === "sms_code") return smsCode_(sess);
+  if (a === "sms_status") return smsStatus_(sess);
+  if (a === "sms_mass") return smsMass_(sess, b);
   if (a === "logout") { PropertiesService.getScriptProperties().deleteProperty("tok_" + b.token); return { ok: true }; }
   return { ok: false, error: "unknown action" };
 }
@@ -389,6 +398,7 @@ function save_(sess, patch) {
       if (patch.outbox) sendOutbox_(d, prevOutbox);
       if (patch.tasks) notifyTasks_(d, prevTasks);
       if (patch.orders) notifyOrders_(d, prevOrders);
+      if (patch.att) smsAfterAtt_(d, patch.att);
       if (patch.students || patch.outbox) changed.push("students", "seq");
     }
     var uniq = changed.filter(function (k, i) { return changed.indexOf(k) === i; });
@@ -825,6 +835,7 @@ function dailyJob() {
         : "💳 <b>To'lov eslatmasi</b>\n" + esc_(x.name) + " · " + esc_(g.name) + "\n" + MON[mIdx] + " oyi uchun: <b>" + money_(left) + " so'm</b>\nMuddat: " + CFG.PAY_DEADLINE_DAY + "-" + MON[mIdx] + " (" + (CFG.PAY_DEADLINE_DAY - day) + " kun qoldi).";
       send_(to, txt);
     });
+    try { paySms_(d, day, mIdx, monthStart, remind, overdue); } catch (e) { log_("sms to'lov", String(e)); }
   }
 
   // 3) Oylik natija — har oyning 1-kuni ota-onaga
@@ -871,4 +882,311 @@ function resetTeacherPin() {
 function checkBot() {
   Logger.log(JSON.stringify(tg_("getWebhookInfo", {})));
   Logger.log(JSON.stringify(tg_("getMe", {})));
+}
+
+// ===================== AVTO SMS (Ustozim SMS ilovasi orqali) =====================
+// Ustoz telefoniga "Ustozim SMS" (Android) ilovasini o'rnatadi, ilovadagi 6 xonali kod bilan ulaydi.
+// Server SMS'larni navbatga qo'yadi ("SMS" varag'i), telefon har daqiqada olib, o'z SIM kartasidan yuboradi.
+var SMS_HDR = ["id", "at", "route", "phone", "text", "kind", "ref", "status", "err", "sentAt", "notBefore"];
+function smsSheet_() { return sheet_("SMS", SMS_HDR); }
+function smsPhone_(p) { var s = String(p || "").replace(/\D/g, ""); if (s.length === 9) s = "998" + s; return s.length === 12 && s.indexOf("998") === 0 ? "+" + s : ""; }
+function smsFooter_() { return " Tel: " + CFG.SMS_PHONE; }
+function smsAscii_(s) { return String(s || "").replace(/[ʻʼ‘’`´]/g, "'").replace(/[“”«»]/g, '"').replace(/[–—·•]/g, "-").replace(/[^\x20-\x7E\n]/g, "").replace(/\.\./g, ".").replace(/ {2,}/g, " "); }
+function shortName_(n) { var p = String(n || "").trim().split(/\s+/); return p.length > 1 ? p[0] + " " + p[1].charAt(0) + "." : p[0] || ""; }
+function smsDevs_() { try { return JSON.parse(prop_("smsdevs") || "{}"); } catch (e) { return {}; } }
+function setSmsDevs_(m) { setProp_("smsdevs", JSON.stringify(m)); }
+function devFor_(key) { var m = smsDevs_(); return Object.keys(m).some(function (t) { return m[t].k === key; }); }
+// Kimning telefonidan ketadi: guruh ustozining ulangan telefoni, bo'lmasa direktor telefoni
+function routeFor_(d, gid) { var g = groupOf_(d, gid); return g.teacherId && devFor_("t" + g.teacherId) ? "t" + g.teacherId : "d"; }
+
+// items: [{route, phone, text, kind, ref, delayMin}] — ref bo'yicha takrorlanmaydi
+function smsQueue_(items) {
+  items = (items || []).filter(function (it) { return it.phone && (it.text || it.kind === "att"); });
+  if (!items.length) return 0;
+  var sh = smsSheet_(), n = sh.getLastRow(), seen = {};
+  if (n > 1) sh.getRange(2, 7, n - 1, 1).getValues().forEach(function (r) { if (r[0]) seen[r[0]] = 1; });
+  var now = Date.now(), rows = [];
+  items.forEach(function (it) {
+    if (it.ref && seen[it.ref]) return;
+    if (it.ref) seen[it.ref] = 1;
+    var txt = it.text ? smsAscii_(it.text) : "";
+    rows.push([Utilities.getUuid().slice(0, 8), new Date(now), it.route || "d", it.phone, txt, it.kind || "", it.ref || "", "new", "", "", it.delayMin ? new Date(now + it.delayMin * 60000) : ""]);
+  });
+  if (rows.length) sh.getRange(sh.getLastRow() + 1, 1, rows.length, SMS_HDR.length).setValues(rows);
+  return rows.length;
+}
+
+// Dars hisoboti matni — yuborish paytida tuziladi (ustoz keyin tuzatsa ham to'g'ri ketadi)
+function attText_(d, lid, sid) {
+  var l = d.lessons.filter(function (x) { return x.id === lid; })[0];
+  var x = d.students.filter(function (s) { return String(s.id) === String(sid); })[0];
+  if (!l || !x) return "";
+  var g = groupOf_(d, l.g);
+  var tch = g.teacherId ? (findTeacher_(d, g.teacherId) || {}) : d.teacher;
+  var a = (d.att[lid] || {})[x.id];
+  var W = { keldi: "Keldi", kech: "Kech qoldi", sababli: "Kelmadi (sababli)", sababsiz: "Kelmadi (sababsiz)" };
+  if (!W[a]) return "";
+  var gr = (d.grades[lid] || {})[x.id];
+  var task = d.tasks.filter(function (t) { return t.g === l.g && String(t.created || "").slice(0, 10) === l.date; })[0];
+  var head = shortName_(x.name) + " (" + g.name + ", " + (l.date || "").slice(8, 10) + "." + (l.date || "").slice(5, 7) + "): " + W[a] + (gr ? ", baho " + gr : "") + ".";
+  var tail = " Ustoz: " + shortName_(tch.name || "") + "." + smsFooter_();
+  var hw = task ? " Vazifa: " + task.title : "";
+  var room = 160 - smsAscii_(head + tail).length;
+  if (hw && smsAscii_(hw).length > room) hw = room > 14 ? smsAscii_(hw).slice(0, room - 3) + ".." : "";
+  return smsAscii_(head + hw + tail);
+}
+
+// Davomat saqlanganda: har bir o'quvchi uchun ota-onaga hisobot + ketma-ket 2 ta sababsiz qoldirganlarga so'rov
+function smsAfterAtt_(d, patchAtt) {
+  var cfg = d.botCfg || {};
+  var items = [];
+  // Faqat bugungi va kechagi darslar (eski davomatlar qayta saqlansa SMS ketmaydi)
+  var minDay = Utilities.formatDate(new Date(Date.now() - 864e5), CFG.TZ, "yyyy-MM-dd");
+  var byId = {}; d.lessons.forEach(function (l) { if (l.date >= minDay) byId[l.id] = l; });
+  Object.keys(patchAtt || {}).forEach(function (lid) {
+    var l = byId[lid];
+    if (!l) return;
+    var route = routeFor_(d, l.g), marks = d.att[lid] || {};
+    var g = groupOf_(d, l.g);
+    var tch = g.teacherId ? (findTeacher_(d, g.teacherId) || {}) : d.teacher;
+    Object.keys(marks).forEach(function (sid) {
+      var x = d.students.filter(function (s) { return String(s.id) === String(sid) && !s.left; })[0];
+      if (!x) return;
+      var to = smsPhone_(x.pphone) || smsPhone_(x.phone);
+      if (cfg.smsAtt !== false && to) items.push({ route: route, phone: to, kind: "att", ref: "att:" + lid + ":" + sid, delayMin: 15 });
+      if (cfg.smsAbs !== false && marks[sid] === "sababsiz") {
+        var past = d.lessons.filter(function (z) { return z.g === l.g && z.date <= l.date && d.att[z.id] && d.att[z.id][sid]; })
+          .sort(function (a, b) { return (b.date + (b.time || "")).localeCompare(a.date + (a.time || "")); }).slice(0, 2);
+        if (past.length === 2 && past.every(function (z) { return d.att[z.id][sid] === "sababsiz"; })) {
+          var txt = "Assalomu alaykum! " + shortName_(x.name) + " ketma-ket 2 ta darsga (" + g.name + ") sababsiz kelmadi. Sababini bilsak bo'ladimi? Ustoz " + shortName_(tch.name || "") + "." + smsFooter_();
+          var p1 = smsPhone_(x.pphone), p2 = smsPhone_(x.phone);
+          if (p1) items.push({ route: route, phone: p1, text: txt, kind: "abs", ref: "abs:" + lid + ":" + sid + ":p" });
+          if (p2 && p2 !== p1) items.push({ route: route, phone: p2, text: txt, kind: "abs", ref: "abs:" + lid + ":" + sid + ":s" });
+        }
+      }
+    });
+  });
+  try { smsQueue_(items); } catch (e) { log_("sms navbat", String(e)); }
+}
+
+function payLeft_(d, x, monthStart) {
+  var g = groupOf_(d, x.g), b = x.benefit || {};
+  if (b.type === "kam") return 0;
+  var fee = num_(x.fee || g.fee);
+  var due = b.type === "chegirma" ? Math.round(fee * (100 - b.pct) / 100 / 1000) * 1000 : fee;
+  var paid = (x.payments || []).filter(function (p) { return String(p.date) >= monthStart; }).reduce(function (a, p) { return a + (Number(p.amount) || 0); }, 0);
+  return Math.max(0, due - paid);
+}
+
+// Ustozning ommaviy SMS'i
+function smsMass_(sess, b) {
+  if (sess.role === "student") return { ok: false, message: "Ruxsat yo'q" };
+  var text = String(b.text || "").trim();
+  if (text.length < 3) return { ok: false, message: "Xabar matnini yozing" };
+  var d = readAll_();
+  var gids = sess.role === "teacher" ? myGroupIds_(d, sess.tid) : d.groups.map(function (g) { return g.id; });
+  if (b.g && b.g !== "all") gids = gids.filter(function (id) { return id === b.g; });
+  var to = b.to || "parent", stamp = Date.now(), items = [], used = {};
+  var route = sess.role === "teacher" && devFor_("t" + sess.tid) ? "t" + sess.tid : "d";
+  d.students.filter(function (x) { return !x.left && gids.indexOf(x.g) >= 0; }).forEach(function (x) {
+    var list = [];
+    if (to === "parent" || to === "both") list.push(smsPhone_(x.pphone));
+    if (to === "student" || to === "both") list.push(smsPhone_(x.phone));
+    if (to === "parent" && !list[0]) list.push(smsPhone_(x.phone));
+    list.forEach(function (p) { if (p && !used[p]) { used[p] = 1; items.push({ route: route, phone: p, text: text + smsFooter_(), kind: "mass", ref: "mass:" + stamp + ":" + p }); } });
+  });
+  var n = smsQueue_(items);
+  return { ok: true, count: n, message: n ? n + " ta SMS navbatga qo'yildi" : "Telefon raqamlari topilmadi" };
+}
+
+// Ustoz ilovasi: telefonni ulash kodi va holat
+function smsCode_(sess) {
+  if (sess.role === "student") return { ok: false };
+  var code = String(Math.floor(100000 + Math.random() * 900000));
+  CacheService.getScriptCache().put("smspair:" + code, sess.role === "teacher" ? "t" + sess.tid : "d", 900);
+  return { ok: true, code: code, apk: CFG.SMS_APK };
+}
+function smsStatus_(sess) {
+  if (sess.role === "student") return { ok: false };
+  var key = sess.role === "teacher" ? "t" + sess.tid : "d";
+  var m = smsDevs_(), devs = [];
+  Object.keys(m).forEach(function (t) { if (m[t].k === key) devs.push({ id: t.slice(0, 6), model: m[t].model, seen: m[t].seen || 0, at: m[t].at || 0 }); });
+  var sh = smsSheet_(), n = sh.getLastRow(), rows = n > 1 ? sh.getRange(Math.max(2, n - 499), 1, Math.min(500, n - 1), SMS_HDR.length).getValues() : [];
+  var today = Utilities.formatDate(new Date(), CFG.TZ, "yyyy-MM-dd"), q = 0, ok = 0, bad = 0, recent = [];
+  rows.forEach(function (r) {
+    if (r[2] !== key) return;
+    if (r[7] === "new" || r[7] === "sending") q++;
+    var day = r[9] ? Utilities.formatDate(new Date(r[9]), CFG.TZ, "yyyy-MM-dd") : "";
+    if (day === today && r[7] === "sent") ok++;
+    if (day === today && r[7] === "fail") bad++;
+  });
+  rows.filter(function (r) { return r[2] === key; }).slice(-15).reverse().forEach(function (r) {
+    recent.push({ phone: String(r[3]).replace(/^(\+\d{5})\d{4}/, "$1****"), kind: r[5], status: r[7], err: r[8], at: r[1] ? new Date(r[1]).getTime() : 0 });
+  });
+  return { ok: true, devices: devs, queued: q, sentToday: ok, failToday: bad, recent: recent, apk: CFG.SMS_APK, now: Date.now() };
+}
+
+// Telefon (Ustozim SMS) so'rovlari — sessiyasiz, faqat qurilma tokeni bilan
+function devApi_(b) {
+  var a = b.action, m = smsDevs_();
+  if (a === "d_pair") {
+    var code = String(b.code || "").replace(/\D/g, "");
+    var cache = CacheService.getScriptCache(), key = cache.get("smspair:" + code);
+    if (!key) return { ok: false, error: "code", msg: "Kod noto'g'ri yoki muddati o'tgan. Ilovadan yangi kod oling." };
+    cache.remove("smspair:" + code);
+    var tok = Utilities.getUuid().replace(/-/g, "");
+    m[tok] = { k: key, model: String(b.model || "Telefon").slice(0, 40), at: Date.now(), seen: Date.now() };
+    setSmsDevs_(m);
+    return { ok: true, token: tok, name: devName_(key) };
+  }
+  var dev = m[b.token];
+  if (!dev) return { ok: false, error: "unpaired" };
+  if (a === "d_unpair") { delete m[b.token]; setSmsDevs_(m); return { ok: true }; }
+  if (Date.now() - (dev.seen || 0) > 120000) { dev.seen = Date.now(); setSmsDevs_(m); }
+  if (a === "d_pull") return smsPull_(dev.k, Math.min(Number(b.max) || 10, 20));
+  if (a === "d_report") return smsReport_(b.results || []);
+  return { ok: false, error: "unknown" };
+}
+function devName_(key) {
+  if (key === "d") return CFG.CENTER + " (direktor)";
+  var d = readAll_(), t = findTeacher_(d, key.slice(1));
+  return t ? t.name : "Ustoz";
+}
+function smsPull_(key, max) {
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var sh = smsSheet_(), n = sh.getLastRow(), out = [];
+    if (n < 2) return { ok: true, sms: [], name: devName_(key) };
+    var from = Math.max(2, n - 999), rng = sh.getRange(from, 1, n - from + 1, SMS_HDR.length), rows = rng.getValues();
+    var now = Date.now(), d = null, dirty = false;
+    for (var i = 0; i < rows.length && out.length < max; i++) {
+      var r = rows[i];
+      if (r[2] !== key) continue;
+      var stuck = r[7] === "sending" && r[9] && now - new Date(r[9]).getTime() > 10 * 60000;
+      if (r[7] !== "new" && !stuck) continue;
+      if (r[10] && new Date(r[10]).getTime() > now) continue;
+      if (now - new Date(r[1]).getTime() > 3 * 864e5) { r[7] = "fail"; r[8] = "Eskirgan"; dirty = true; continue; }
+      var text = r[4];
+      if (r[5] === "att" && !text) {
+        d = d || readAll_();
+        var p = String(r[6]).split(":");
+        text = attText_(d, p[1], p[2]);
+        if (!text) { r[7] = "fail"; r[8] = "Davomat o'chirilgan"; dirty = true; continue; }
+        r[4] = text;
+      }
+      r[7] = "sending"; r[9] = new Date(now); dirty = true;
+      out.push({ id: String(r[0]), phone: String(r[3]), text: String(text) });
+    }
+    if (dirty) rng.setValues(rows);
+    return { ok: true, sms: out, name: devName_(key) };
+  } finally { lock.releaseLock(); }
+}
+function smsReport_(results) {
+  if (!results.length) return { ok: true };
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var by = {}; results.forEach(function (x) { by[String(x.id)] = x; });
+    var sh = smsSheet_(), n = sh.getLastRow(), from = Math.max(2, n - 999), rng = sh.getRange(from, 1, n - from + 1, SMS_HDR.length), rows = rng.getValues();
+    rows.forEach(function (r) { var x = by[String(r[0])]; if (!x) return; r[7] = x.ok ? "sent" : "fail"; r[8] = x.ok ? "" : String(x.err || "").slice(0, 80); r[9] = new Date(); });
+    rng.setValues(rows);
+    return { ok: true };
+  } finally { lock.releaseLock(); }
+}
+
+// Oylik hisobot sahifasi uchun ma'lumot (havola orqali, parolsiz — faqat shu bola uchun)
+function repSheet_() { return sheet_("Hisobotlar", ["key", "sid", "month", "json", "at"]); }
+function monthReport_(d, x, mStart, mEnd, mName) {
+  var g = groupOf_(d, x.g);
+  var ls = d.lessons.filter(function (l) { return l.g === x.g && l.date >= mStart && l.date < mEnd && l.status !== "cancel" && l.status !== "moved" && d.att[l.id]; });
+  var came = 0, abs = 0, gr = [], act = 0;
+  ls.forEach(function (l) { var a = (d.att[l.id] || {})[x.id]; if (a === "keldi" || a === "kech") came++; else if (a) abs++; var v = (d.grades[l.id] || {})[x.id]; if (v) gr.push(Number(v)); if ((d.actv[l.id] || {})[x.id]) act++; });
+  var tasks = d.tasks.filter(function (t) { return t.g === x.g && String(t.created || "") >= mStart && String(t.created || "") < mEnd; });
+  var done = d.hw.filter(function (h) { return String(h.sid) === String(x.id) && h.status === "accepted" && tasks.some(function (t) { return t.id === h.task || t.title === h.task; }); }).length;
+  var attPct = ls.length ? Math.round(came * 100 / ls.length) : 0;
+  var avg = gr.length ? Math.round(gr.reduce(function (a, b) { return a + b; }, 0) / gr.length * 10) / 10 : 0;
+  var peers = d.students.filter(function (s) { return s.g === x.g && !s.left; }).sort(function (a, b) { return (b.coins || 0) - (a.coins || 0); });
+  var rank = peers.map(function (s) { return String(s.id); }).indexOf(String(x.id)) + 1;
+  var score = attPct * 0.5 + (avg ? avg * 20 : 60) * 0.3 + (tasks.length ? done * 100 / tasks.length : 70) * 0.2;
+  var stay = Math.max(5, Math.min(98, Math.round(score)));
+  var tch = g.teacherId ? (findTeacher_(d, g.teacherId) || {}) : d.teacher;
+  return { name: x.name, group: g.name, teacher: tch.name || "", month: mName, lessons: ls.length, came: came, abs: abs, attPct: attPct, avg: avg, grades: gr.length,
+    active: act, tasks: tasks.length, done: done, coins: x.coins || 0, rank: rank, peers: peers.length, stay: stay,
+    risk: stay < 50 ? "yuqori" : stay < 75 ? "o'rtacha" : "past", center: CFG.CENTER, phone: CFG.SMS_PHONE };
+}
+function pubReport_(b) {
+  var k = String(b.k || "").replace(/[^a-zA-Z0-9]/g, "");
+  if (k.length < 8) return { ok: false };
+  var sh = repSheet_(), n = sh.getLastRow();
+  if (n < 2) return { ok: false };
+  var hit = sh.getRange(2, 1, n - 1, 4).getValues().filter(function (r) { return r[0] === k; })[0];
+  return hit ? { ok: true, report: JSON.parse(hit[3]) } : { ok: false };
+}
+
+// Oy oxiri: har bir o'quvchi ota-onasiga oylik natija + prognoz havolasi, oy o'quvchisiga tabrik
+function monthEndSms_(d, now) {
+  var cfg = d.botCfg || {};
+  if (cfg.smsMonthly === false) return;
+  var mStart = Utilities.formatDate(now, CFG.TZ, "yyyy-MM") + "-01";
+  var nx = new Date(now.getFullYear(), now.getMonth() + 1, 1), mEnd = Utilities.formatDate(nx, CFG.TZ, "yyyy-MM-dd");
+  var mName = MON[now.getMonth()], base = (prop_("APP_URL") || CFG.APP_BASE).replace(/[^/]*\?.*$/, "").replace(/index\.html$/, "");
+  if (base.slice(-1) !== "/") base += "/";
+  var items = [], reps = [], tops = {};
+  d.groups.filter(function (g) { return !g.archived; }).forEach(function (g) {
+    var best = null;
+    d.students.filter(function (x) { return x.g === g.id && !x.left; }).forEach(function (x) {
+      var r = monthReport_(d, x, mStart, mEnd, mName);
+      if (!r.lessons) return;
+      var key = Utilities.getUuid().replace(/-/g, "").slice(0, 10);
+      reps.push([key, x.id, mStart.slice(0, 7), JSON.stringify(r), new Date()]);
+      var sc = r.attPct * 100 + (x.coins || 0);
+      if (!best || sc > best.sc) best = { x: x, sc: sc, key: key, r: r };
+      var to = smsPhone_(x.pphone) || smsPhone_(x.phone);
+      if (to) items.push({ route: routeFor_(d, x.g), phone: to, kind: "month", ref: "month:" + mStart + ":" + x.id, keyRef: key,
+        text: shortName_(x.name) + " " + mName + " natijasi: davomat " + r.attPct + "%, baho " + (r.avg || "-") + ", coin " + r.coins + ". Prognoz: " + base + "p.html?k=" + key + smsFooter_() });
+    });
+    if (best && best.r.attPct >= 70) tops[g.id] = best;
+  });
+  Object.keys(tops).forEach(function (gid) {
+    var t = tops[gid], x = t.x, to = smsPhone_(x.pphone) || smsPhone_(x.phone);
+    t.r.top = true;
+    reps.forEach(function (row) { if (row[0] === t.key) row[3] = JSON.stringify(t.r); });
+    if (to) items.push({ route: routeFor_(d, x.g), phone: to, kind: "top", ref: "top:" + mStart + ":" + x.id,
+      text: "Tabriklaymiz! " + shortName_(x.name) + " " + groupOf_(d, gid).name + " guruhida " + mName + " oyining o'quvchisi bo'ldi! " + base + "p.html?k=" + t.key + smsFooter_() });
+  });
+  if (reps.length) { var sh = repSheet_(); sh.getRange(sh.getLastRow() + 1, 1, reps.length, 5).setValues(reps); }
+  smsQueue_(items);
+}
+
+// To'lov SMS'lari (dailyJob ichidan)
+function paySms_(d, day, mIdx, monthStart, remind, overdue) {
+  var cfg = d.botCfg || {};
+  if (cfg.smsPay === false) return;
+  var items = [];
+  d.students.filter(function (x) { return !x.left; }).forEach(function (x) {
+    var left = payLeft_(d, x, monthStart);
+    if (left <= 0) return;
+    var to = smsPhone_(x.pphone) || smsPhone_(x.phone);
+    if (!to) return;
+    var g = groupOf_(d, x.g);
+    var txt = overdue
+      ? shortName_(x.name) + " (" + g.name + "): " + MON[mIdx] + " to'lovi muddati o'tdi. Qarz: " + money_(left) + " so'm. Iltimos, markazga kelib to'lang." + smsFooter_()
+      : shortName_(x.name) + " (" + g.name + "): " + MON[mIdx] + " to'lovi " + money_(left) + " so'm. Muddat: " + CFG.PAY_DEADLINE_DAY + "-" + MON[mIdx] + "." + smsFooter_();
+    items.push({ route: routeFor_(d, x.g), phone: to, text: txt, kind: overdue ? "debt" : "pay", ref: (overdue ? "debt:" : "pay:") + monthStart + ":" + day + ":" + x.id });
+  });
+  smsQueue_(items);
+}
+
+// Har kuni 20:00 — oy oxirgi kuni bo'lsa oylik SMS
+function eveningJob() {
+  var now = new Date(), tomorrow = new Date(now.getTime() + 864e5);
+  if (Utilities.formatDate(tomorrow, CFG.TZ, "d") !== "1") return;
+  monthEndSms_(readAll_(), now);
+}
+
+/** Avto SMS'ni yoqish: bir marta ishga tushiring (20:00 dagi oylik trigger) */
+function setupSms() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === "eveningJob") ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger("eveningJob").timeBased().atHour(20).everyDays(1).inTimezone(CFG.TZ).create();
+  smsSheet_(); repSheet_();
+  Logger.log("Avto SMS tayyor. Ilovada Kabinet → Avto SMS bo'limidan telefonni ulang.");
 }

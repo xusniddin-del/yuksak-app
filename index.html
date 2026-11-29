@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Yuksak ta'lim</title>
+<title>USTOZIM APP</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="config.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Yuksak ta'lim">
+<meta name="apple-mobile-web-app-title" content="Ustozim">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <script src="scan.js"></script>
@@ -296,10 +296,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
       <sc-if value="{{ is.login }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;align-items:center;padding:40px 8px 8px;min-height:100%;box-sizing:border-box">
-          <span style="width:84px;height:84px;border-radius:26px;background:linear-gradient(160deg,#6fb6ff,#2f86ea);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(47,134,234,0.35)">
-            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l7 8 7-8M12 13v6"/></svg>
-          </span>
-          <span style="font-size:26px;font-weight:800;margin-top:18px">Yuksak ta'lim</span>
+          <img src="logo.jpg" alt="USTOZIM APP" style="width:96px;height:96px;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 12px 30px rgba(47,134,234,0.35)">
+          <span style="font-size:26px;font-weight:800;margin-top:18px;letter-spacing:0.02em">USTOZIM APP</span>
           <span style="font-size:15px;color:#8b9bb0;margin-top:6px;text-align:center">Kirish uchun rolingizni tanlang va parolni kiriting</span>
           <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#222c3a;border-radius:16px;padding:4px;width:100%;max-width:360px;margin-top:26px;box-sizing:border-box">
             <sc-for list="{{ login.seg }}" as="r" hint-placeholder-count="3"><button onClick="{{ r.pick }}" style="{{ r.style }}">{{ r.title }}</button></sc-for>
@@ -536,6 +534,63 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         </div>
       </sc-if>
 
+      <sc-if value="{{ is.sms }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="background:#222c3a;border-radius:20px;padding:14px;display:flex;align-items:center;gap:12px">
+            <span style="{{ sms.dotWrap }}"><i class="ph-fill ph-device-mobile" style="font-size:24px"></i></span>
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+              <span style="font-size:16px;font-weight:800">{{ sms.title }}</span>
+              <span style="font-size:13px;color:#8b9bb0">{{ sms.sub }}</span>
+            </div>
+            <button onClick="{{ sms.refresh }}" aria-label="Yangilash" style="width:42px;height:42px;border-radius:50%;background:#2a3646;color:#e6ebf1;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ph-bold ph-arrows-clockwise" style="font-size:19px"></i></button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+            <sc-for list="{{ sms.kpis }}" as="k" hint-placeholder-count="3">
+              <div style="background:#222c3a;border-radius:16px;padding:12px 10px;display:flex;flex-direction:column;gap:2px"><span style="{{ k.vStyle }}">{{ k.v }}</span><span style="font-size:12px;color:#8b9bb0">{{ k.l }}</span></div>
+            </sc-for>
+          </div>
+          <span style="font-size:18px;font-weight:800;padding:4px 2px 0">Telefonni ulash</span>
+          <div style="background:#222c3a;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;gap:12px;align-items:flex-start"><span style="width:28px;height:28px;border-radius:50%;background:#5aa9f2;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0">1</span><div style="flex:1;display:flex;flex-direction:column;gap:8px"><span style="font-size:14.5px;line-height:1.4">SMS yuboradigan Android telefonga <b>Ustozim SMS</b> ilovasini o'rnating.</span><a href="{{ sms.apk }}" onClick="{{ sms.openApk }}" target="_blank" rel="noopener" style="height:44px;border-radius:13px;background:#2a3646;color:#f2f5f8;font-size:14.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none"><i class="ph-bold ph-download-simple" style="font-size:18px;color:#5aa9f2"></i>Ustozim SMS (APK) yuklab olish</a></div></div>
+            <div style="display:flex;gap:12px;align-items:flex-start"><span style="width:28px;height:28px;border-radius:50%;background:#5aa9f2;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</span><div style="flex:1;display:flex;flex-direction:column;gap:8px"><span style="font-size:14.5px;line-height:1.4">Kod oling va uni Ustozim SMS ilovasiga yozing. Kod 15 daqiqa amal qiladi.</span>
+              <sc-if value="{{ sms.hasCode }}" hint-placeholder-val="{{ false }}"><div style="background:#1b2532;border-radius:14px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:34px;font-weight:800;letter-spacing:0.18em;color:#5aa9f2">{{ sms.code }}</span><span style="font-size:12.5px;color:#8b9bb0">{{ sms.codeNote }}</span></div></sc-if>
+              <button onClick="{{ sms.getCode }}" style="height:44px;border-radius:13px;background:#5aa9f2;color:#fff;font-size:14.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px"><i class="ph-bold ph-key" style="font-size:18px"></i>{{ sms.codeBtn }}</button></div></div>
+            <div style="display:flex;gap:12px;align-items:flex-start"><span style="width:28px;height:28px;border-radius:50%;background:#5aa9f2;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0">3</span><span style="flex:1;font-size:14.5px;line-height:1.4">Ilovada SMS ruxsatini bering va «Ishga tushirish»ni bosing. SMS'lar shu telefonning SIM kartasidan ketadi — SIM'da SMS paketi bo'lsin.</span></div>
+          </div>
+          <span style="font-size:18px;font-weight:800;padding:4px 2px 0">Ommaviy xabar</span>
+          <div style="background:#222c3a;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px">
+            <select value="{{ sms.massG }}" onChange="{{ sms.onG }}" style="height:44px;border-radius:12px;border:none;background:#2a3646;color:#f2f5f8;font:inherit;font-size:15px;font-weight:600;padding:0 12px">
+              <sc-for list="{{ sms.groupOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for>
+            </select>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#1b2532;border-radius:14px;padding:4px">
+              <sc-for list="{{ sms.toOpts }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.label }}</button></sc-for>
+            </div>
+            <textarea placeholder="Masalan: Ertaga dars soat 15:00 da bo'ladi." value="{{ sms.massText }}" onChange="{{ sms.onText }}" rows="4" style="box-sizing:border-box;width:100%;border-radius:14px;border:none;background:#2a3646;color:#f2f5f8;font:inherit;font-size:15px;padding:12px;resize:vertical;outline:none"></textarea>
+            <span style="{{ sms.lenStyle }}">{{ sms.lenNote }}</span>
+            <button onClick="{{ sms.sendMass }}" style="height:48px;border-radius:14px;background:#5aa9f2;color:#fff;font-size:15.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px"><i class="ph-fill ph-paper-plane-tilt" style="font-size:18px"></i>{{ sms.massBtn }}</button>
+          </div>
+          <sc-if value="{{ sms.isDir }}" hint-placeholder-val="{{ false }}">
+            <span style="font-size:18px;font-weight:800;padding:4px 2px 0">Avtomatik SMS'lar</span>
+            <div style="background:#222c3a;border-radius:20px;padding-left:14px">
+              <sc-for list="{{ sms.toggles }}" as="t" hint-placeholder-count="4">
+                <div style="{{ t.line }}">
+                  <div style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:15px;font-weight:600">{{ t.label }}</span><span style="font-size:12.5px;color:#8b9bb0;line-height:1.35">{{ t.note }}</span></div>
+                  <button onClick="{{ t.toggle }}" style="{{ t.track }}"><span style="{{ t.knob }}"></span></button>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <div style="background:#1b2532;border-radius:16px;padding:12px 14px;font-size:13px;color:#c9d3df;line-height:1.5">{{ sms.sample }}</div>
+          <sc-if value="{{ sms.hasRecent }}" hint-placeholder-val="{{ false }}">
+            <span style="font-size:18px;font-weight:800;padding:4px 2px 0">Oxirgi SMS'lar</span>
+            <div style="background:#222c3a;border-radius:20px;padding:2px 14px">
+              <sc-for list="{{ sms.recent }}" as="r" hint-placeholder-count="3">
+                <div style="{{ r.line }}"><span style="{{ r.dot }}"></span><div style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-size:14px;font-weight:600">{{ r.phone }} · {{ r.kind }}</span><span style="font-size:12px;color:#8b9bb0">{{ r.note }}</span></div><span style="font-size:12px;color:#8b9bb0">{{ r.time }}</span></div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
       <sc-if value="{{ is.bot }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:12px">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#222c3a;border-radius:16px;padding:5px">
@@ -1782,7 +1837,7 @@ const monCapOf = iso => capF(MON_L[(+String(iso || TODAY).slice(5, 7) || 1) - 1]
 const _mon = new Date(_now); _mon.setDate(_now.getDate() - ((_now.getDay() + 6) % 7));
 // ILOVA VERSIYASI — har yangilanishda shu raqam va version.json dagi "v" birga oshiriladi.
 // Telefondagi ilova version.json da kattaroq raqam ko'rsa — «Yangilash» tugmasi chiqadi.
-const APP_VER = 16;
+const APP_VER = 17;
 const DAYS = ["Du", "Se", "Ch", "Pa", "Ju", "Sh"].map((short, i) => { const d = new Date(_mon); d.setDate(_mon.getDate() + i); return { short, num: d.getDate(), date: _iso(d), mon: MON_L[d.getMonth()] }; });
 const dayLabel = iso => { const d = DAYS.find(y => y.date === iso); if (d) return `${d.num}-${d.mon}`; if (!iso || !/^\d{4}-/.test(iso)) return iso || ""; return `${+iso.slice(8, 10)}-${MON_L[+iso.slice(5, 7) - 1]}`; };
 const WD_FULL = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
@@ -1839,6 +1894,7 @@ const FORM = [
 ];
 const BG = {
   home: "#17202c",
+  sms: "#17202c",
   groups: "#17202c",
   group: "#17202c",
   student: "#17202c",
@@ -2034,6 +2090,11 @@ class Component extends DCLogic {
       price: mny(pi.gross || pi.fee) + " so'm", discount: pi.discount ? "-" + mny(pi.discount) + " so'm" : "", due: mny(pi.due) + " so'm",
       amount: mny(p.amount) + " so'm", method: p.method === "Karta" ? "Karta (terminal)" : p.method || "Naqd", left: mny(Math.max(0, pi.due - pi.paidSum - p.amount)) + " so'm",
       admin: p.admin || ADMINS()[0], note: p.note || "" };
+  }
+  async loadSms() {
+    this.setState({ smsBusy: true });
+    const r = await this.call("sms_status");
+    this.setState({ smsBusy: false, smsSt: r && r.ok ? r : { ok: false, error: (r && (r.message || r.error)) || "xato" } });
   }
   flash(t) { this.setState({ toast: t }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: null }), Math.max(2200, String(t).length * 70)); }
   tab(screen) { this.setState({ screen, stack: [], dialog: null }); }
@@ -2980,13 +3041,13 @@ class Component extends DCLogic {
     };
 
     const scr = s.screen;
-    const sub = ["group", "student", "attendance", "add", "coinGroup", "groupNew", "payment", "report", "bot", "profileEdit", "dash", "teachers", "shopAdmin", "chats"].includes(scr) || (scr === "chat" && s.role !== "student");
+    const sub = ["group", "student", "attendance", "add", "coinGroup", "groupNew", "payment", "report", "bot", "profileEdit", "dash", "teachers", "shopAdmin", "chats", "sms"].includes(scr) || (scr === "chat" && s.role !== "student");
     const heads = {
-      home: ["Yuksak ta'lim", s.isDir ? "Direktor" : "Ustoz paneli"], groups: ["Guruhlarim", `${GROUPS.length} ta guruh · ${s.students.length} o'quvchi`],
+      home: ["USTOZIM APP", s.isDir ? "Direktor" : "Ustoz paneli"], groups: ["Guruhlarim", `${GROUPS.length} ta guruh · ${s.students.length} o'quvchi`],
       group: [G.name, `${daysLabel(G)} · ${G.time}`], student: ["O'quvchi", gById(X.g).name],
       schedule: ["Dars jadvali", `${MON_CAP}, ${WEEK_OF_MONTH}-hafta`], homework: ["Vazifalar", `${pendingHw} ta tekshirilmagan`], profile: ["Profil", "Ustoz"],
-      groupNew: ["Yangi guruh", "Kurs va jadvalni tanlang"], payment: ["To'lov qabul qilish", MON_CAP + " oyi"], report: ["Tahlil va prognoz", X.name], bot: ["Bot xabarlari", X.name],
-      login: ["Yuksak ta'lim", "Kirish"], profileEdit: ["Profilni tahrirlash", "Ustoz"], profile: ["Profil", TT.name], s_home: ["Bosh sahifa", "O'quvchi"], s_hw: ["Vazifalarim", MEG.name], s_rank: ["Reyting", `${MEG.name} · coin`],
+      groupNew: ["Yangi guruh", "Kurs va jadvalni tanlang"], payment: ["To'lov qabul qilish", MON_CAP + " oyi"], report: ["Tahlil va prognoz", X.name], bot: ["Bot xabarlari", X.name], sms: ["Avto SMS", "Telefon SIM kartasi orqali"],
+      login: ["USTOZIM APP", "Kirish"], profileEdit: ["Profilni tahrirlash", "Ustoz"], profile: ["Profil", TT.name], s_home: ["Bosh sahifa", "O'quvchi"], s_hw: ["Vazifalarim", MEG.name], s_rank: ["Reyting", `${MEG.name} · coin`],
       p_home: ["Farzandim", ME.pname || "Ota-ona"], p_pay: ["To'lov", ME.name], p_msgs: ["Xabarlar", "Bot bildirishnomalari"],
       dash: ["Direktor paneli", `${MON_CAP} oyi`], teachers: ["Ustozlar", `${(s.teachers || []).length} ta ustoz`], shopAdmin: ["Coin do'koni", "Sovg'alar va so'rovlar"], s_shop: ["Do'kon", "Coinlarni sovg'aga almashtiring"],
       coins: ["Coinlar", "Guruh tanlang"], coinGroup: [CG.name, `${cms.length} o'quvchi · coin berish`],
@@ -3498,6 +3559,56 @@ class Component extends DCLogic {
       openAdd: () => this.setState({ dialog: { mode: "add", group: G0().name, date: s.day, time: "10:00", notify: true } }),
       hwFilters: [["new", `Yangi ${pendingHw}`], ["accepted", "Qabul"], ["rejected", "Rad etilgan"]].map(([k, label]) => ({ label, style: pill(s.hwFilter === k, "padding:0 4px"), pick: () => this.setState({ hwFilter: k }) })),
       hwRows, noHw: hwRows.length === 0,
+      sms: (() => {
+        const st = s.smsSt || {}, devs = st.devices || [], nowMs = st.now || Date.now();
+        const on = devs.some(d => nowMs - d.seen < 5 * 60000), any = devs.length > 0;
+        const ago = ms => { const m = Math.round((nowMs - ms) / 60000); return m < 1 ? "hozir" : m < 60 ? m + " daq oldin" : m < 1440 ? Math.round(m / 60) + " soat oldin" : Math.round(m / 1440) + " kun oldin"; };
+        const M = s.smsMass || { g: "all", to: "parent", text: "" };
+        const setM = p => this.setState(st2 => ({ smsMass: { ...(st2.smsMass || { g: "all", to: "parent", text: "" }), ...p } }));
+        const foot = " Tel: 90 832-44-36", len = (M.text || "").length + foot.length, parts = len <= 160 ? 1 : Math.ceil(len / 153);
+        const gl = GROUPS.filter(g => !g.archived);
+        const cnt = (() => { const ids = M.g === "all" ? gl.map(g => g.id) : [M.g]; return s.students.filter(x => !x.left && ids.includes(x.g)).length; })();
+        const code = s.smsCode && s.smsCode.until > Date.now() ? s.smsCode.code : "";
+        const KIND = { att: "dars hisoboti", abs: "so'rov", pay: "to'lov eslatmasi", debt: "qarzdorlik", month: "oylik natija", top: "oy o'quvchisi", mass: "ommaviy" };
+        const tg = (k, label, note) => { const v = s.botCfg[k] !== false; return { label, note, track: `width:50px;height:30px;border-radius:15px;padding:3px;flex-shrink:0;display:flex;background:${v ? "#4fce7f" : "#3a4658"};justify-content:${v ? "flex-end" : "flex-start"}`, knob: "width:24px;height:24px;border-radius:50%;background:#fff", toggle: () => this.setState(st2 => ({ botCfg: { ...st2.botCfg, [k]: !(st2.botCfg[k] !== false) } })) }; };
+        const togs = [tg("smsAtt", "Har darsdan keyin hisobot", "Ota-onaga: keldi/kelmadi, baho, uyga vazifa"), tg("smsAbs", "Ketma-ket 2 dars qoldirsa", "Ota-ona va o'quvchidan sababini so'raydi"),
+          tg("smsPay", "To'lov va qarzdorlik", "Muddatdan oldin eslatma, keyin qarzdorlik xabari"), tg("smsMonthly", "Oy oxirida natija", "Davomat, baho, coin, prognoz havolasi va oy o'quvchisi tabrigi")];
+        return {
+          isDir, apk: st.apk || "https://github.com/xusniddin-del/yuksak-app/releases/latest/download/UstozimSMS.apk",
+          openApk: e => { const w = window.Telegram && window.Telegram.WebApp; if (w && w.initData && w.openLink) { e.preventDefault(); w.openLink(e.currentTarget.href); } },
+          title: s.smsBusy && !st.ok ? "Tekshirilmoqda…" : st.ok === false ? "Server javob bermadi" : on ? "Telefon ulangan · ishlayapti" : any ? "Telefon ulangan · aloqa yo'q" : "Telefon ulanmagan",
+          sub: st.ok === false ? "Code.gs yangilanganini tekshiring" : any ? devs.map(d => `${d.model} · ${ago(d.seen)}`).join(", ") : "Quyidagi 3 qadamni bajaring",
+          dotWrap: `width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#0f1720;background:${on ? "#4fce7f" : any ? "#f2a321" : "#5f6f84"}`,
+          refresh: () => this.loadSms(),
+          kpis: [[st.sentToday || 0, "bugun yuborildi", "#4fce7f"], [st.queued || 0, "navbatda", "#5aa9f2"], [st.failToday || 0, "xato", (st.failToday || 0) ? "#ef5b5b" : "#f2f5f8"]].map(([v, l, c]) => ({ v: String(v), l, vStyle: `font-size:22px;font-weight:800;color:${c}` })),
+          hasCode: !!code, code: code.replace(/(\d{3})(\d{3})/, "$1 $2"), codeNote: "Ustozim SMS ilovasiga shu kodni yozing",
+          codeBtn: code ? "Yangi kod olish" : "Kod olish",
+          getCode: async () => { const r = await this.call("sms_code"); if (r && r.ok) this.setState({ smsCode: { code: r.code, until: Date.now() + 14 * 60000 } }); else this.flash((r && r.message) || "Kod olinmadi. Code.gs yangilanganmi?"); },
+          massG: M.g, onG: e => setM({ g: e.target.value }),
+          groupOpts: [{ v: "all", l: `Barcha guruhlar` }, ...gl.map(g => ({ v: g.id, l: g.name }))],
+          toOpts: [["parent", "Ota-onaga"], ["student", "O'quvchiga"], ["both", "Ikkalasiga"]].map(([k, label]) => ({ label, pick: () => setM({ to: k }), style: `height:38px;border-radius:11px;font-size:13.5px;font-weight:700;${M.to === k ? "background:#5aa9f2;color:#fff" : "background:transparent;color:#c9d3df"}` })),
+          massText: M.text, onText: e => setM({ text: e.target.value }),
+          lenNote: `${len} belgi · ${parts} SMS × ${cnt} o'quvchi${M.to === "both" ? " × 2" : ""} · oxiriga raqamingiz qo'shiladi`,
+          lenStyle: `font-size:12.5px;color:${parts > 1 ? "#f2a321" : "#8b9bb0"}`,
+          massBtn: s.smsSending ? "Yuborilmoqda…" : "Navbatga qo'yish",
+          sendMass: async () => {
+            if (s.smsSending) return;
+            if ((M.text || "").trim().length < 3) { this.flash("Xabar matnini yozing"); return; }
+            this.setState({ smsSending: true });
+            const r = await this.call("sms_mass", { g: M.g, to: M.to, text: M.text.trim() });
+            this.setState({ smsSending: false });
+            this.flash((r && r.message) || "Yuborilmadi");
+            if (r && r.ok && r.count) { setM({ text: "" }); this.loadSms(); }
+          },
+          toggles: togs.map((t, i) => ({ ...t, line: `display:flex;align-items:center;gap:12px;min-height:62px;padding:8px 14px 8px 0;${i < togs.length - 1 ? "border-bottom:1px solid #2f3b4b" : ""}` })),
+          sample: "Namuna: «Ali V. (Kids · Scratch, 29.11): Keldi, baho 5. Vazifa: Mushuk o'yini. Ustoz: Xusniddin S. Tel: 90 832-44-36»",
+          hasRecent: (st.recent || []).length > 0,
+          recent: (st.recent || []).map((r, i, a) => ({ phone: r.phone, kind: KIND[r.kind] || r.kind, note: r.status === "sent" ? "Yuborildi" : r.status === "fail" ? "Xato: " + (r.err || "") : r.status === "sending" ? "Yuborilmoqda" : "Navbatda",
+            time: r.at ? new Date(r.at).toLocaleTimeString("uz", { hour: "2-digit", minute: "2-digit" }) : "",
+            dot: `width:10px;height:10px;border-radius:50%;flex-shrink:0;background:${r.status === "sent" ? "#4fce7f" : r.status === "fail" ? "#ef5b5b" : "#5aa9f2"}`,
+            line: `display:flex;align-items:center;gap:10px;padding:10px 0;${i < a.length - 1 ? "border-bottom:1px solid #2f3b4b" : ""}` }))
+        };
+      })(),
       cab: (() => {
         const M = ["Yanvar", "Fevral", "Mart", "Aprel", "May", "Iyun", "Iyul", "Avgust", "Sentabr", "Oktabr", "Noyabr", "Dekabr"];
         const mon = TODAY.slice(0, 7); let came = 0, all = 0, tc = 0, ta = 0;
@@ -3510,6 +3621,7 @@ class Component extends DCLogic {
           row("ph-fill ph-users-three", "Guruhlar", grN, "#5aa9f2", () => this.tab("groups")),
           row("ph-fill ph-chalkboard-teacher", "Ustozlar", (s.teachers || []).length || "", "#9b7bf0", () => this.push("teachers"), isDir),
           row("ph-fill ph-gift", "Coin do'koni", pendingOrders.length ? `${pendingOrders.length} so'rov` : "", "#c08bff", () => this.push("shopAdmin"), isDir),
+          row("ph-fill ph-chat-centered-text", "Avto SMS", "", "#4fce7f", () => { this.push("sms"); this.loadSms(); }),
           row("ph-fill ph-robot", "Bot va eslatmalar", "", "#1aa3b4", () => this.push("bot")),
           row("ph-fill ph-wallet", "To'lovlar", debtN ? `${debtN} qarzdor` : "", "#4fce7f", () => this.push("dash"), isDir)].filter(m => m.show);
         return { sub: `onlayn · ${isDir ? "direktor" : "ustoz"}${TT.spec ? " · " + TT.spec : ""}`,
