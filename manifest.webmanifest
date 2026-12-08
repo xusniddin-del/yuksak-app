@@ -3,7 +3,7 @@
   "short_name": "Ustozim",
   "description": "USTOZIM APP — Yuksak ta'lim o'quv markazi: dars jadvali, davomat, vazifalar, coinlar va to'lovlar",
   "id": "./",
-  "start_url": "./index.html?source=app&v=23",
+  "start_url": "./index.html?source=app&v=24",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
