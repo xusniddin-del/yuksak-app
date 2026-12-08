@@ -375,8 +375,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             <div style="display:flex;gap:8px;align-items:center;justify-content:center;font-size:12.5px;color:#8b9bb0;margin-top:10px"><i class="ph-fill ph-telegram-logo" style="font-size:16px"></i>{{ tgLine }}</div>
           </sc-if>
           <sc-if value="{{ login.isPin }}" hint-placeholder-val="{{ false }}">
-            <div style="display:flex;gap:16px;margin-top:30px">
-              <sc-for list="{{ login.dots }}" as="d" hint-placeholder-count="4"><span style="{{ d.style }}"></span></sc-for>
+            <div style="display:flex;gap:10px;margin-top:26px;align-items:center;padding-left:46px">
+              <sc-for list="{{ login.dots }}" as="d" hint-placeholder-count="4"><span style="{{ d.style }}">{{ d.ch }}</span></sc-for>
+              <button onClick="{{ login.toggleShow }}" aria-label="{{ login.showLabel }}" title="{{ login.showLabel }}" style="width:36px;height:36px;border-radius:50%;background:transparent;color:#8b9bb0;display:flex;align-items:center;justify-content:center;margin-left:4px"><i class="{{ login.eyeIcon }}" style="font-size:21px"></i></button>
             </div>
             <span style="font-size:13px;margin-top:12px;min-height:18px;color:{{ login.hintColor }}">{{ login.hintLine }}</span>
             <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;margin-top:14px;width:290px">
@@ -2084,7 +2085,7 @@ const monCapOf = iso => capF(MON_L[(+String(iso || TODAY).slice(5, 7) || 1) - 1]
 const _mon = new Date(_now); _mon.setDate(_now.getDate() - ((_now.getDay() + 6) % 7));
 // ILOVA VERSIYASI — har yangilanishda shu raqam va version.json dagi "v" birga oshiriladi.
 // Telefondagi ilova version.json da kattaroq raqam ko'rsa — «Yangilash» tugmasi chiqadi.
-const APP_VER = 24;
+const APP_VER = 25;
 const DAYS = ["Du", "Se", "Ch", "Pa", "Ju", "Sh"].map((short, i) => { const d = new Date(_mon); d.setDate(_mon.getDate() + i); return { short, num: d.getDate(), date: _iso(d), mon: MON_L[d.getMonth()] }; });
 const dayLabel = iso => { const d = DAYS.find(y => y.date === iso); if (d) return `${d.num}-${d.mon}`; if (!iso || !/^\d{4}-/.test(iso)) return iso || ""; return `${+iso.slice(8, 10)}-${MON_L[+iso.slice(5, 7) - 1]}`; };
 const WD_FULL = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
@@ -3411,7 +3412,11 @@ class Component extends DCLogic {
       seg: ["student", "teacher", "director"].map(k => ROLES.find(r => r.k === k)).map(r => ({ title: r.title, pick: () => this.setState({ loginRole: r.k, pin: "", pinErr: "" }),
         style: `height:42px;border-radius:12px;font-size:14.5px;font-weight:700;${LR && LR.k === r.k ? "background:#5aa9f2;color:#fff" : "background:transparent;color:#c9d3df"}` })),
       hintLine: s.pinErr || (LR ? `${LR.title} paroli — 4 ta raqam` : ""), hintColor: s.pinErr ? "#ff8a8a" : "#8b9bb0",
-      dots: [0, 1, 2, 3].map(i => ({ style: `width:16px;height:16px;border-radius:50%;box-sizing:border-box;${i < s.pin.length ? "background:#5aa9f2" : "border:2px solid #3a4658"}` })),
+      // Parol kataklari: nechta raqam terilgani ko'rinadi; 👁 bosilsa — raqamlarning o'zi
+      dots: [0, 1, 2, 3].map(i => { const f = i < s.pin.length, cur = i === s.pin.length;
+        return { ch: f ? (s.pinShow ? s.pin[i] : "•") : "",
+          style: `width:46px;height:54px;border-radius:14px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:${f && !s.pinShow ? 30 : 24}px;font-weight:800;color:#fff;background:${f ? "#2b5278" : "#1f2936"};border:2px solid ${cur ? "#5aa9f2" : f ? "#2b5278" : "#2f3b4b"};transition:all .12s` }; }),
+      toggleShow: () => this.setState({ pinShow: !s.pinShow }), eyeIcon: s.pinShow ? "ph-bold ph-eye-slash" : "ph-bold ph-eye", showLabel: s.pinShow ? "Parolni yashirish" : "Parolni ko'rsatish",
       keys: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "del"].map(k => ({ label: k === "del" ? "⌫" : k, press: () => press(k),
         style: k ? `height:62px;border-radius:31px;font-size:${k === "del" ? 22 : 26}px;font-weight:600;color:#f2f5f8;background:${k === "del" ? "transparent" : "#222c3a"}` : "visibility:hidden;height:62px" })),
       back: () => this.setState({ loginRole: null, pin: "", pinErr: "" }),
