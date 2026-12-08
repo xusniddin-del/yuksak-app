@@ -129,9 +129,9 @@ function refreshViews_(d) {
 
     var ps = sheet_("To'lovlar");
     ps.clearContents();
-    var ph = ["Sana", "O'quvchi", "Guruh", "Summa", "Usul", "Qabul qildi", "Izoh", "Chek №"];
+    var ph = ["Sana", "Qaysi oy uchun", "O'quvchi", "Guruh", "Summa", "Usul", "Qabul qildi", "Izoh", "Chek №"];
     var prow = [];
-    d.students.forEach(function (x) { (x.payments || []).forEach(function (p) { prow.push([p.date, x.name, gName(x.g), p.amount, p.method, p.admin || "", p.note || "", p.receipt ? p.receipt.no : ""]); }); });
+    d.students.forEach(function (x) { (x.payments || []).forEach(function (p) { var pm = payMon_(p); prow.push([p.date, MON[Number(pm.slice(5, 7)) - 1] + " " + pm.slice(0, 4), x.name, gName(x.g), p.amount, p.method, p.admin || "", p.note || "", p.receipt ? p.receipt.no : ""]); }); });
     prow.sort(function (a, b) { return String(b[0]).localeCompare(String(a[0])); });
     ps.getRange(1, 1, 1, ph.length).setValues([ph]).setFontWeight("bold");
     if (prow.length) ps.getRange(2, 1, prow.length, ph.length).setValues(prow);
@@ -491,16 +491,12 @@ function remind_(sess, b) {
   var d = readAll_();
   var x = findStudent_(d, b.sid);
   if (!x) return { ok: false, message: "O'quvchi topilmadi" };
-  var g = groupOf_(d, x.g), bnf = x.benefit || {};
-  var fee = num_(x.fee || g.fee);
-  var due = bnf.type === "kam" ? 0 : bnf.type === "chegirma" ? Math.round(fee * (100 - bnf.pct) / 100 / 1000) * 1000 : fee;
-  var monthStart = Utilities.formatDate(new Date(), CFG.TZ, "yyyy-MM") + "-01";
-  var paid = (x.payments || []).filter(function (p) { return String(p.date) >= monthStart; }).reduce(function (a, p) { return a + (Number(p.amount) || 0); }, 0);
-  var left = Math.max(0, due - paid);
+  var g = groupOf_(d, x.g), db = debt_(d, x), left = db.total;
+  if (left <= 0) return { ok: false, message: "Qarzi yo'q" };
   var to = x.ptg || x.tg;
   if (!to) return { ok: false, message: "Ota-ona hali botga ulanmagan" };
   var mi = Number(Utilities.formatDate(new Date(), CFG.TZ, "M")) - 1;
-  var r = send_(to, "💳 <b>To'lov eslatmasi</b>\n" + esc_(x.name) + " · " + esc_(g.name) + "\n" + MON[mi] + " oyi uchun: <b>" + money_(left) + " so'm</b>\nMuddat: " + CFG.PAY_DEADLINE_DAY + "-" + MON[mi] + ".\nTo'lovni markazda amalga oshirishingiz mumkin.");
+  var r = send_(to, "💳 <b>To'lov eslatmasi</b>\n" + esc_(x.name) + " · " + esc_(g.name) + "\n" + (db.label || MON[mi]) + " oyi uchun: <b>" + money_(left) + " so'm</b>\nMuddat: " + CFG.PAY_DEADLINE_DAY + "-" + MON[mi] + ".\nTo'lovni markazda amalga oshirishingiz mumkin.");
   return { ok: !!(r && r.ok), message: r && r.ok ? "Eslatma " + (x.ptg ? "ota-onaga" : "o'quvchiga") + " yuborildi" : "Yuborilmadi (bot bloklangan bo'lishi mumkin)" };
 }
 
@@ -842,18 +838,14 @@ function dailyJob() {
   var overdue = cfg.overdue && day > CFG.PAY_DEADLINE_DAY && (day - CFG.PAY_DEADLINE_DAY) % 3 === 1;
   if (remind || overdue) {
     d.students.filter(function (x) { return !x.left; }).forEach(function (x) {
-      var g = groupOf_(d, x.g), b = x.benefit || {};
-      if (b.type === "kam") return;
-      var fee = num_(x.fee || g.fee);
-      var due = b.type === "chegirma" ? Math.round(fee * (100 - b.pct) / 100 / 1000) * 1000 : fee;
-      var paid = (x.payments || []).filter(function (p) { return String(p.date) >= monthStart; }).reduce(function (a, p) { return a + (Number(p.amount) || 0); }, 0);
-      var left = due - paid;
+      var g = groupOf_(d, x.g), db = debt_(d, x), left = db.total;
       if (left <= 0) return;
+      var forM = db.label || MON[mIdx];
       var to = x.ptg || x.tg;
       if (!to) return;
       var txt = overdue
-        ? "⚠️ <b>To'lov muddati o'tdi</b>\n" + esc_(x.name) + " · " + esc_(g.name) + "\n" + MON[mIdx] + " oyi uchun qarzdorlik: <b>" + money_(left) + " so'm</b>.\nIltimos, markazga kelib to'lovni amalga oshiring."
-        : "💳 <b>To'lov eslatmasi</b>\n" + esc_(x.name) + " · " + esc_(g.name) + "\n" + MON[mIdx] + " oyi uchun: <b>" + money_(left) + " so'm</b>\nMuddat: " + CFG.PAY_DEADLINE_DAY + "-" + MON[mIdx] + " (" + (CFG.PAY_DEADLINE_DAY - day) + " kun qoldi).";
+        ? "⚠️ <b>To'lov muddati o'tdi</b>\n" + esc_(x.name) + " · " + esc_(g.name) + "\n" + forM + " oyi uchun qarzdorlik: <b>" + money_(left) + " so'm</b>.\nIltimos, markazga kelib to'lovni amalga oshiring."
+        : "💳 <b>To'lov eslatmasi</b>\n" + esc_(x.name) + " · " + esc_(g.name) + "\n" + forM + " oyi uchun: <b>" + money_(left) + " so'm</b>\nMuddat: " + CFG.PAY_DEADLINE_DAY + "-" + MON[mIdx] + " (" + (CFG.PAY_DEADLINE_DAY - day) + " kun qoldi).";
       send_(to, txt);
     });
     try { paySms_(d, day, mIdx, monthStart, remind, overdue); } catch (e) { log_("sms to'lov", String(e)); }
@@ -990,14 +982,33 @@ function smsAfterAtt_(d, patchAtt) {
   try { smsQueue_(items); } catch (e) { log_("sms navbat", String(e)); }
 }
 
-function payLeft_(d, x, monthStart) {
-  var g = groupOf_(d, x.g), b = x.benefit || {};
-  if (b.type === "kam") return 0;
+// ---- To'lov oylari: p.month ("2026-11") — to'lov qaysi oy uchun. Yo'q bo'lsa sanasidagi oy.
+function mkNow_() { return Utilities.formatDate(new Date(), CFG.TZ, "yyyy-MM"); }
+function mkAdd_(mk, n) { var y = Number(mk.slice(0, 4)), m = Number(mk.slice(5, 7)) - 1 + n; y += Math.floor(m / 12); m = ((m % 12) + 12) % 12; return y + "-" + ("0" + (m + 1)).slice(-2); }
+function payMon_(p) { return /^\d{4}-\d{2}$/.test(String(p.month || "")) ? p.month : String(p.date || "").slice(0, 7); }
+// O'quvchining barcha oylar bo'yicha qarzi: { total, months: [{ mk, left }], label: "noyabr, dekabr" }
+function debt_(d, x) {
+  var g = groupOf_(d, x.g), b = x.benefit || {}, out = { total: 0, months: [], label: "" };
+  if (b.type === "kam") return out;
   var fee = num_(x.fee || g.fee);
   var due = b.type === "chegirma" ? Math.round(fee * (100 - b.pct) / 100 / 1000) * 1000 : fee;
-  var paid = (x.payments || []).filter(function (p) { return String(p.date) >= monthStart; }).reduce(function (a, p) { return a + (Number(p.amount) || 0); }, 0);
-  return Math.max(0, due - paid);
+  if (due <= 0) return out;
+  var cur = mkNow_(), pays = x.payments || [];
+  var first = pays.map(payMon_).sort()[0];
+  var since = /^\d{4}-\d{2}$/.test(String(x.since || "")) ? x.since : (first || cur);
+  if (since > cur) since = cur;
+  if (since < mkAdd_(cur, -12)) since = mkAdd_(cur, -12);
+  var skip = x.skip || [];
+  for (var m = since; m <= cur; m = mkAdd_(m, 1)) {
+    if (skip.indexOf(m) >= 0) continue;
+    var paid = pays.filter(function (p) { return payMon_(p) === m; }).reduce(function (a, p) { return a + (Number(p.amount) || 0); }, 0);
+    var left = Math.max(0, due - paid);
+    if (left > 0) { out.months.push({ mk: m, left: left }); out.total += left; }
+  }
+  out.label = out.months.map(function (z) { return MON[Number(z.mk.slice(5, 7)) - 1]; }).join(", ");
+  return out;
 }
+function payLeft_(d, x) { return debt_(d, x).total; }
 
 // Ustozning ommaviy SMS'i
 function smsMass_(sess, b) {
@@ -1186,14 +1197,15 @@ function paySms_(d, day, mIdx, monthStart, remind, overdue) {
   if (cfg.smsPay === false) return;
   var items = [];
   d.students.filter(function (x) { return !x.left; }).forEach(function (x) {
-    var left = payLeft_(d, x, monthStart);
+    var db = debt_(d, x), left = db.total;
     if (left <= 0) return;
+    var forM = db.label || MON[mIdx];
     var to = smsPhone_(x.pphone) || smsPhone_(x.phone);
     if (!to) return;
     var g = groupOf_(d, x.g);
     var txt = overdue
-      ? shortName_(x.name) + " (" + g.name + "): " + MON[mIdx] + " to'lovi muddati o'tdi. Qarz: " + money_(left) + " so'm. Iltimos, markazga kelib to'lang." + smsFooter_()
-      : shortName_(x.name) + " (" + g.name + "): " + MON[mIdx] + " to'lovi " + money_(left) + " so'm. Muddat: " + CFG.PAY_DEADLINE_DAY + "-" + MON[mIdx] + "." + smsFooter_();
+      ? shortName_(x.name) + " (" + g.name + "): " + forM + " to'lovi muddati o'tdi. Qarz: " + money_(left) + " so'm. Iltimos, markazga kelib to'lang." + smsFooter_()
+      : shortName_(x.name) + " (" + g.name + "): " + forM + " to'lovi " + money_(left) + " so'm. Muddat: " + CFG.PAY_DEADLINE_DAY + "-" + MON[mIdx] + "." + smsFooter_();
     items.push({ route: routeFor_(d, x.g), phone: to, text: txt, kind: overdue ? "debt" : "pay", ref: (overdue ? "debt:" : "pay:") + monthStart + ":" + day + ":" + x.id });
   });
   smsQueue_(items);
