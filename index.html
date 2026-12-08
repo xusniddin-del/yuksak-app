@@ -380,9 +380,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
               <button onClick="{{ login.toggleShow }}" aria-label="{{ login.showLabel }}" title="{{ login.showLabel }}" style="width:36px;height:36px;border-radius:50%;background:transparent;color:#8b9bb0;display:flex;align-items:center;justify-content:center;margin-left:4px"><i class="{{ login.eyeIcon }}" style="font-size:21px"></i></button>
             </div>
             <span style="font-size:13px;margin-top:12px;min-height:18px;color:{{ login.hintColor }}">{{ login.hintLine }}</span>
+            <sc-if value="{{ login.showPad }}" hint-placeholder-val="{{ true }}">
             <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;margin-top:14px;width:290px">
               <sc-for list="{{ login.keys }}" as="k" hint-placeholder-count="12"><button onClick="{{ k.press }}" style="{{ k.style }}">{{ k.label }}</button></sc-for>
             </div>
+            </sc-if>
+            <sc-if value="{{ login.kbHint }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;align-items:center;gap:8px;margin-top:22px;color:#8b9bb0;font-size:14px"><i class="ph-bold ph-keyboard" style="font-size:20px"></i>Parolni klaviaturadan kiriting</div>
+            </sc-if>
           </sc-if>
           <button onClick="{{ login.forgot }}" style="margin-top:auto;padding-top:24px;background:transparent;font-size:14px;color:#8b9bb0">Parolni unutdingizmi? Botga <span style="color:#5aa9f2">/parol</span> deb yozing</button>
         </div>
@@ -2085,7 +2090,8 @@ const monCapOf = iso => capF(MON_L[(+String(iso || TODAY).slice(5, 7) || 1) - 1]
 const _mon = new Date(_now); _mon.setDate(_now.getDate() - ((_now.getDay() + 6) % 7));
 // ILOVA VERSIYASI — har yangilanishda shu raqam va version.json dagi "v" birga oshiriladi.
 // Telefondagi ilova version.json da kattaroq raqam ko'rsa — «Yangilash» tugmasi chiqadi.
-const APP_VER = 25;
+const KB_ONLY = (() => { try { return window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(any-pointer: coarse)").matches && !("ontouchstart" in window); } catch (e) { return false; } })();
+const APP_VER = 26;
 const DAYS = ["Du", "Se", "Ch", "Pa", "Ju", "Sh"].map((short, i) => { const d = new Date(_mon); d.setDate(_mon.getDate() + i); return { short, num: d.getDate(), date: _iso(d), mon: MON_L[d.getMonth()] }; });
 const dayLabel = iso => { const d = DAYS.find(y => y.date === iso); if (d) return `${d.num}-${d.mon}`; if (!iso || !/^\d{4}-/.test(iso)) return iso || ""; return `${+iso.slice(8, 10)}-${MON_L[+iso.slice(5, 7) - 1]}`; };
 const WD_FULL = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
@@ -3416,6 +3422,8 @@ class Component extends DCLogic {
       dots: [0, 1, 2, 3].map(i => { const f = i < s.pin.length, cur = i === s.pin.length;
         return { ch: f ? (s.pinShow ? s.pin[i] : "•") : "",
           style: `width:46px;height:54px;border-radius:14px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:${f && !s.pinShow ? 30 : 24}px;font-weight:800;color:#fff;background:${f ? "#2b5278" : "#1f2936"};border:2px solid ${cur ? "#5aa9f2" : f ? "#2b5278" : "#2f3b4b"};transition:all .12s` }; }),
+      // Kompyuterda (sensorli ekran bo'lmasa) raqam tugmalari kerak emas — klaviaturadan yoziladi
+      showPad: !KB_ONLY, kbHint: KB_ONLY,
       toggleShow: () => this.setState({ pinShow: !s.pinShow }), eyeIcon: s.pinShow ? "ph-bold ph-eye-slash" : "ph-bold ph-eye", showLabel: s.pinShow ? "Parolni yashirish" : "Parolni ko'rsatish",
       keys: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "del"].map(k => ({ label: k === "del" ? "⌫" : k, press: () => press(k),
         style: k ? `height:62px;border-radius:31px;font-size:${k === "del" ? 22 : 26}px;font-weight:600;color:#f2f5f8;background:${k === "del" ? "transparent" : "#222c3a"}` : "visibility:hidden;height:62px" })),
