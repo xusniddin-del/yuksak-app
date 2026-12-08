@@ -133,8 +133,25 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
       <sc-if value="{{ is.groups }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:12px">
-          <button onClick="{{ openNewGroup }}" style="height:50px;border-radius:16px;background:#5aa9f2;color:#fff;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:none"><i class="ph-bold ph-plus"></i>Yangi guruh yaratish</button>
-          <sc-for list="{{ groupCards }}" as="g" hint-placeholder-count="4">
+          <div style="display:flex;gap:8px">
+            <button onClick="{{ openNewGroup }}" style="flex:1;height:50px;border-radius:16px;background:#5aa9f2;color:#fff;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:none"><i class="ph-bold ph-plus"></i>Yangi guruh</button>
+            <button onClick="{{ gSort.toggle }}" style="{{ gSort.btnStyle }}"><i class="{{ gSort.btnIcon }}"></i>{{ gSort.btnLabel }}</button>
+          </div>
+          <sc-if value="{{ gSort.on }}" hint-placeholder-val="{{ false }}">
+            <span style="font-size:12.5px;opacity:0.8;padding:0 4px">Strelkalar bilan guruhlarni kerakli tartibga qo'ying. Hamma joyda shu tartibda chiqadi.</span>
+            <div style="background:#222c3a;border-radius:18px;padding:4px 12px">
+              <sc-for list="{{ gSort.rows }}" as="r" hint-placeholder-count="4">
+                <div style="{{ r.rowStyle }}">
+                  <span style="width:24px;font-size:14px;font-weight:800;opacity:0.6;text-align:center">{{ r.n }}</span>
+                  <span style="{{ r.iconWrap }}"><i class="{{ r.icon }}" style="font-size:18px"></i></span>
+                  <span style="flex:1;min-width:0;font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.name }}</span>
+                  <button onClick="{{ r.up }}" aria-label="Yuqoriga" style="{{ r.upStyle }}"><i class="ph-bold ph-arrow-up"></i></button>
+                  <button onClick="{{ r.down }}" aria-label="Pastga" style="{{ r.downStyle }}"><i class="ph-bold ph-arrow-down"></i></button>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-for list="{{ gSort.cards }}" as="g" hint-placeholder-count="4">
             <button onClick="{{ g.open }}" style="background:#222c3a;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:12px;color:#fff;text-align:left">
               <div style="display:flex;gap:12px;align-items:center;width:100%">
                 <span style="{{ g.iconWrapLg }}"><i class="{{ g.icon }}" style="font-size:24px"></i></span>
@@ -1847,7 +1864,7 @@ const monCapOf = iso => capF(MON_L[(+String(iso || TODAY).slice(5, 7) || 1) - 1]
 const _mon = new Date(_now); _mon.setDate(_now.getDate() - ((_now.getDay() + 6) % 7));
 // ILOVA VERSIYASI — har yangilanishda shu raqam va version.json dagi "v" birga oshiriladi.
 // Telefondagi ilova version.json da kattaroq raqam ko'rsa — «Yangilash» tugmasi chiqadi.
-const APP_VER = 18;
+const APP_VER = 19;
 const DAYS = ["Du", "Se", "Ch", "Pa", "Ju", "Sh"].map((short, i) => { const d = new Date(_mon); d.setDate(_mon.getDate() + i); return { short, num: d.getDate(), date: _iso(d), mon: MON_L[d.getMonth()] }; });
 const dayLabel = iso => { const d = DAYS.find(y => y.date === iso); if (d) return `${d.num}-${d.mon}`; if (!iso || !/^\d{4}-/.test(iso)) return iso || ""; return `${+iso.slice(8, 10)}-${MON_L[+iso.slice(5, 7) - 1]}`; };
 const WD_FULL = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
@@ -2463,6 +2480,23 @@ class Component extends DCLogic {
       iconWrap: iw(g.c, 40, 12), iconWrapLg: iw(g.c, 48, 15), open: () => this.push("group", { groupId: g.id }),
       ini: ((g.name || "").replace(/^Kids\s*·\s*/, "").split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("") || "G").toUpperCase(),
       iniTile: `width:40px;height:40px;border-radius:12px;background:linear-gradient(180deg,${/^#[0-9a-f]{3,6},#[0-9a-f]{3,6}$/i.test(g.c || "") ? g.c : "#6fb6ff,#2f86ea"});color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center` }));
+    // Guruhlarni tartiblash: GROUPS massivi tartibi = hamma joydagi tartib (server ham shu tartibda saqlaydi)
+    const liveG = GROUPS.filter(g => !g.archived);
+    const moveG = (id, dir) => {
+      const i = liveG.findIndex(g => g.id === id), j = i + dir;
+      if (i < 0 || j < 0 || j >= liveG.length) return;
+      const a = GROUPS.indexOf(liveG[i]), b = GROUPS.indexOf(liveG[j]);
+      [GROUPS[a], GROUPS[b]] = [GROUPS[b], GROUPS[a]];
+      bump();
+    };
+    const arrowSt = off => `width:38px;height:38px;border-radius:12px;background:${off ? "transparent" : "#2a3646"};color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;opacity:${off ? 0.25 : 1}`;
+    const gSort = { on: !!s.gSort, cards: s.gSort ? [] : groupCards,
+      toggle: () => { this.setState({ gSort: !s.gSort }); if (s.gSort) this.flash("Tartib saqlandi"); },
+      btnLabel: s.gSort ? "Tayyor" : "Tartiblash", btnIcon: s.gSort ? "ph-bold ph-check" : "ph-bold ph-arrows-down-up",
+      btnStyle: `height:50px;border-radius:16px;padding:0 16px;background:${s.gSort ? "#3ed17a" : "#222c3a"};color:#fff;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px;flex-shrink:0`,
+      rows: liveG.map((g, i) => ({ n: i + 1, name: g.name, icon: g.icon, iconWrap: iw(g.c, 34, 11),
+        up: () => moveG(g.id, -1), down: () => moveG(g.id, 1), upStyle: arrowSt(i === 0), downStyle: arrowSt(i === liveG.length - 1),
+        rowStyle: `display:flex;align-items:center;gap:8px;padding:8px 0;${i < liveG.length - 1 ? "border-bottom:1px solid #2f3b4b" : ""}` })) };
     const archivedGroups = GROUPS.filter(g => g.archived).map(g => ({ ...g, count: inG(g.id).length, iconWrapDim: iw(g.c, 40, 12) + ";opacity:0.7",
       open: () => this.push("group", { groupId: g.id }),
       unarchive: () => { g.archived = false; bump(); this.flash(`"${g.name}" arxivdan chiqarildi`); } }));
@@ -3515,7 +3549,7 @@ class Component extends DCLogic {
       archivedGroups, hasArchived: archivedGroups.length > 0, archivedCount: archivedGroups.length, showArchive: s.showArchive,
       archiveCaret: s.showArchive ? "ph-bold ph-caret-up" : "ph-bold ph-caret-down", toggleArchive: () => this.setState({ showArchive: !s.showArchive }),
       coinRules: RULES, coinGroups, coinRows, ng, openNewGroup: () => this.push("groupNew", { ng: emptyNg() }),
-      railRef: this.railRef, hero, restToday, hasRest: restToday.length > 0, groupCards, pendingHw,
+      railRef: this.railRef, hero, restToday, hasRest: restToday.length > 0, groupCards, gSort, pendingHw,
       noToday: today.length === 0, goSchedule: () => this.tab("schedule"),
       todayRows: today.map(l => { const st = l.status; const now = st === "now", plan = st === "plan";
         return { ...l, bar: `width:4px;align-self:stretch;border-radius:2px;background:${now ? "#4fce7f" : plan ? "#5aa9f2" : st === "cancel" ? "#ef5b5b" : "#4a5668"}`,
