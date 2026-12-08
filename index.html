@@ -1924,7 +1924,7 @@ const monCapOf = iso => capF(MON_L[(+String(iso || TODAY).slice(5, 7) || 1) - 1]
 const _mon = new Date(_now); _mon.setDate(_now.getDate() - ((_now.getDay() + 6) % 7));
 // ILOVA VERSIYASI — har yangilanishda shu raqam va version.json dagi "v" birga oshiriladi.
 // Telefondagi ilova version.json da kattaroq raqam ko'rsa — «Yangilash» tugmasi chiqadi.
-const APP_VER = 20;
+const APP_VER = 21;
 const DAYS = ["Du", "Se", "Ch", "Pa", "Ju", "Sh"].map((short, i) => { const d = new Date(_mon); d.setDate(_mon.getDate() + i); return { short, num: d.getDate(), date: _iso(d), mon: MON_L[d.getMonth()] }; });
 const dayLabel = iso => { const d = DAYS.find(y => y.date === iso); if (d) return `${d.num}-${d.mon}`; if (!iso || !/^\d{4}-/.test(iso)) return iso || ""; return `${+iso.slice(8, 10)}-${MON_L[+iso.slice(5, 7) - 1]}`; };
 const WD_FULL = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
@@ -2013,7 +2013,11 @@ const BG = {
   s_prof: "#17202c"
 };
 const AV = ["#ffbf3a,#ff9500", "#4fb0ff,#1f7fea", "#ff6fae,#e8337f", "#3ed17a,#1fa85a", "#b48cff,#7b4fe0"];
-const av = (id, size = 42) => `width:${size}px;height:${size}px;border-radius:50%;background:linear-gradient(180deg,${AV[id % AV.length]});display:flex;align-items:center;justify-content:center;font-weight:800;font-size:${Math.round(size * 0.36)}px;flex-shrink:0;border:2px solid rgba(255,255,255,0.6)`;
+// O'quvchilar profil rasmi: id -> rasm. Har render'da yangilanadi, av() avatarga rasmni o'zi qo'shadi.
+const PHOTO = {};
+const avPhoto = id => { const p = PHOTO[id]; return p ? `;background-image:url(${p});background-size:cover;background-position:center;color:transparent` : ""; };
+const av0 = (id, size = 42) => `width:${size}px;height:${size}px;border-radius:50%;background:linear-gradient(180deg,${AV[id % AV.length]});display:flex;align-items:center;justify-content:center;font-weight:800;font-size:${Math.round(size * 0.36)}px;flex-shrink:0;border:2px solid rgba(255,255,255,0.6)`;
+const av = (id, size = 42) => av0(id, size) + avPhoto(id);
 const iw = (c, size, r) => `width:${size}px;height:${size}px;border-radius:${r}px;color:#fff;background:linear-gradient(180deg,${/^#[0-9a-f]{3,8},#[0-9a-f]{3,8}$/i.test(c || "") ? c : "#6fb6ff,#2f86ea"});display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 6px 14px rgba(0,0,0,0.15)`;
 const ini = n => n.split(" ").map(w => w[0]).join("").slice(0, 2);
 const pill = (on, extra = "") => `height:36px;border-radius:13px;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:0 12px;background:${on ? "#fff" : "transparent"};color:${on ? "#14202e" : "#fff"};box-shadow:${on ? "0 4px 10px rgba(0,0,0,0.12)" : "none"};${extra}`;
@@ -2487,6 +2491,8 @@ class Component extends DCLogic {
 
   renderVals() {
     const s = this.state;
+    for (const k in PHOTO) delete PHOTO[k];
+    (s.students || []).forEach(x => { if (x.photo) PHOTO[x.id] = x.photo; });
     window.__APPDATA = { lessons: s.lessons, att: s.att, grades: s.grades, hw: s.hw, tasks: s.tasks };
     const addCoins = (sid, d) => d && this.setState(st => ({ students: st.students.map(x => x.id === sid ? { ...x, coins: (x.coins || 0) + d } : x) }));
     const name = sid => (s.students.find(x => x.id === sid) || {}).name || "";
