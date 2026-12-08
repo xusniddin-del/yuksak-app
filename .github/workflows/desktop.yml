@@ -1,0 +1,67 @@
+name: USTOZIM Desktop (Windows)
+
+on:
+  push:
+    branches: [main]
+    paths: ["desktop-app/**", ".github/workflows/desktop.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: desktop-app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: O'rnatish
+        run: npm install --no-audit --no-fund
+
+      # Windows 7 / 8 / 10 / 11 — Electron 22 (Windows 7 ni qo'llaydigan oxirgi versiya)
+      - name: Windows 7 versiya (32 va 64 bit)
+        run: |
+          mkdir -p ../out
+          npx electron-builder --win nsis --ia32 --publish never
+          cp dist/USTOZIM-APP-Setup-ia32.exe ../out/USTOZIM-APP-Win7-32bit.exe
+          rm -rf dist
+          npx electron-builder --win nsis --x64 --publish never
+          cp dist/USTOZIM-APP-Setup-x64.exe ../out/USTOZIM-APP-Win7-64bit.exe
+          rm -rf dist
+
+      # Windows 10 / 11 — eng yangi Electron (xavfsizroq va tezroq)
+      - name: Windows 10/11 versiya
+        run: |
+          npm install --no-audit --no-fund --save-dev electron@latest
+          npx electron-builder --win nsis --x64 --publish never
+          cp dist/USTOZIM-APP-Setup-x64.exe ../out/USTOZIM-APP-Windows.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: USTOZIM-Desktop
+          path: out/*.exe
+
+      - name: Release (doimiy havola)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: .
+        run: |
+          if ! gh release view ustozim-desktop >/dev/null 2>&1; then
+            gh release create ustozim-desktop --title "USTOZIM APP (Windows)" --notes "USTOZIM APP kompyuter uchun" --latest=false
+          fi
+          gh release upload ustozim-desktop out/*.exe --clobber
+          gh release edit ustozim-desktop --latest=false --notes "USTOZIM APP — kompyuter uchun (v1.0.${{ github.run_number }})
+
+          • Windows 10 / 11: USTOZIM-APP-Windows.exe
+          • Windows 7 (64 bit): USTOZIM-APP-Win7-64bit.exe
+          • Windows 7 (32 bit): USTOZIM-APP-Win7-32bit.exe
+
+          O'rnatishda «Noma'lum nashriyotchi» chiqsa: Batafsil → Baribir ishga tushirish."
