@@ -86,16 +86,15 @@ class MainActivity : Activity() {
                 return true
             }
 
+            // Kamera (davomat QR, Face ID, dumaloq video) va mikrofon (ovozli xabar) ruxsati
             override fun onPermissionRequest(request: PermissionRequest) {
                 runOnUiThread {
-                    if (request.resources.contains(PermissionRequest.RESOURCE_VIDEO_CAPTURE)) {
-                        if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
-                            request.grant(arrayOf(PermissionRequest.RESOURCE_VIDEO_CAPTURE))
-                        } else {
-                            pendingPerm = request
-                            requestPermissions(arrayOf(Manifest.permission.CAMERA), REQ_CAM_PERM)
-                        }
-                    } else request.deny()
+                    val res = request.resources.filter { it == PermissionRequest.RESOURCE_VIDEO_CAPTURE || it == PermissionRequest.RESOURCE_AUDIO_CAPTURE }
+                    if (res.isEmpty()) { request.deny(); return@runOnUiThread }
+                    val need = res.map { if (it == PermissionRequest.RESOURCE_VIDEO_CAPTURE) Manifest.permission.CAMERA else Manifest.permission.RECORD_AUDIO }
+                        .filter { checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
+                    if (need.isEmpty()) request.grant(res.toTypedArray())
+                    else { pendingPerm = request; requestPermissions(need.toTypedArray(), REQ_CAM_PERM) }
                 }
             }
         }
@@ -200,7 +199,13 @@ class MainActivity : Activity() {
         when (requestCode) {
             REQ_CAM_PERM -> {
                 val r = pendingPerm; pendingPerm = null
-                if (ok) r?.grant(arrayOf(PermissionRequest.RESOURCE_VIDEO_CAPTURE)) else r?.deny()
+                if (r != null) {
+                    val granted = r.resources.filter {
+                        (it == PermissionRequest.RESOURCE_VIDEO_CAPTURE && checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) ||
+                        (it == PermissionRequest.RESOURCE_AUDIO_CAPTURE && checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED)
+                    }
+                    if (granted.isNotEmpty()) r.grant(granted.toTypedArray()) else r.deny()
+                }
             }
             REQ_CAM_PERM_FILE -> openChooser()
         }

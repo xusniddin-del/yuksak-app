@@ -16,6 +16,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <script src="scan.js"></script>
 <script src="face.js"></script>
+<script src="chat-media.js"></script>
 <script src="install.js" defer></script>
 <script src="./support.js"></script>
 </head>
@@ -1463,7 +1464,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
       <sc-if value="{{ is.chats }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:10px">
+          <button onClick="{{ v3.roomsV.newChat }}" style="height:48px;border-radius:16px;background:#5aa9f2;color:#fff;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px"><i class="ph-bold ph-pencil-simple-line"></i>Yangi suhbat</button>
           <sc-if value="{{ v3.roomsV.loading }}" hint-placeholder-val="{{ false }}"><div style="background:#222c3a;border-radius:18px;padding:16px;font-size:14px;text-align:center">Yuklanmoqda…</div></sc-if>
+          <span style="font-size:13px;font-weight:800;color:#8b9bb0;padding:4px 4px 0;letter-spacing:0.3px">GURUHLAR</span>
           <sc-if value="{{ v3.roomsV.none }}" hint-placeholder-val="{{ false }}"><div style="background:#222c3a;border-radius:18px;padding:16px;font-size:14px">Hali guruh yo'q</div></sc-if>
           <sc-for list="{{ v3.roomsV.list }}" as="r" hint-placeholder-count="3">
             <button onClick="{{ r.open }}" style="background:#222c3a;border-radius:18px;padding:12px;display:flex;gap:12px;align-items:center;color:#fff;text-align:left">
@@ -1475,6 +1478,36 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
               </div>
             </button>
           </sc-for>
+          <sc-if value="{{ v3.roomsV.hasDms }}" hint-placeholder-val="{{ false }}">
+            <span style="font-size:13px;font-weight:800;color:#8b9bb0;padding:8px 4px 0;letter-spacing:0.3px">SHAXSIY SUHBATLAR</span>
+            <sc-for list="{{ v3.roomsV.dms }}" as="r" hint-placeholder-count="2">
+              <button onClick="{{ r.open }}" style="background:#222c3a;border-radius:18px;padding:12px;display:flex;gap:12px;align-items:center;color:#fff;text-align:left">
+                <span style="{{ r.iconStyle }}">{{ r.initials }}</span>
+                <div style="display:flex;flex-direction:column;flex:1;min-width:0;gap:2px">
+                  <div style="display:flex;gap:8px;align-items:center"><span style="font-size:16px;font-weight:800;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.name }}</span><span style="font-size:11px;opacity:0.85">{{ r.time }}</span></div>
+                  <span style="font-size:13px;opacity:0.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.lastLine }}</span>
+                  <span style="font-size:11px;font-weight:700;color:#b9f5cf">{{ r.onlineLabel }}</span>
+                </div>
+              </button>
+            </sc-for>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.contacts }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <input value="{{ v3.contactsV.q }}" onChange="{{ v3.contactsV.onQ }}" placeholder="Ism yoki guruh bo'yicha qidirish" class="lt" style="height:46px;border-radius:14px;border:none;background:#222c3a;color:#fff;font:inherit;font-size:15px;padding:0 16px;outline:none">
+          <sc-if value="{{ v3.contactsV.loading }}" hint-placeholder-val="{{ false }}"><div style="background:#222c3a;border-radius:18px;padding:16px;font-size:14px;text-align:center">Yuklanmoqda…</div></sc-if>
+          <sc-if value="{{ v3.contactsV.empty }}" hint-placeholder-val="{{ false }}"><div style="background:#222c3a;border-radius:18px;padding:16px;font-size:14px;text-align:center">Hech kim topilmadi</div></sc-if>
+          <div style="background:#222c3a;border-radius:18px;padding:2px 12px">
+            <sc-for list="{{ v3.contactsV.list }}" as="c" hint-placeholder-count="5">
+              <button onClick="{{ c.open }}" style="width:100%;background:transparent;color:#fff;display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #2f3b4b;text-align:left">
+                <div style="{{ c.avStyle }}">{{ c.initials }}</div>
+                <div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ c.name }}</span><span style="font-size:12.5px;color:#8b9bb0">{{ c.sub }}</span></div>
+                <i class="ph-bold ph-chat-circle" style="font-size:20px;color:#5aa9f2"></i>
+              </button>
+            </sc-for>
+          </div>
         </div>
       </sc-if>
 
@@ -1482,7 +1515,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         <div style="display:flex;flex-direction:column;gap:8px;min-height:100%">
           <div style="position:sticky;top:-12px;z-index:3;margin:-12px -14px 4px;background:#1b2532;border-bottom:1px solid #263140;display:flex;align-items:center;gap:10px;padding:8px 12px">
             <button onClick="{{ v3.chatV.back }}" aria-label="Orqaga" style="width:44px;height:44px;background:transparent;color:#e6ebf1;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ph-bold ph-arrow-left" style="font-size:23px"></i></button>
-            <span style="{{ v3.chatV.avStyle }}"><i class="{{ v3.chatV.icon }}" style="font-size:20px"></i></span>
+            <span style="{{ v3.chatV.avStyle }}"><i class="{{ v3.chatV.icon }}" style="font-size:20px"></i>{{ v3.chatV.initials }}</span>
             <span style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:16.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ v3.chatV.title }}</span><span style="font-size:13px;color:#8b9bb0">{{ v3.chatV.sub }}</span></span>
             <button onClick="{{ v3.chatV.toggleMembers }}" aria-label="A'zolar" style="width:44px;height:44px;border-radius:50%;background:#222c3a;color:#e6ebf1;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ph-bold ph-users" style="font-size:20px"></i></button>
           </div>
@@ -1491,7 +1524,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
               <sc-for list="{{ v3.chatV.members }}" as="m" hint-placeholder-count="4">
                 <div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #2f3b4b">
                   <div style="position:relative;flex-shrink:0"><div style="{{ m.avStyle }}">{{ m.initials }}</div><span style="{{ m.dotStyle }}"></span></div>
-                  <span style="font-size:14px;font-weight:700;flex:1;min-width:0">{{ m.name }}</span><span style="font-size:12px;color:#8b9bb0">{{ m.status }}</span>
+                  <span style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:14px;font-weight:700">{{ m.name }}</span><span style="font-size:12px;color:#8b9bb0">{{ m.status }}</span></span>
+                  <sc-if value="{{ m.canDM }}" hint-placeholder-val="{{ false }}"><button onClick="{{ m.dm }}" aria-label="Shaxsiy yozish" style="width:38px;height:38px;border-radius:50%;background:#2a3646;color:#5aa9f2;display:flex;align-items:center;justify-content:center"><i class="ph-bold ph-chat-circle" style="font-size:19px"></i></button></sc-if>
                 </div>
               </sc-for>
             </div>
@@ -1501,29 +1535,95 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           <div style="display:flex;flex-direction:column;gap:4px;flex:1;justify-content:flex-end">
             <sc-for list="{{ v3.chatV.msgs }}" as="m" hint-placeholder-count="4">
               <div style="{{ m.rowStyle }}">
-                <sc-if value="{{ m.theirs }}" hint-placeholder-val="{{ true }}"><div style="{{ m.avStyle }}">{{ m.initials }}</div></sc-if>
-                <div style="{{ m.bubbleStyle }}">
-                  <sc-if value="{{ m.showName }}" hint-placeholder-val="{{ false }}"><span style="{{ m.nameColor }}">{{ m.name }}</span></sc-if>
-                  <sc-if value="{{ m.isImg }}" hint-placeholder-val="{{ false }}">
-                    <div onClick="{{ m.openImg }}" role="button" style="margin:2px -5px 2px;border-radius:12px;overflow:hidden;background:#2a3646;position:relative;cursor:pointer;line-height:0;width:240px;max-width:100%">
-                      <img src="{{ m.img }}" alt="Rasm" loading="lazy" style="display:block;width:100%;height:auto;max-height:320px;object-fit:cover">
-                      <sc-if value="{{ m.uploading }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:0;background:rgba(0,0,0,0.35);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;gap:6px"><i class="ph-bold ph-upload-simple"></i>Yuborilmoqda…</span></sc-if>
+                <sc-if value="{{ m.showAv }}" hint-placeholder-val="{{ true }}"><div style="{{ m.avStyle }}">{{ m.initials }}</div></sc-if>
+                <div style="{{ m.colStyle }}">
+                  <div onClick="{{ m.tap }}" style="{{ m.bubbleStyle }}">
+                    <sc-if value="{{ m.showName }}" hint-placeholder-val="{{ false }}"><span style="{{ m.nameColor }}">{{ m.name }}</span></sc-if>
+                    <sc-if value="{{ m.isImg }}" hint-placeholder-val="{{ false }}">
+                      <div onClick="{{ m.openImg }}" role="button" style="margin:2px -5px 2px;border-radius:12px;overflow:hidden;background:#2a3646;position:relative;cursor:pointer;line-height:0;width:240px;max-width:100%;min-height:120px">
+                        <sc-if value="{{ m.img }}" hint-placeholder-val="{{ true }}"><img src="{{ m.img }}" alt="Rasm" style="display:block;width:100%;height:auto;max-height:320px;object-fit:cover"></sc-if>
+                        <sc-if value="{{ m.imgWait }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#8b9bb0;line-height:1.2">Rasm yuklanmoqda…</span></sc-if>
+                        <sc-if value="{{ m.imgErr }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#8b9bb0;line-height:1.2">Rasm topilmadi</span></sc-if>
+                        <sc-if value="{{ m.uploading }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:0;background:rgba(0,0,0,0.35);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;gap:6px;line-height:1.2"><i class="ph-bold ph-upload-simple"></i>Yuborilmoqda…</span></sc-if>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ m.isVoice }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;align-items:center;gap:10px;min-width:210px;padding:2px 0">
+                        <button onClick="{{ m.voice.toggle }}" aria-label="Eshitish" style="width:40px;height:40px;border-radius:50%;background:#5aa9f2;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="{{ m.voice.icon }}" style="font-size:18px"></i></button>
+                        <div style="display:flex;flex-direction:column;gap:4px;flex:1">
+                          <div style="display:flex;align-items:center;gap:2px;height:24px"><sc-for list="{{ m.voice.bars }}" as="b" hint-placeholder-count="10"><span style="{{ b.style }}"></span></sc-for></div>
+                          <span style="font-size:11.5px;color:#9fc3e6">{{ m.voice.label }}</span>
+                        </div>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ m.isVideo }}" hint-placeholder-val="{{ false }}">
+                      <div onClick="{{ m.vTap }}" style="position:relative;width:210px;height:210px;border-radius:50%;overflow:hidden;background:#222e3d;box-shadow:0 0 0 3px rgba(90,169,242,0.35)">
+                        <sc-if value="{{ m.vSrc }}" hint-placeholder-val="{{ true }}"><video src="{{ m.vSrc }}" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block"></video></sc-if>
+                        <sc-if value="{{ m.vWait }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#8b9bb0">Video yuklanmoqda…</span></sc-if>
+                        <span style="position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(0,0,0,0.5);color:#fff;border-radius:10px;padding:3px 8px;font-size:11.5px;display:flex;align-items:center;gap:4px"><i class="{{ m.vIcon }}"></i>{{ m.vDur }}</span>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ m.hasText }}" hint-placeholder-val="{{ true }}"><span>{{ m.text }}</span></sc-if>
+                    <span style="{{ m.timeStyle }}">{{ m.time }}</span>
+                  </div>
+                  <sc-if value="{{ m.menu }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;gap:6px">
+                      <button onClick="{{ m.del }}" style="height:34px;border-radius:11px;padding:0 12px;background:#ff5b5b;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px"><i class="ph-bold ph-trash"></i>O'chirish</button>
+                      <button onClick="{{ m.closeMenu }}" style="height:34px;border-radius:11px;padding:0 12px;background:#2a3646;color:#fff;font-size:13px;font-weight:700">Bekor</button>
                     </div>
                   </sc-if>
-                  <sc-if value="{{ m.hasText }}" hint-placeholder-val="{{ true }}"><span>{{ m.text }}</span></sc-if>
-                  <span style="{{ m.timeStyle }}">{{ m.time }}</span>
                 </div>
               </div>
             </sc-for>
             <div id="chat-end" style="height:1px"></div>
           </div>
+          <sc-if value="{{ v3.chatV.prevIsVideo }}" hint-placeholder-val="{{ false }}">
+            <div style="position:sticky;bottom:70px;align-self:center;z-index:4;width:230px;height:230px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px #5aa9f2,0 10px 30px rgba(0,0,0,0.5);background:#000">
+              <video src="{{ v3.chatV.prevSrc }}" autoplay loop playsinline controls style="width:100%;height:100%;object-fit:cover;display:block"></video>
+            </div>
+          </sc-if>
           <div style="position:sticky;bottom:-24px;margin:0 -14px -24px;display:flex;gap:8px;align-items:flex-end;padding:8px 10px 16px;background:#1b2532;border-top:1px solid #263140">
-            <label aria-label="Rasm yuborish" style="width:44px;height:44px;border-radius:50%;background:transparent;color:#8b9bb0;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer">
-              <input type="file" accept="image/*" onChange="{{ v3.chatV.onImage }}" style="display:none"><i class="ph-bold ph-paperclip" style="font-size:21px"></i>
-            </label>
-            <textarea rows="1" placeholder="Xabar yozing…" value="{{ v3.chatV.text }}" onChange="{{ v3.chatV.onText }}" onKeyDown="{{ v3.chatV.onKey }}" class="lt" style="flex:1;min-width:0;box-sizing:border-box;height:46px;min-height:46px;max-height:120px;border-radius:23px;border:none;padding:12px 16px;font:inherit;font-size:15px;background:#222c3a;color:#f2f5f8;outline:none;resize:none"></textarea>
-            <button onClick="{{ v3.chatV.send }}" style="width:46px;height:46px;border-radius:50%;background:#5aa9f2;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ph-fill ph-paper-plane-right" style="font-size:20px"></i></button>
+            <sc-if value="{{ v3.chatV.prev }}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{ v3.chatV.prevDel }}" aria-label="O'chirish" style="width:46px;height:46px;border-radius:50%;background:transparent;color:#ff6b6b;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ph-bold ph-trash" style="font-size:22px"></i></button>
+              <div style="flex:1;min-width:0;height:46px;border-radius:23px;background:#222c3a;display:flex;align-items:center;gap:10px;padding:0 6px">
+                <sc-if value="{{ v3.chatV.prevIsVoice }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ v3.chatV.prevVoice.toggle }}" aria-label="Eshitib ko'rish" style="width:36px;height:36px;border-radius:50%;background:#5aa9f2;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="{{ v3.chatV.prevVoice.icon }}"></i></button>
+                  <div style="display:flex;align-items:center;gap:2px;flex:1;min-width:0;overflow:hidden"><sc-for list="{{ v3.chatV.prevVoice.bars }}" as="b" hint-placeholder-count="10"><span style="{{ b.style }}"></span></sc-for></div>
+                  <span style="font-size:13px;font-weight:700;padding-right:8px">{{ v3.chatV.prevVoice.label }}</span>
+                </sc-if>
+                <sc-if value="{{ v3.chatV.prevIsVideo }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;font-weight:700;padding-left:10px">🎥 Video xabar · {{ v3.chatV.prevDur }}</span></sc-if>
+              </div>
+              <button onClick="{{ v3.chatV.prevSend }}" aria-label="Yuborish" style="width:46px;height:46px;border-radius:50%;background:#5aa9f2;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ph-fill ph-paper-plane-right" style="font-size:20px"></i></button>
+            </sc-if>
+            <sc-if value="{{ v3.chatV.noPrev }}" hint-placeholder-val="{{ true }}">
+              <div style="flex:1;min-width:0;display:flex;gap:8px;align-items:flex-end">
+                <sc-if value="{{ v3.chatV.notRecording }}" hint-placeholder-val="{{ true }}">
+                  <label aria-label="Rasm yuborish" style="width:44px;height:44px;border-radius:50%;background:transparent;color:#8b9bb0;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer">
+                    <input type="file" accept="image/*" onChange="{{ v3.chatV.onImage }}" style="display:none"><i class="ph-bold ph-paperclip" style="font-size:21px"></i>
+                  </label>
+                  <textarea rows="1" placeholder="Xabar yozing…" value="{{ v3.chatV.text }}" onChange="{{ v3.chatV.onText }}" onKeyDown="{{ v3.chatV.onKey }}" class="lt" style="flex:1;min-width:0;box-sizing:border-box;height:46px;min-height:46px;max-height:120px;border-radius:23px;border:none;padding:12px 16px;font:inherit;font-size:15px;background:#222c3a;color:#f2f5f8;outline:none;resize:none"></textarea>
+                </sc-if>
+                <sc-if value="{{ v3.chatV.recording }}" hint-placeholder-val="{{ false }}">
+                  <div style="flex:1;min-width:0;height:46px;display:flex;align-items:center;gap:10px;padding:0 14px;color:#fff;font-size:15px;font-weight:700">
+                    <span style="width:10px;height:10px;border-radius:50%;background:#ff5b5b"></span><span>{{ v3.chatV.recLabel }}</span><span style="font-size:13px;font-weight:600;color:#8b9bb0">{{ v3.chatV.recHint }}</span>
+                  </div>
+                </sc-if>
+              </div>
+              <sc-if value="{{ v3.chatV.hasText }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ v3.chatV.send }}" aria-label="Yuborish" style="width:46px;height:46px;border-radius:50%;background:#5aa9f2;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ph-fill ph-paper-plane-right" style="font-size:20px"></i></button>
+              </sc-if>
+              <sc-if value="{{ v3.chatV.noText }}" hint-placeholder-val="{{ true }}">
+                <button onPointerDown="{{ v3.chatV.recDown }}" onPointerUp="{{ v3.chatV.recUp }}" onPointerCancel="{{ v3.chatV.recUp }}" onContextMenu="{{ v3.chatV.noMenu }}" aria-label="Ovozli yoki video xabar" style="{{ v3.chatV.recBtnStyle }}"><i class="{{ v3.chatV.recIcon }}" style="font-size:22px;pointer-events:none"></i></button>
+              </sc-if>
+            </sc-if>
           </div>
+          <sc-if value="{{ v3.chatV.imgViewOpen }}" hint-placeholder-val="{{ false }}">
+            <div onClick="{{ v3.chatV.closeImg }}" style="position:fixed;inset:0;z-index:9990;background:rgba(0,0,0,0.92);display:flex;align-items:center;justify-content:center">
+              <sc-if value="{{ v3.chatV.imgView }}" hint-placeholder-val="{{ true }}"><img src="{{ v3.chatV.imgView }}" alt="Rasm" style="max-width:100%;max-height:100%;object-fit:contain"></sc-if>
+              <sc-if value="{{ v3.chatV.imgViewLoading }}" hint-placeholder-val="{{ false }}"><span style="color:#fff;font-size:14px">Yuklanmoqda…</span></sc-if>
+              <button onClick="{{ v3.chatV.closeImg }}" aria-label="Yopish" style="position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,0.15);color:#fff;display:flex;align-items:center;justify-content:center"><i class="ph-bold ph-x" style="font-size:22px"></i></button>
+            </div>
+          </sc-if>
         </div>
       </sc-if>
 
@@ -1924,7 +2024,7 @@ const monCapOf = iso => capF(MON_L[(+String(iso || TODAY).slice(5, 7) || 1) - 1]
 const _mon = new Date(_now); _mon.setDate(_now.getDate() - ((_now.getDay() + 6) % 7));
 // ILOVA VERSIYASI — har yangilanishda shu raqam va version.json dagi "v" birga oshiriladi.
 // Telefondagi ilova version.json da kattaroq raqam ko'rsa — «Yangilash» tugmasi chiqadi.
-const APP_VER = 21;
+const APP_VER = 22;
 const DAYS = ["Du", "Se", "Ch", "Pa", "Ju", "Sh"].map((short, i) => { const d = new Date(_mon); d.setDate(_mon.getDate() + i); return { short, num: d.getDate(), date: _iso(d), mon: MON_L[d.getMonth()] }; });
 const dayLabel = iso => { const d = DAYS.find(y => y.date === iso); if (d) return `${d.num}-${d.mon}`; if (!iso || !/^\d{4}-/.test(iso)) return iso || ""; return `${+iso.slice(8, 10)}-${MON_L[+iso.slice(5, 7) - 1]}`; };
 const WD_FULL = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
@@ -2009,6 +2109,7 @@ const BG = {
   shopAdmin: "#17202c",
   s_shop: "#17202c",
   chats: "#17202c",
+  contacts: "#17202c",
   chat: "#17202c",
   s_prof: "#17202c"
 };
@@ -2435,45 +2536,162 @@ class Component extends DCLogic {
       if (s.role === "student" && !s.chatRoom) { const me = s.students.find(x => x.id === s.meId); if (me) { this.setState({ chatRoom: me.g, chat: { msgs: [], members: [], loaded: false } }); } return; }
       if (s.chatRoom && this._chatRoom !== s.chatRoom) { this._chatRoom = s.chatRoom; this._chatLast = 0; clearInterval(this._chatI); this.pollChat(); this._chatI = setInterval(() => this.pollChat(), 3000); }
     } else if (this._chatI) { clearInterval(this._chatI); this._chatI = null; this._chatRoom = null; }
-    if (s.screen === "chats" && !s.rooms && !this._roomsBusy) { this._roomsBusy = true; this.call("rooms").then(r => { this._roomsBusy = false; this.setState({ rooms: r.ok ? r.rooms : [] }); }); }
+    if (s.screen !== "chat" && (this._rec || s.recPrev)) { if (this._rec) this._rec.cancel(); this._rec = null; this.setState({ rec: null, recPrev: null }); }
+    if (s.screen !== "chat" && this._au && !this._au.paused) this._au.pause();
+    if (s.screen === "contacts" && !s.contacts && !this._ctBusy) { this._ctBusy = true; this.call("contacts").then(r => { this._ctBusy = false; this.setState({ contacts: r.ok ? r.list : [], chatMe: r.me || s.chatMe }); }); }
+    if (s.screen === "chats" && !s.rooms && !this._roomsBusy) { this._roomsBusy = true; this.call("rooms").then(r => { this._roomsBusy = false; this.setState({ rooms: r.ok ? r.rooms : [], chatMe: r.me || s.chatMe }); }); }
   }
-  async pollChat(text) {
-    const room = this._chatRoom; if (!room || (this._chatBusy && !text)) return;
+  async pollChat(text, extra = {}) {
+    const room = this._chatRoom; if (!room || (this._chatBusy && !text && !extra.del)) return;
     this._chatBusy = true;
-    const r = await this.call("chat", { room, after: this._chatLast || 0, text: text || "" });
+    const r = await this.call("chat", { room, after: this._chatLast || 0, text: text || "", ...extra });
     this._chatBusy = false;
-    if (!r.ok || room !== this._chatRoom) { if (r && r.message && text) this.flash(r.message); return; }
-    const cur = (this.state.chat && this.state.chat.loaded) ? this.state.chat.msgs.filter(m => !m.pending) : [];
+    if (!r.ok || room !== this._chatRoom) { if (r && r.message && (text || extra.del)) this.flash(r.message); return; }
+    const dels = new Set(r.dels || []);
+    const cur = (this.state.chat && this.state.chat.loaded) ? this.state.chat.msgs.filter(m => !m.pending && !dels.has(m.id)) : [];
     const ids = {}; cur.forEach(m => ids[m.id] = 1);
-    const add = r.msgs.filter(m => !ids[m.id]);
+    const add = r.msgs.filter(m => !ids[m.id] && !dels.has(m.id));
     const keepPending = text ? [] : ((this.state.chat && this.state.chat.msgs) || []).filter(m => m.pending);
     this._chatLast = r.last;
-    this.setState({ chat: { msgs: [...cur, ...add, ...keepPending], members: r.members, me: r.me, loaded: true } });
+    const old = (this.state.chat && this.state.chat.members) || [];
+    const members = r.members || old.map(m => ({ ...m, online: (r.online || []).includes(m.key), lastSeen: (r.online || []).includes(m.key) ? Date.now() : m.lastSeen }));
+    const msgs = [...cur, ...add, ...keepPending];
+    this.setState({ chat: { msgs, members, me: r.me, loaded: true } });
+    this.needMedia(msgs);
     if (add.length || text) setTimeout(() => { const el = document.getElementById("chat-end"); if (el) el.scrollIntoView({ block: "end" }); }, 50);
+  }
+  // ---- Chat media: rasm/ovoz/video fayllari skript orqali yuklanadi va xotirada saqlanadi
+  needMedia(msgs) {
+    this._mq = this._mq || []; this._mSeen = this._mSeen || {};
+    const have = this.state.media || {};
+    msgs.forEach(m => { const x = /^\[(rasm2|ovoz|video)\] ([\w-]+)/.exec(m.text || ""); if (x && !have[x[2]] && !this._mSeen[x[2]]) { this._mSeen[x[2]] = 1; this._mq.push(x[2]); } });
+    this.pumpMedia();
+  }
+  async pumpMedia() {
+    if (this._mBusy) return; this._mBusy = true;
+    while (this._mq && this._mq.length) {
+      const id = this._mq.pop();
+      const url = await this.fetchMedia(id);
+      this.setState(st => ({ media: { ...(st.media || {}), [id]: url || "err" } }));
+    }
+    this._mBusy = false;
+  }
+  async fetchMedia(id) {
+    const r = await this.call("media", { id });
+    if (!r.ok || !r.data) return null;
+    const bin = atob(r.data), u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    return URL.createObjectURL(new Blob([u8], { type: r.mime || "application/octet-stream" }));
+  }
+  async openFullImg(id) {
+    const have = (this.state.media || {})["full:" + id];
+    if (have) { this.setState({ imgView: have }); return; }
+    this.setState({ imgView: (this.state.media || {})[this._thumbOf && this._thumbOf[id]] || "loading" });
+    const url = await this.fetchMedia(id);
+    if (url) this.setState(st => ({ media: { ...(st.media || {}), ["full:" + id]: url }, imgView: st.imgView ? url : null }));
+    else { this.setState({ imgView: null }); this.flash("Rasm ochilmadi"); }
+  }
+  delMsg(id) {
+    this.setState(st => ({ msgMenu: null, chat: { ...st.chat, msgs: st.chat.msgs.filter(m => m.id !== id) } }));
+    this.pollChat("", { del: id });
+  }
+  // ---- Ovozli va video xabar (Telegram'dagidek: bir bosish — rejim, bosib turish — yozish)
+  recDown(e) {
+    if (e.button > 0) return;
+    e.preventDefault();
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch (er) {}
+    this._down = true; clearTimeout(this._holdT);
+    this._holdT = setTimeout(() => { this._holdT = null; this.recStart(); }, 230);
+  }
+  recUp() {
+    this._down = false;
+    if (this._holdT) {
+      clearTimeout(this._holdT); this._holdT = null;
+      const m = this.state.recMode === "video" ? "audio" : "video";
+      this.setState({ recMode: m }); this.flash(m === "video" ? "Video xabar: tugmani bosib turing" : "Ovozli xabar: tugmani bosib turing");
+      return;
+    }
+    this.recStop();
+  }
+  async recStart() {
+    const kind = this.state.recMode === "video" ? "video" : "audio";
+    if (!window.YTRec || !window.YTRec.supported) { this.flash("Bu qurilmada yozib olish ishlamaydi"); return; }
+    if (this._au && !this._au.paused) this._au.pause();
+    this.setState({ rec: { kind, sec: 0 } });
+    let ctl;
+    try { ctl = await window.YTRec.start(kind, { onTick: sec => { if (this._rec === ctl) this.setState({ rec: { kind, sec } }); } }); }
+    catch (er) { this.setState({ rec: null }); this.flash(er.message); return; }
+    if (!this._down) { ctl.cancel(); this.setState({ rec: null }); this.flash("Endi tugmani bosib turib yozing"); return; }
+    this._rec = ctl;
+    try { navigator.vibrate && navigator.vibrate(30); } catch (er) {}
+  }
+  async recStop() {
+    const ctl = this._rec; this._rec = null;
+    if (!ctl) return;
+    const r = await ctl.stop();
+    this.setState({ rec: null });
+    if (!r || r.blob.size < 800) { this.flash("Juda qisqa. Tugmani bosib turib yozing"); return; }
+    this.setState({ recPrev: { ...r, url: URL.createObjectURL(r.blob) } });
+  }
+  recDiscard() { const p = this.state.recPrev; if (p) URL.revokeObjectURL(p.url); if (this._auId === "prev" && this._au) this._au.pause(); this.setState({ recPrev: null }); }
+  recSend() { const p = this.state.recPrev; if (!p) return; if (this._auId === "prev" && this._au) this._au.pause(); this.setState({ recPrev: null }); this.sendMedia(p); }
+  async sendMedia(p) {
+    const tag = p.kind === "video" ? "video" : "ovoz";
+    const pid = "p" + Date.now();
+    const ch = this.state.chat || { msgs: [], members: [] };
+    this.setState({ chat: { ...ch, msgs: [...ch.msgs, { id: pid, who: ch.me, name: "", text: `[${tag}] local ${p.dur}`, localUrl: p.url, at: Date.now(), pending: true }] } });
+    setTimeout(() => { const el = document.getElementById("chat-end"); if (el) el.scrollIntoView({ block: "end" }); }, 50);
+    let r;
+    try { const data = await window.YTRec.toDataUrl(p.blob, p.mime); r = await this.call("upload", { name: `${tag}-${Date.now()}.${p.mime.split("/")[1]}`, data }); }
+    catch (er) { r = { ok: false, message: er.message }; }
+    if (!r.ok || !r.id) {
+      this.flash((p.kind === "video" ? "Video" : "Ovozli xabar") + " yuborilmadi: " + (r.message || "server javob bermadi"));
+      this.setState(st => ({ chat: { ...st.chat, msgs: st.chat.msgs.filter(m => m.id !== pid) } }));
+      return;
+    }
+    this.setState(st => ({ media: { ...(st.media || {}), [r.id]: p.url } }));
+    this.pollChat(`[${tag}] ${r.id} ${p.dur}`);
+  }
+  playVoice(id, url) {
+    if (!url || url === "err") return;
+    if (!this._au) {
+      this._au = new Audio();
+      this._au.ontimeupdate = () => this.setState({ auT: this._au.currentTime });
+      this._au.onended = () => this.setState({ auPlay: false, auT: 0 });
+      this._au.onpause = () => this.setState({ auPlay: false });
+      this._au.onplay = () => this.setState({ auPlay: true });
+    }
+    if (this._auId === id) { if (this._au.paused) this._au.play().catch(() => this.flash("Ovozni ijro etib bo'lmadi")); else this._au.pause(); return; }
+    this._au.pause(); this._au.src = url; this._auId = id;
+    this.setState({ auId: id, auT: 0 });
+    this._au.play().catch(() => this.flash("Ovozni ijro etib bo'lmadi"));
   }
   async sendChatImage(f) {
     if (!f) return;
     // APK va Telegram'da galereya rasmi ko'pincha turi va kengaytmasiz keladi ("image:12345", octet-stream).
     // Shuning uchun turiga qaramaymiz — rasm sifatida ochib ko'ramiz, ochilsa yuboramiz.
-    if (f.size > 15 * 1024 * 1024) { this.flash("Rasm 15 MB dan katta bo'lmasin"); return; }
+    if (f.size > 25 * 1024 * 1024) { this.flash("Rasm 25 MB dan katta bo'lmasin"); return; }
     const caption = (this.state.chatText || "").trim();
-    let data;
-    try { data = await window.YTImg.resize(f, 1280, 0.8); }
+    let full, thumb;
+    try { full = await window.YTImg.resize(f, 1280, 0.8); thumb = await window.YTImg.resize(f, 480, 0.72); }
     catch (er) { this.flash(/hei[cf]/i.test((f.type || "") + (f.name || "")) ? "Bu rasm HEIC formatida — telefon uni ocholmadi. Rasmni skrinshot qilib yuboring" : `Bu faylni rasm sifatida ochib bo'lmadi (${f.type || "turi yo'q"}). Boshqa rasm tanlang`); return; }
-    if (!data || data.length < 200) { this.flash("Rasm bo'sh chiqdi. Boshqa rasm tanlang"); return; }
-    data = "data:image/jpeg;base64," + data.slice(data.indexOf(",") + 1);   // har doim JPG bo'lib ketadi
+    if (!full || full.length < 200) { this.flash("Rasm bo'sh chiqdi. Boshqa rasm tanlang"); return; }
+    const jpg = d => "data:image/jpeg;base64," + d.slice(d.indexOf(",") + 1);   // har doim JPG bo'lib ketadi
+    full = jpg(full); thumb = jpg(thumb);
     const pid = "p" + Date.now();
     const ch = this.state.chat || { msgs: [], members: [] };
-    this.setState({ chatText: "", chat: { ...ch, msgs: [...ch.msgs, { id: pid, who: ch.me, name: "", text: caption, local: data, at: Date.now(), pending: true }] } });
+    this.setState({ chatText: "", chat: { ...ch, msgs: [...ch.msgs, { id: pid, who: ch.me, name: "", text: "[rasm2] local local" + (caption ? "\n" + caption : ""), localUrl: thumb, at: Date.now(), pending: true }] } });
     setTimeout(() => { const el = document.getElementById("chat-end"); if (el) el.scrollIntoView({ block: "end" }); }, 50);
-    const r = await this.call("upload", { name: "chat-" + Date.now() + ".jpg", data });
-    if (!r.ok || !r.url) {
-      this.flash("Rasm yuklanmadi: " + (r.message || "server javob bermadi"));
+    const stamp = Date.now();
+    const [rt, rf] = await Promise.all([this.call("upload", { name: `chat-${stamp}-kichik.jpg`, data: thumb }), this.call("upload", { name: `chat-${stamp}.jpg`, data: full })]);
+    if (!rt.ok || !rf.ok || !rt.id || !rf.id) {
+      this.flash("Rasm yuklanmadi: " + ((!rt.ok ? rt : rf).message || "server javob bermadi"));
       this.setState(st => ({ chat: { ...st.chat, msgs: st.chat.msgs.filter(m => m.id !== pid) }, chatText: caption }));
       return;
     }
-    // Rasm xabar matni ichida yuboriladi: "[rasm] <kichik rasm> <to'liq rasm>" + izoh
-    this.pollChat(`[rasm] ${r.thumb || r.url} ${r.url}${caption ? "\n" + caption : ""}`);
+    // Rasm xabar matni ichida yuboriladi: "[rasm2] <kichik rasm id> <to'liq rasm id>" + izoh
+    this.setState(st => ({ media: { ...(st.media || {}), [rt.id]: thumb, ["full:" + rf.id]: full } }));
+    this.pollChat(`[rasm2] ${rt.id} ${rf.id}${caption ? "\n" + caption : ""}`);
   }
   sendChat() {
     const text = (this.state.chatText || "").trim(); if (!text) return;
@@ -3151,7 +3369,7 @@ class Component extends DCLogic {
         ["ph-fill ph-check-square", TASKS.filter(t => { const h = s.hw.find(x => x.sid === ME.id && x.task === t.title); return !h || h.status === "rejected"; }).length + " ta yangi", "Vazifalar", "#9b7bf0", () => this.tab("s_hw")],
         ["ph-fill ph-trophy", myRank + "-o'rin", "Guruh reytingi", "#f2a321", () => this.tab("s_rank")],
         ["ph-fill ph-calendar-check", MR ? MR.attPct + "%" : "—", "Davomat", "#2fb25a", () => this.flash(MR ? `Davomat: ${MR.attended}/${MR.lessonsTotal} dars` : "Hali davomat yo'q")],
-        ["ph-fill ph-chats-circle", "Chat", "Guruh chati", "#2f86ea", () => this.tab("chat")]
+        ["ph-fill ph-chats-circle", "Chat", "Guruh chati", "#2f86ea", () => this.push("chat", { chatRoom: ME.g, chat: { msgs: [], members: [], loaded: false } })]
       ].map(([icon, big, label, c, go]) => ({ icon, big, label, go, ic: `width:40px;height:40px;border-radius:12px;background:${c};display:flex;align-items:center;justify-content:center` })),
       podium: [1, 0, 2].filter(i => mPeers[i]).map(i => { const p = mPeers[i], top = i === 0, mine = p.id === ME.id;
         return { rank: i + 1, crown: top, initials: ini(p.name), short: mine ? "Siz" : p.name.split(" ")[0], coins: p.coins || 0,
@@ -3205,7 +3423,7 @@ class Component extends DCLogic {
     };
 
     const scr = s.screen;
-    const sub = ["group", "student", "attendance", "add", "coinGroup", "groupNew", "payment", "report", "bot", "profileEdit", "dash", "teachers", "shopAdmin", "chats", "sms"].includes(scr) || (scr === "chat" && s.role !== "student");
+    const sub = ["group", "student", "attendance", "add", "coinGroup", "groupNew", "payment", "report", "bot", "profileEdit", "dash", "teachers", "shopAdmin", "sms", "chat", "contacts"].includes(scr) || (scr === "chats" && s.role !== "student");
     const heads = {
       home: ["USTOZIM APP", s.isDir ? "Direktor" : "Ustoz paneli"], groups: ["Guruhlarim", `${GROUPS.length} ta guruh · ${s.students.length} o'quvchi`],
       group: [G.name, `${daysLabel(G)} · ${G.time}`], student: ["O'quvchi", gById(X.g).name],
@@ -3219,7 +3437,7 @@ class Component extends DCLogic {
     };
     const roleHome = { teacher: "home", parent: "p_home", student: "s_home" }[s.role];
     const isRoot = scr === roleHome || scr === "login";
-    const tabDefs = s.role === "student" ? [["s_home", "Bosh", "ph-house"], ["s_hw", "Vazifalar", "ph-check-square"], ["s_rank", "Reyting", "ph-trophy"], ["s_shop", "Do'kon", "ph-gift"], ["chat", "Chat", "ph-chats-circle"], ["s_prof", "Profil", "ph-user-circle"]]
+    const tabDefs = s.role === "student" ? [["s_home", "Bosh", "ph-house"], ["s_hw", "Vazifalar", "ph-check-square"], ["s_rank", "Reyting", "ph-trophy"], ["s_shop", "Do'kon", "ph-gift"], ["chats", "Chat", "ph-chats-circle"], ["s_prof", "Profil", "ph-user-circle"]]
       : s.role === "parent" ? [["p_home", "Farzandim", "ph-house"], ["p_pay", "To'lov", "ph-wallet"], ["p_msgs", "Xabarlar", "ph-bell"]] : [["home", "Bosh", "ph-house"], ["groups", "Guruhlar", "ph-users-three"], ["schedule", "Jadval", "ph-calendar-dots"], ["homework", "Vazifalar", "ph-check-square"], ["coins", "Coin", "ph-coins"], ["profile", "Profil", "ph-user-circle"]];
     // ===================== V2: direktor, ustozlar, do'kon, QR davomat =====================
     const E = React.createElement;
@@ -3607,36 +3825,98 @@ class Component extends DCLogic {
     const mem = {}; (CH.members || []).forEach(m => mem[m.key] = m);
     const hm = ms => { const d = new Date(ms); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
     const ago = ms => { if (!ms) return "uzoq vaqt oldin"; const m = Math.round((Date.now() - ms) / 60000); return m < 60 ? `${m} daqiqa oldin` : m < 1440 ? `${Math.round(m / 60)} soat oldin` : `${Math.round(m / 1440)} kun oldin`; };
-    const roomG = gById(s.chatRoom);
+    const isDM = String(s.chatRoom || "").startsWith("dm:");
+    const roomG = isDM ? {} : gById(s.chatRoom);
+    const myKey = CH.me || s.chatMe || "";
+    const dmOther = isDM ? (CH.members || []).find(m => m.key !== myKey) : null;
+    const dmWatch = isDM && !(CH.members || []).some(m => m.key === myKey) && (CH.members || []).length === 2;
     const onlineN = (CH.members || []).filter(m => m.online).length;
+    const canDelAll = s.role !== "student";
+    const dmRoom = k => "dm:" + [myKey, k].sort().join(":");
+    const openDM = (k, name) => { if (!myKey || k === myKey) return; this.push("chat", { chatRoom: dmRoom(k), chatMembers: false, chat: { msgs: [], members: [], loaded: false } }); };
+    const mmss = n => `${Math.floor(n / 60)}:${String(Math.floor(n % 60)).padStart(2, "0")}`;
+    const MED = s.media || {};
+    const voiceVm = (id, url, dur) => {
+      const on = s.auId === id, pct = on && dur ? Math.min(100, (s.auT || 0) / dur * 100) : 0;
+      return { icon: on && s.auPlay ? "ph-fill ph-pause" : "ph-fill ph-play", toggle: () => this.playVoice(id, url), loading: !url,
+        label: on && (s.auT || s.auPlay) ? mmss(s.auT || 0) : mmss(dur), barStyle: `height:100%;border-radius:2px;background:#7cc4ff;width:${pct}%`,
+        bars: Array.from({ length: 26 }, (_, i) => ({ style: `width:3px;border-radius:2px;height:${6 + Math.round(Math.abs(Math.sin((i + 1) * 1.7 + String(id).length)) * 16)}px;background:${i / 26 * 100 < pct ? "#7cc4ff" : "rgba(255,255,255,0.35)"}` })) };
+    };
     let prevWho = null;
     const chatV = {
-      back: () => s.role === "student" ? this.tab("s_home") : this.back(), icon: "ph-fill ph-users-three", avStyle: iw(roomG.c || "#5aa9f2,#3f7fd0", 40, 20).replace("box-shadow:0 6px 14px rgba(0,0,0,0.15)", "color:#fff"),
-      title: roomG.name, sub: `${onlineN} online · ${(CH.members || []).length} a'zo`,
+      back: () => s.stack.length ? this.back() : this.tab(s.role === "student" ? "chats" : "home"), icon: isDM ? "" : "ph-fill ph-users-three",
+      isDM, initials: dmOther ? ini(dmOther.name.replace(" (direktor)", "")) : "",
+      avStyle: isDM ? av(dmOther ? dmOther.name.length : 1, 40) + (dmOther ? photoBg(dmOther.photo) : "") : iw(roomG.c || "#5aa9f2,#3f7fd0", 40, 20).replace("box-shadow:0 6px 14px rgba(0,0,0,0.15)", "color:#fff"),
+      title: isDM ? (dmWatch ? (CH.members || []).map(m => m.name.replace(" (direktor)", "").split(" ")[0]).join(" ↔ ") : dmOther ? dmOther.name : "Suhbat") : roomG.name,
+      sub: isDM ? (dmWatch ? "Shaxsiy suhbat · siz kuzatuvchisiz" : dmOther ? (dmOther.online ? "online" : "oxirgi marta " + ago(dmOther.lastSeen)) : "") : `${onlineN} online · ${(CH.members || []).length} a'zo`,
       loading: !CH.loaded, empty: CH.loaded && !CH.msgs.length,
       members: (CH.members || []).slice().sort((a, b) => (b.online - a.online)).map(m => ({ ...m, first: m.name.split(" ")[0], initials: ini(m.name.replace(" (direktor)", "")),
         avStyle: av(m.name.length, 40) + photoBg(m.photo), dotStyle: `position:absolute;right:0;bottom:0;width:12px;height:12px;border-radius:50%;border:2px solid #222c3a;background:${m.online ? "#3ed17a" : "#9aa3ad"}`,
-        status: m.online ? "online" : ago(m.lastSeen) })),
-      msgs: (CH.msgs || []).map(m => { const mine = m.who === CH.me; const showName = !mine && prevWho !== m.who; prevWho = m.who; const who = mem[m.who] || { name: m.name };
+        status: m.key === myKey ? "siz" : m.online ? "online" : ago(m.lastSeen), canDM: m.key !== myKey && !!myKey, dm: () => openDM(m.key, m.name) })),
+      msgs: (CH.msgs || []).map(m => { const mine = m.who === myKey; const showName = !mine && prevWho !== m.who && !(isDM && !dmWatch); prevWho = m.who; const who = mem[m.who] || { name: m.name };
         const im = /^\[rasm\] (\S+)(?: (\S+))?(?:\n([\s\S]*))?$/.exec(m.text || "");
-        const isImg = !!(im || m.local), body = im ? (im[3] || "") : (m.text || ""), full = im ? (im[2] || im[1]) : "";
+        const im2 = /^\[rasm2\] ([\w-]+) ([\w-]+)(?:\n([\s\S]*))?$/.exec(m.text || "");
+        const vo = /^\[ovoz\] ([\w-]+) (\d+)$/.exec(m.text || "");
+        const vi = /^\[video\] ([\w-]+) (\d+)$/.exec(m.text || "");
+        const isImg = !!(im || im2), isVoice = !!vo, isVideo = !!vi;
+        const body = im ? (im[3] || "") : im2 ? (im2[3] || "") : (vo || vi) ? "" : (m.text || "");
+        const imgSrc = m.localUrl && im2 ? m.localUrl : im2 ? MED[im2[1]] : im ? im[1] : "";
+        if (im2 && !this._thumbOf) this._thumbOf = {};
+        if (im2) this._thumbOf[im2[2]] = im2[1];
+        const vSrc = vi ? (m.localUrl || MED[vi[1]]) : "";
+        const canDel = !m.pending && (mine || canDelAll);
+        const open = s.msgMenu === m.id;
         return { ...m, mine, theirs: !mine, showName, time: m.pending ? "…" : hm(m.at),
-          isImg, img: m.local || (im ? im[1] : ""), uploading: !!m.local, text: body, hasText: !!body,
-          openImg: () => { if (full) openUrl(full); }, nameColor: `font-size:12px;font-weight:800;color:${["#e8337f", "#1f7fea", "#1fa85a", "#7b4fe0", "#d9480f"][m.who.length % 5]}`,
+          isImg, img: imgSrc && imgSrc !== "err" ? imgSrc : "", imgWait: isImg && !imgSrc, imgErr: imgSrc === "err", uploading: !!m.pending && isImg, text: body, hasText: !!body,
+          openImg: e => { if (e) e.stopPropagation(); if (im2 && !m.pending) this.openFullImg(im2[2]); else if (im) openUrl(im[2] || im[1]); },
+          isVoice, voice: vo ? voiceVm(m.pending ? "loc" + m.id : vo[1], m.localUrl || (MED[vo[1]] !== "err" ? MED[vo[1]] : ""), +vo[2]) : {},
+          isVideo, vSrc: vSrc && vSrc !== "err" ? vSrc : "", vWait: isVideo && !vSrc, vDur: vi ? mmss(+vi[2]) : "",
+          vTap: e => { e.stopPropagation(); const v = e.currentTarget.querySelector("video") || e.currentTarget; if (!v || v.tagName !== "VIDEO") return; if (v.muted) { v.muted = false; v.currentTime = 0; v.play().catch(() => {}); } else { v.muted = true; } this.setState({ vSound: v.muted ? null : m.id }); },
+          vIcon: s.vSound === m.id ? "ph-fill ph-speaker-high" : "ph-fill ph-speaker-slash",
+          tap: () => { if (canDel) this.setState({ msgMenu: open ? null : m.id }); },
+          menu: open, del: e => { e.stopPropagation(); this.delMsg(m.id); }, closeMenu: e => { e.stopPropagation(); this.setState({ msgMenu: null }); },
+          nameColor: `font-size:12px;font-weight:800;color:${["#e8337f", "#1f7fea", "#1fa85a", "#7b4fe0", "#d9480f"][m.who.length % 5]}`,
           timeStyle: `align-self:flex-end;font-size:10.5px;color:${mine ? "#9fc3e6" : "#7d8ea3"}`, rowStyle: `display:flex;gap:6px;align-items:flex-end;${mine ? "justify-content:flex-end" : ""}`,
-          avStyle: av(m.name.length, 30) + photoBg(who.photo) + (showName ? "" : ";visibility:hidden"), initials: ini(m.name || "?"),
-          bubbleStyle: `max-width:78%;padding:8px 11px 6px;border-radius:${mine ? "16px 16px 4px 16px" : "16px 16px 16px 4px"};background:${mine ? "#2b5278" : "#222e3d"};color:#f2f5f8;display:flex;flex-direction:column;gap:2px;white-space:pre-wrap;word-break:break-word;font-size:15px;line-height:1.35` }; }),
+          colStyle: `display:flex;flex-direction:column;gap:4px;max-width:78%;align-items:${mine ? "flex-end" : "flex-start"}`,
+          avStyle: av(m.name.length, 30) + photoBg(who.photo) + (showName ? "" : ";visibility:hidden"), initials: ini(m.name || "?"), showAv: !mine && !(isDM && !dmWatch),
+          bubbleStyle: isVideo ? "display:flex;flex-direction:column;gap:2px;align-items:center;cursor:pointer" : `padding:8px 11px 6px;border-radius:${mine ? "16px 16px 4px 16px" : "16px 16px 16px 4px"};background:${mine ? "#2b5278" : "#222e3d"};color:#f2f5f8;display:flex;flex-direction:column;gap:2px;white-space:pre-wrap;word-break:break-word;font-size:15px;line-height:1.35;cursor:${canDel ? "pointer" : "default"};${open ? "box-shadow:0 0 0 2px #5aa9f2" : ""}` }; }),
       text: s.chatText || "", onText: e => this.setState({ chatText: e.target.value }),
       onKey: e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); this.sendChat(); } },
       onImage: e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; this.sendChatImage(f); },
-      send: () => this.sendChat(), showMembers: !!s.chatMembers, toggleMembers: () => this.setState({ chatMembers: !s.chatMembers })
+      send: () => this.sendChat(), showMembers: !!s.chatMembers, toggleMembers: () => this.setState({ chatMembers: !s.chatMembers }),
+      // Yozish tugmasi
+      hasText: !!(s.chatText || "").trim(), noText: !(s.chatText || "").trim(),
+      recIcon: s.recMode === "video" ? "ph-bold ph-video-camera" : "ph-bold ph-microphone",
+      recDown: e => this.recDown(e), recUp: e => this.recUp(e), noMenu: e => e.preventDefault(),
+      recBtnStyle: `width:46px;height:46px;border-radius:50%;background:${s.rec ? "#ff5b5b" : "#5aa9f2"};color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transform:scale(${s.rec ? 1.25 : 1});transition:transform .15s`,
+      recording: !!s.rec, notRecording: !s.rec, recLabel: s.rec ? mmss(s.rec.sec || 0) : "", recHint: s.rec && s.rec.kind === "video" ? "Video yozilmoqda…" : "Ovoz yozilmoqda…",
+      prev: !!s.recPrev, noPrev: !s.recPrev,
+      prevIsVoice: !!(s.recPrev && s.recPrev.kind === "audio"), prevIsVideo: !!(s.recPrev && s.recPrev.kind === "video"),
+      prevVoice: s.recPrev && s.recPrev.kind === "audio" ? voiceVm("prev", s.recPrev.url, s.recPrev.dur) : {},
+      prevSrc: s.recPrev ? s.recPrev.url : "", prevDur: s.recPrev ? mmss(s.recPrev.dur) : "",
+      prevSend: () => this.recSend(), prevDel: () => this.recDiscard(),
+      // Rasmni to'liq ko'rish
+      imgView: s.imgView && s.imgView !== "loading" ? s.imgView : "", imgViewOpen: !!s.imgView, imgViewLoading: s.imgView === "loading", closeImg: () => this.setState({ imgView: null })
     };
-    const roomsV = { loading: !s.rooms, list: (s.rooms || []).map(r => ({ ...r, iconStyle: iw(r.c || "#4fb0ff,#1f7fea", 48, 15), lastLine: r.last ? `${r.last.name.split(" ")[0]}: ${/^\[rasm\] /.test(r.last.text || "") ? "📷 Rasm" : r.last.text}` : "Hali xabar yo'q", time: r.last ? hm(r.last.at) : "", onlineLabel: `${r.online}/${r.total} online`,
-      open: () => this.push("chat", { chatRoom: r.id, chat: { msgs: [], members: [], loaded: false } }) })), none: s.rooms && !s.rooms.length };
+    const roomRow = r => ({ ...r, iconStyle: r.kind === "dm" ? av((r.name || "").length, 48) + ";font-size:17px" : iw(r.c || "#4fb0ff,#1f7fea", 48, 15),
+      initials: r.kind === "dm" ? ini((r.name || "?").replace(" (direktor)", "").split(" ↔ ")[0]) : "", isDM: r.kind === "dm", isGroup: r.kind !== "dm",
+      lastLine: r.last ? `${r.last.name.split(" ")[0]}: ${/^\[rasm2?\] /.test(r.last.text || "") ? "📷 Rasm" : /^\[ovoz\] /.test(r.last.text || "") ? "🎤 Ovozli xabar" : /^\[video\] /.test(r.last.text || "") ? "🎥 Video xabar" : r.last.text}` : "Hali xabar yo'q",
+      time: r.last ? hm(r.last.at) : "", onlineLabel: r.kind === "dm" ? (r.watch ? "👁 kuzatuv" : r.online ? "online" : "") : `${r.online}/${r.total} online`,
+      open: () => this.push("chat", { chatRoom: r.id, chatMembers: false, chat: { msgs: [], members: [], loaded: false } }) });
+    const allRooms = (s.rooms || []).slice().sort((a, b) => ((b.last || {}).at || 0) - ((a.last || {}).at || 0));
+    const dmRows = allRooms.filter(r => r.kind === "dm").map(roomRow);
+    const roomsV = { loading: !s.rooms, list: (s.rooms || []).filter(r => r.kind !== "dm").map(roomRow), dms: dmRows, hasDms: dmRows.length > 0,
+      none: s.rooms && !s.rooms.filter(r => r.kind !== "dm").length, newChat: () => this.push("contacts", { contacts: null, ctQ: "" }) };
+    const ctQ = (s.ctQ || "").trim().toLowerCase();
+    const contactsV = { loading: !s.contacts, q: s.ctQ || "", onQ: e => this.setState({ ctQ: e.target.value }),
+      list: (s.contacts || []).filter(c => !ctQ || (c.name + " " + c.sub).toLowerCase().includes(ctQ)).slice(0, 150).map(c => ({ ...c, initials: ini(c.name),
+        avStyle: (c.role === "student" ? av(+c.key.slice(1), 42) : av(c.name.length, 42)), badge: c.role === "director" ? "Direktor" : c.role === "teacher" ? "Ustoz" : "",
+        open: () => { const me = s.chatMe; if (!me) return; this.setState(st => ({ screen: "chat", stack: st.stack.filter(x => x !== "contacts"), chatRoom: "dm:" + [me, c.key].sort().join(":"), chatMembers: false, chat: { msgs: [], members: [], loaded: false } })); } })) };
+    contactsV.empty = !!s.contacts && !contactsV.list.length;
 
-    const v3 = { saveEdit, sProf, tEditV, chatV, roomsV, isEdit: !!s.editId, editLabel: "Ma'lumotlarni tahrirlash",
+    const v3 = { saveEdit, sProf, tEditV, chatV, roomsV, contactsV, isEdit: !!s.editId, editLabel: "Ma'lumotlarni tahrirlash",
       openChats: () => this.push("chats", { rooms: null }), openGroupChat: () => this.push("chat", { chatRoom: G.id, chat: { msgs: [], members: [], loaded: false } }) };
-    Object.assign(heads, { chats: ["Guruh chatlari", "Guruhni tanlang"], chat: [chatV.title, chatV.sub], s_prof: ["Profilim", ME.name] });
+    Object.assign(heads, { chats: ["Chatlar", "Guruhlar va shaxsiy suhbatlar"], contacts: ["Yangi suhbat", "Kimga yozasiz?"], chat: [chatV.title, chatV.sub], s_prof: ["Profilim", ME.name] });
     if (s.editId) heads.add = ["O'quvchini tahrirlash", s.form.name || ""];
     const goGroup = gid => e => { e.preventDefault(); this.setState({ screen: "group", stack: ["groups"], groupId: gid }); };
     const R = {

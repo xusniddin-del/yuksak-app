@@ -199,6 +199,8 @@ function api_(b) {
   if (a === "upload") return upload_(sess, b);
   if (a === "chat") return chat_(sess, b);
   if (a === "rooms") return rooms_(sess);
+  if (a === "contacts") return contacts_(sess);
+  if (a === "media") return media_(sess, b);
   if (a === "load") {
     var d = readAll_();
     if (sess.role === "student" && !findStudent_(d, sess.sid)) return { ok: false, error: "auth" };
@@ -556,66 +558,178 @@ function folder_() {
   setProp_("FOLDER_ID", f.getId());
   return f;
 }
+var UPLOAD_MIME = /^image\/(jpeg|png|webp)$|^application\/pdf$|^audio\/(webm|ogg|mp4|mpeg|aac|x-m4a)$|^video\/(webm|mp4)$/;
 function upload_(sess, b) {
-  var m = String(b.data || "").match(/^data:([\w\/+.-]+);base64,(.+)$/);
+  var m = String(b.data || "").match(/^data:([\w\/+.-]+)(?:;[^,]*)?;base64,(.+)$/);
   if (!m) return { ok: false, message: "Fayl o'qilmadi" };
   var mime = m[1];
-  if (!/^image\/(jpeg|png|webp)$|^application\/pdf$/.test(mime)) return { ok: false, message: "Faqat rasm (JPG, PNG) yoki PDF yuklash mumkin" };
+  if (!UPLOAD_MIME.test(mime)) return { ok: false, message: "Bu turdagi faylni yuborib bo'lmaydi (" + mime + ")" };
   var bytes = Utilities.base64Decode(m[2]);
-  if (bytes.length > 10 * 1024 * 1024) return { ok: false, message: "Fayl 10 MB dan katta bo'lmasin" };
+  if (bytes.length > 12 * 1024 * 1024) return { ok: false, message: "Fayl 12 MB dan katta bo'lmasin" };
   var d = readAll_();
   var who = sess.role === "student" ? (findStudent_(d, sess.sid) || {}).name : sess.role === "teacher" ? (findTeacher_(d, sess.tid) || {}).name : d.teacher.name;
-  var name = (who || "fayl") + " — " + String(b.name || "vazifa").slice(0, 80);
-  var file = folder_().createFile(Utilities.newBlob(bytes, mime, name));
-  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  var name = (who || "fayl") + " — " + String(b.name || "fayl").slice(0, 80);
+  var file;
+  try { file = folder_().createFile(Utilities.newBlob(bytes, mime, name)); }
+  catch (e) { log_("yuklash xato", String(e)); return { ok: false, message: "Google Drive'ga yozib bo'lmadi. Direktor Apps Script'da checkDrive ni bir marta ishga tushirsin" }; }
+  // Ochiq havola — vazifalar uchun. Ruxsat bo'lmasa ham fayl saqlanadi (chat media'si skript orqali beriladi).
+  try { file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (e) { log_("ulashish", String(e)); }
   var id = file.getId();
-  return { ok: true, url: "https://drive.google.com/file/d/" + id + "/view", thumb: mime.indexOf("image/") === 0 ? "https://drive.google.com/thumbnail?id=" + id + "&sz=w600" : "", mime: mime, name: String(b.name || "") };
+  return { ok: true, id: id, url: "https://drive.google.com/file/d/" + id + "/view", thumb: mime.indexOf("image/") === 0 ? "https://drive.google.com/thumbnail?id=" + id + "&sz=w600" : "", mime: mime, name: String(b.name || "") };
+}
+// Chat media'sini skript orqali berish (Drive havolasi Telegram/APK ichida ochilmasligi mumkin)
+function media_(sess, b) {
+  var id = String(b.id || "").replace(/[^\w-]/g, "");
+  if (!id) return { ok: false };
+  try {
+    var f = DriveApp.getFileById(id);
+    if (f.getSize() > 12 * 1024 * 1024) return { ok: false, message: "Fayl juda katta" };
+    var bl = f.getBlob();
+    return { ok: true, mime: bl.getContentType(), data: Utilities.base64Encode(bl.getBytes()) };
+  } catch (e) { return { ok: false, message: "Fayl topilmadi" }; }
+}
+// Apps Script'da bir marta ishga tushiring: Drive ruxsatini so'raydi va papkani tekshiradi
+function checkDrive() {
+  var f = folder_();
+  var t = f.createFile(Utilities.newBlob("test", "text/plain", "tekshiruv.txt"));
+  t.setTrashed(true);
+  Logger.log("Drive ishlayapti: " + f.getName());
 }
 
 // ===================== CHAT =====================
-function chatSheet_() { return sheet_("Chat", ["id", "room", "who", "name", "text", "at"]); }
+// Xonalar: guruh id'si (masalan "g1") yoki shaxsiy suhbat "dm:<kalit1>:<kalit2>" (kalitlar: d, t<id>, s<id>)
+var CHAT_HDR = ["id", "room", "who", "name", "text", "at", "del"];
+function chatSheet_() { return sheet_("Chat", CHAT_HDR); }
+function dmRoom_(a, b) { return "dm:" + [a, b].sort().join(":"); }
+function dmKeys_(room) { var p = String(room).split(":"); return p.length === 3 && p[0] === "dm" ? [p[1], p[2]] : null; }
+function keyExists_(d, k) {
+  if (k === "d") return true;
+  if (k.charAt(0) === "t") return !!findTeacher_(d, k.slice(1));
+  if (k.charAt(0) === "s") return !!findStudent_(d, k.slice(1));
+  return false;
+}
+function keyName_(d, k) {
+  if (k === "d") return d.teacher.name + " (direktor)";
+  if (k.charAt(0) === "t") return (findTeacher_(d, k.slice(1)) || {}).name || "Ustoz";
+  var x = findStudent_(d, k.slice(1)); return x ? x.name : "O'quvchi";
+}
+function keyPhoto_(d, k) {
+  if (k === "d") return d.teacher.photo || null;
+  if (k.charAt(0) === "t") return (findTeacher_(d, k.slice(1)) || {}).photo || null;
+  var x = findStudent_(d, k.slice(1)); return x ? x.photo || null : null;
+}
 function roomsFor_(d, sess) {
   if (sess.role === "student") { var me = findStudent_(d, sess.sid); return me ? [me.g] : []; }
   if (sess.role === "teacher") return myGroupIds_(d, sess.tid);
   return d.groups.filter(function (g) { return !g.archived; }).map(function (g) { return g.id; });
 }
-function members_(d, gid) {
-  var g = groupOf_(d, gid), t = g.teacherId ? findTeacher_(d, g.teacherId) : null;
-  var list = [{ key: "d", name: d.teacher.name + " (direktor)", role: "director", photo: d.teacher.photo || null }];
-  if (t) list.push({ key: "t" + t.id, name: t.name, role: "teacher", photo: t.photo || null });
-  d.students.filter(function (x) { return x.g === gid && !x.left; }).forEach(function (x) { list.push({ key: "s" + x.id, name: x.name, role: "student", photo: x.photo || null }); });
-  var seen = seen_(list.map(function (m) { return m.key; })), now = Date.now();
-  list.forEach(function (m) { var v = Number(seen["seen:" + m.key] || 0); m.lastSeen = v || null; m.online = v && now - v < 70000; });
+function canRoom_(d, sess, room) {
+  var ks = dmKeys_(room);
+  if (ks) { if (sess.role === "director") return true; var me = whoKey_(sess); return (ks[0] === me || ks[1] === me) && keyExists_(d, ks[0] === me ? ks[1] : ks[0]); }
+  return roomsFor_(d, sess).indexOf(room) >= 0;
+}
+function memberKeys_(d, room) {
+  var ks = dmKeys_(room);
+  if (ks) return ks;
+  var g = groupOf_(d, room), list = ["d"];
+  if (g.teacherId && findTeacher_(d, g.teacherId)) list.push("t" + g.teacherId);
+  d.students.filter(function (x) { return x.g === room && !x.left; }).forEach(function (x) { list.push("s" + x.id); });
   return list;
 }
+function members_(d, room, withPhoto) {
+  var keys = memberKeys_(d, room);
+  var seen = seen_(keys), now = Date.now();
+  return keys.map(function (k) {
+    var v = Number(seen["seen:" + k] || 0);
+    var m = { key: k, name: keyName_(d, k), role: k === "d" ? "director" : k.charAt(0) === "t" ? "teacher" : "student", lastSeen: v || null, online: !!(v && now - v < 70000) };
+    if (withPhoto) m.photo = keyPhoto_(d, k);
+    return m;
+  });
+}
+function chatDels_(room) { try { return JSON.parse(prop_("chatdel_" + room) || "[]"); } catch (e) { return []; } }
 function chat_(sess, b) {
   var d = readAll_();
-  var gid = String(b.room || "");
-  if (roomsFor_(d, sess).indexOf(gid) < 0) return { ok: false, message: "Bu chatga ruxsat yo'q" };
-  var sh = chatSheet_();
+  var room = String(b.room || "");
+  if (!canRoom_(d, sess, room)) return { ok: false, message: "Bu chatga ruxsat yo'q" };
+  var sh = chatSheet_(), me = whoKey_(sess);
+  if (b.del !== undefined && b.del !== null) {
+    var r = deleteMsg_(sh, sess, room, Number(b.del));
+    if (!r.ok) return r;
+  }
   if (b.text) {
-    var text = String(b.text).slice(0, 1000).trim();
+    var text = String(b.text).slice(0, 2000).trim();
     if (text) {
-      var me = whoKey_(sess);
-      var nm = sess.role === "student" ? (findStudent_(d, sess.sid) || {}).name : sess.role === "teacher" ? (findTeacher_(d, sess.tid) || {}).name : d.teacher.name;
+      var nm = keyName_(d, me).replace(" (direktor)", "");
       var lock = LockService.getScriptLock(); lock.waitLock(10000);
-      try { sh.appendRow([sh.getLastRow(), gid, me, nm || "", text, Date.now()]); } finally { lock.releaseLock(); }
+      try { sh.appendRow([sh.getLastRow(), room, me, nm || "", text, Date.now(), ""]); } finally { lock.releaseLock(); }
     }
   }
   var last = sh.getLastRow(), after = Number(b.after || 0);
-  var from = Math.max(2, after ? after + 2 : last - 400);
+  var from = Math.max(2, after ? after + 2 : last - 600);
   var msgs = [];
   if (last >= from) {
-    sh.getRange(from, 1, last - from + 1, 6).getValues().forEach(function (r) { if (String(r[1]) === gid) msgs.push({ id: Number(r[0]), who: r[2], name: r[3], text: String(r[4]), at: Number(r[5]) }); });
+    sh.getRange(from, 1, last - from + 1, 7).getValues().forEach(function (r) {
+      if (String(r[1]) !== room || r[6]) return;
+      msgs.push({ id: Number(r[0]), who: r[2], name: r[3], text: String(r[4]), at: Number(r[5]) });
+    });
   }
-  if (!after) msgs = msgs.slice(-60);
-  return { ok: true, msgs: msgs, last: Math.max(after, last - 1), members: members_(d, gid), me: whoKey_(sess) };
+  if (!after) msgs = msgs.slice(-80);
+  var full = !after || b.members;
+  var out = { ok: true, msgs: msgs, last: Math.max(after, last - 1), me: me, dels: chatDels_(room) };
+  if (full) out.members = members_(d, room, true);
+  else { var mk = memberKeys_(d, room), sn = seen_(mk), now = Date.now(); out.online = mk.filter(function (k) { var v = Number(sn["seen:" + k] || 0); return v && now - v < 70000; }); }
+  return out;
 }
+// O'chirish: o'z xabarini — hamma; boshqalarnikini — ustoz va direktor
+function deleteMsg_(sh, sess, room, id) {
+  var row = id + 1; if (row < 2 || row > sh.getLastRow()) return { ok: false, message: "Xabar topilmadi" };
+  var r = sh.getRange(row, 1, 1, 7).getValues()[0];
+  if (Number(r[0]) !== id || String(r[1]) !== room) return { ok: false, message: "Xabar topilmadi" };
+  if (r[2] !== whoKey_(sess) && sess.role === "student") return { ok: false, message: "Faqat o'z xabaringizni o'chira olasiz" };
+  sh.getRange(row, 7).setValue(whoKey_(sess));
+  // Media faylini ham o'chiramiz
+  var mm = /^\[(?:rasm2|ovoz|video)\] ([\w-]+)(?: ([\w-]+))?/.exec(String(r[4]));
+  if (mm) [mm[1], mm[2]].forEach(function (fid) { if (fid && !/^\d+$/.test(fid)) { try { DriveApp.getFileById(fid).setTrashed(true); } catch (e) {} } });
+  var dl = chatDels_(room); dl.push(id); setProp_("chatdel_" + room, JSON.stringify(dl.slice(-150)));
+  return { ok: true };
+}
+// Suhbatlar ro'yxati: guruhlar + shaxsiy suhbatlar (direktor — markazdagi hamma shaxsiy suhbatlar)
 function rooms_(sess) {
-  var d = readAll_();
-  var ids = roomsFor_(d, sess), sh = chatSheet_(), last = sh.getLastRow(), lastMsg = {};
-  if (last >= 2) sh.getRange(Math.max(2, last - 500), 1, last - Math.max(2, last - 500) + 1, 6).getValues().forEach(function (r) { lastMsg[String(r[1])] = { name: r[3], text: String(r[4]), at: Number(r[5]) }; });
-  return { ok: true, rooms: ids.map(function (id) { var g = groupOf_(d, id); var mem = members_(d, id); return { id: id, name: g.name, icon: g.icon, c: g.c, last: lastMsg[id] || null, online: mem.filter(function (m) { return m.online; }).length, total: mem.length }; }) };
+  var d = readAll_(), me = whoKey_(sess);
+  var ids = roomsFor_(d, sess), sh = chatSheet_(), last = sh.getLastRow(), lastMsg = {}, dms = [];
+  if (last >= 2) {
+    var from = Math.max(2, last - 2000);
+    sh.getRange(from, 1, last - from + 1, 7).getValues().forEach(function (r) {
+      if (r[6]) return;
+      var room = String(r[1]);
+      lastMsg[room] = { name: r[3], text: String(r[4]), at: Number(r[5]) };
+      var ks = dmKeys_(room);
+      if (ks && dms.indexOf(room) < 0 && (sess.role === "director" || ks[0] === me || ks[1] === me)) dms.push(room);
+    });
+  }
+  var sn = seen_(d.students.map(function (x) { return "s" + x.id; }).concat(d.teachers.map(function (t) { return "t" + t.id; }), ["d"])), now = Date.now();
+  var on = function (k) { var v = Number(sn["seen:" + k] || 0); return !!(v && now - v < 70000); };
+  var rooms = ids.map(function (id) {
+    var g = groupOf_(d, id), mk = memberKeys_(d, id);
+    return { id: id, kind: "group", name: g.name, icon: g.icon, c: g.c, last: lastMsg[id] || null, online: mk.filter(on).length, total: mk.length };
+  });
+  dms.forEach(function (room) {
+    var ks = dmKeys_(room);
+    if (!keyExists_(d, ks[0]) && !keyExists_(d, ks[1])) return;
+    var mine = ks[0] === me || ks[1] === me, other = ks[0] === me ? ks[1] : ks[0];
+    rooms.push({ id: room, kind: "dm", name: mine ? keyName_(d, other) : keyName_(d, ks[0]).replace(" (direktor)", "") + " ↔ " + keyName_(d, ks[1]).replace(" (direktor)", ""),
+      other: mine ? other : null, watch: !mine, last: lastMsg[room] || null, online: mine && on(other) ? 1 : 0, total: 2 });
+  });
+  return { ok: true, me: me, rooms: rooms };
+}
+// Kimga yozish mumkin: markazdagi hamma (o'zidan boshqa)
+function contacts_(sess) {
+  var d = readAll_(), me = whoKey_(sess), out = [];
+  var gName = function (id) { return groupOf_(d, id).name; };
+  out.push({ key: "d", name: d.teacher.name, sub: "Direktor", role: "director" });
+  d.teachers.forEach(function (t) { out.push({ key: "t" + t.id, name: t.name, sub: "Ustoz" + (t.spec ? " · " + t.spec : ""), role: "teacher" }); });
+  d.students.filter(function (x) { return !x.left; }).forEach(function (x) { out.push({ key: "s" + x.id, name: x.name, sub: gName(x.g), role: "student", g: x.g }); });
+  return { ok: true, me: me, list: out.filter(function (c) { return c.key !== me; }) };
 }
 
 // ===================== TELEGRAM =====================
