@@ -42,7 +42,41 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 </style>
 </helmet>
 <div style="height:100dvh;display:flex;justify-content:center;background:#10151f">
-<div style="width:100%;max-width:560px;height:100dvh;flex-shrink:0;overflow:hidden;position:relative;display:flex;flex-direction:column;background:{{ bg }};transition:background 0.4s">
+<sc-if value="{{ side.on }}" hint-placeholder-val="{{ false }}">
+  <div style="width:340px;flex-shrink:0;height:100dvh;background:#17202c;border-right:1px solid #263140;display:flex;flex-direction:column;color:#fff">
+    <div style="display:flex;align-items:center;gap:10px;padding:16px 16px 10px">
+      <img src="logo.jpg" alt="" style="width:40px;height:40px;border-radius:12px;object-fit:cover">
+      <div style="display:flex;flex-direction:column;min-width:0"><span style="font-size:17px;font-weight:800">USTOZIM APP</span><span style="font-size:12.5px;color:#8b9bb0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ side.who }}</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:2px;padding:4px 10px 10px;border-bottom:1px solid #263140">
+      <sc-for list="{{ side.nav }}" as="n" hint-placeholder-count="6">
+        <button onClick="{{ n.go }}" style="{{ n.style }}"><i class="{{ n.icon }}" style="font-size:20px;width:24px"></i><span>{{ n.label }}</span></button>
+      </sc-for>
+    </div>
+    <sc-if value="{{ side.chatArea }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px 6px">
+        <span style="font-size:13px;font-weight:800;color:#8b9bb0;letter-spacing:0.3px">CHATLAR</span>
+        <button onClick="{{ v3.roomsV.newChat }}" aria-label="Yangi suhbat" style="height:32px;border-radius:10px;padding:0 10px;background:#2a3646;color:#5aa9f2;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px"><i class="ph-bold ph-pencil-simple-line"></i>Yangi</button>
+      </div>
+      <div style="flex:1;overflow-y:auto;padding:0 8px 12px;display:flex;flex-direction:column;gap:2px">
+        <sc-if value="{{ v3.roomsV.loading }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#8b9bb0;padding:12px">Yuklanmoqda…</span></sc-if>
+        <sc-for list="{{ v3.roomsV.all }}" as="r" hint-placeholder-count="5">
+          <button onClick="{{ r.open }}" style="{{ r.rowStyle }}">
+            <sc-if value="{{ r.isGroup }}" hint-placeholder-val="{{ true }}"><span style="{{ r.iconStyle }}"><i class="{{ r.icon }}" style="font-size:22px"></i></span></sc-if>
+            <sc-if value="{{ r.isDM }}" hint-placeholder-val="{{ false }}"><span style="{{ r.iconStyle }}">{{ r.initials }}</span></sc-if>
+            <div style="display:flex;flex-direction:column;flex:1;min-width:0;gap:2px">
+              <div style="display:flex;gap:6px;align-items:center"><span style="font-size:15px;font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.name }}</span><span style="font-size:11px;color:#8b9bb0">{{ r.time }}</span></div>
+              <span style="font-size:13px;color:#a9b6c6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.lastLine }}</span>
+            </div>
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ side.noChat }}" hint-placeholder-val="{{ true }}"><div style="flex:1"></div></sc-if>
+  </div>
+</sc-if>
+<div style="flex:1;min-width:0;display:flex;justify-content:center">
+<div style="{{ mainStyle }}">
     <div style="position:absolute;top:-120px;right:-80px;width:300px;height:300px;border-radius:50%;background:rgba(90,169,242,0.10);filter:blur(60px);pointer-events:none"></div>
     <div style="height:max(env(safe-area-inset-top), 6px);flex-shrink:0"></div>
 
@@ -1463,6 +1497,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       </sc-if>
 
       <sc-if value="{{ is.chats }}" hint-placeholder-val="{{ false }}">
+        <sc-if value="{{ v3.roomsV.wideEmpty }}" hint-placeholder-val="{{ false }}">
+          <div style="height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#8b9bb0;text-align:center">
+            <i class="ph-duotone ph-chats-circle" style="font-size:72px;color:#5aa9f2"></i>
+            <span style="font-size:17px;font-weight:700;color:#e6ebf1">Suhbatni tanlang</span>
+            <span style="font-size:14px">Chap tomondagi ro'yxatdan guruh yoki shaxsiy suhbatni oching</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{ v3.roomsV.narrow }}" hint-placeholder-val="{{ true }}">
         <div style="display:flex;flex-direction:column;gap:10px">
           <button onClick="{{ v3.roomsV.newChat }}" style="height:48px;border-radius:16px;background:#5aa9f2;color:#fff;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px"><i class="ph-bold ph-pencil-simple-line"></i>Yangi suhbat</button>
           <sc-if value="{{ v3.roomsV.loading }}" hint-placeholder-val="{{ false }}"><div style="background:#222c3a;border-radius:18px;padding:16px;font-size:14px;text-align:center">Yuklanmoqda…</div></sc-if>
@@ -1492,6 +1534,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             </sc-for>
           </sc-if>
         </div>
+        </sc-if>
       </sc-if>
 
       <sc-if value="{{ is.contacts }}" hint-placeholder-val="{{ false }}">
@@ -1996,6 +2039,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     </sc-if>
   </div>
 </div>
+</div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;startScreen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;login&quot;,&quot;home&quot;,&quot;groups&quot;,&quot;group&quot;,&quot;student&quot;,&quot;schedule&quot;,&quot;homework&quot;,&quot;coins&quot;,&quot;profile&quot;,&quot;attendance&quot;,&quot;add&quot;],&quot;default&quot;:&quot;login&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 // ===== Haqiqiy ilova: sana, guruhlar va sozlamalar =====
@@ -2024,7 +2068,7 @@ const monCapOf = iso => capF(MON_L[(+String(iso || TODAY).slice(5, 7) || 1) - 1]
 const _mon = new Date(_now); _mon.setDate(_now.getDate() - ((_now.getDay() + 6) % 7));
 // ILOVA VERSIYASI — har yangilanishda shu raqam va version.json dagi "v" birga oshiriladi.
 // Telefondagi ilova version.json da kattaroq raqam ko'rsa — «Yangilash» tugmasi chiqadi.
-const APP_VER = 22;
+const APP_VER = 23;
 const DAYS = ["Du", "Se", "Ch", "Pa", "Ju", "Sh"].map((short, i) => { const d = new Date(_mon); d.setDate(_mon.getDate() + i); return { short, num: d.getDate(), date: _iso(d), mon: MON_L[d.getMonth()] }; });
 const dayLabel = iso => { const d = DAYS.find(y => y.date === iso); if (d) return `${d.num}-${d.mon}`; if (!iso || !/^\d{4}-/.test(iso)) return iso || ""; return `${+iso.slice(8, 10)}-${MON_L[+iso.slice(5, 7) - 1]}`; };
 const WD_FULL = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
@@ -2299,6 +2343,9 @@ class Component extends DCLogic {
   openAtt(lid) { this.push("attendance", { attLesson: lid }); }
   // ===================== SERVER BILAN ISHLASH =====================
   componentDidMount() {
+    // Kompyuter (keng ekran): chapda menyu va chatlar, o'ngda ochiq bo'lim — Telegram Desktop kabi
+    const onRs = () => { const w = window.innerWidth >= 980; if (w !== !!this.state.wide) this.setState({ wide: w }); };
+    window.addEventListener("resize", onRs); onRs();
     try { const t = Number(localStorage.getItem("yt_apk_later") || 0); if (Date.now() - t < 3 * 864e5) this.setState({ apkLater: true }); } catch (e) {}
     this._api = (window.APP_CONFIG || {}).API_URL || "";
     this._saved = {}; this._pending = new Set(); this._groupsJson = "[]";
@@ -2539,7 +2586,9 @@ class Component extends DCLogic {
     if (s.screen !== "chat" && (this._rec || s.recPrev)) { if (this._rec) this._rec.cancel(); this._rec = null; this.setState({ rec: null, recPrev: null }); }
     if (s.screen !== "chat" && this._au && !this._au.paused) this._au.pause();
     if (s.screen === "contacts" && !s.contacts && !this._ctBusy) { this._ctBusy = true; this.call("contacts").then(r => { this._ctBusy = false; this.setState({ contacts: r.ok ? r.list : [], chatMe: r.me || s.chatMe }); }); }
-    if (s.screen === "chats" && !s.rooms && !this._roomsBusy) { this._roomsBusy = true; this.call("rooms").then(r => { this._roomsBusy = false; this.setState({ rooms: r.ok ? r.rooms : [], chatMe: r.me || s.chatMe }); }); }
+    const chatArea = ["chats", "chat", "contacts"].includes(s.screen);
+    const needRooms = s.screen === "chats" ? !s.rooms : s.wide && chatArea && (!s.rooms || Date.now() - (this._roomsAt || 0) > 15000);
+    if (needRooms && !this._roomsBusy && s.role) { this._roomsBusy = true; this._roomsAt = Date.now(); this.call("rooms").then(r => { this._roomsBusy = false; this.setState({ rooms: r.ok ? r.rooms : (this.state.rooms || []), chatMe: r.me || s.chatMe }); }); }
   }
   async pollChat(text, extra = {}) {
     const room = this._chatRoom; if (!room || (this._chatBusy && !text && !extra.del)) return;
@@ -2558,6 +2607,7 @@ class Component extends DCLogic {
     const msgs = [...cur, ...add, ...keepPending];
     this.setState({ chat: { msgs, members, me: r.me, loaded: true } });
     this.needMedia(msgs);
+    if (add.length) this._roomsAt = 0;   // keng ekranda chap ro'yxat yangilansin
     if (add.length || text) setTimeout(() => { const el = document.getElementById("chat-end"); if (el) el.scrollIntoView({ block: "end" }); }, 50);
   }
   // ---- Chat media: rasm/ovoz/video fayllari skript orqali yuklanadi va xotirada saqlanadi
@@ -3902,10 +3952,14 @@ class Component extends DCLogic {
       initials: r.kind === "dm" ? ini((r.name || "?").replace(" (direktor)", "").split(" ↔ ")[0]) : "", isDM: r.kind === "dm", isGroup: r.kind !== "dm",
       lastLine: r.last ? `${r.last.name.split(" ")[0]}: ${/^\[rasm2?\] /.test(r.last.text || "") ? "📷 Rasm" : /^\[ovoz\] /.test(r.last.text || "") ? "🎤 Ovozli xabar" : /^\[video\] /.test(r.last.text || "") ? "🎥 Video xabar" : r.last.text}` : "Hali xabar yo'q",
       time: r.last ? hm(r.last.at) : "", onlineLabel: r.kind === "dm" ? (r.watch ? "👁 kuzatuv" : r.online ? "online" : "") : `${r.online}/${r.total} online`,
-      open: () => this.push("chat", { chatRoom: r.id, chatMembers: false, chat: { msgs: [], members: [], loaded: false } }) });
+      active: s.screen === "chat" && s.chatRoom === r.id,
+      open: () => s.wide ? this.setState({ screen: "chat", stack: s.role === "student" ? [] : ["chats"], chatRoom: r.id, chatMembers: false, msgMenu: null, chat: { msgs: [], members: [], loaded: false } })
+        : this.push("chat", { chatRoom: r.id, chatMembers: false, chat: { msgs: [], members: [], loaded: false } }) });
     const allRooms = (s.rooms || []).slice().sort((a, b) => ((b.last || {}).at || 0) - ((a.last || {}).at || 0));
     const dmRows = allRooms.filter(r => r.kind === "dm").map(roomRow);
-    const roomsV = { loading: !s.rooms, list: (s.rooms || []).filter(r => r.kind !== "dm").map(roomRow), dms: dmRows, hasDms: dmRows.length > 0,
+    const roomsV = { wideEmpty: !!s.wide, narrow: !s.wide,
+      all: allRooms.map(roomRow).map(r => ({ ...r, rowStyle: `width:100%;display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:14px;color:#fff;text-align:left;background:${r.active ? "#2b5278" : "transparent"}` })),
+      loading: !s.rooms, list: (s.rooms || []).filter(r => r.kind !== "dm").map(roomRow), dms: dmRows, hasDms: dmRows.length > 0,
       none: s.rooms && !s.rooms.filter(r => r.kind !== "dm").length, newChat: () => this.push("contacts", { contacts: null, ctQ: "" }) };
     const ctQ = (s.ctQ || "").trim().toLowerCase();
     const contactsV = { loading: !s.contacts, q: s.ctQ || "", onQ: e => this.setState({ ctQ: e.target.value }),
@@ -3927,7 +3981,19 @@ class Component extends DCLogic {
       is: Object.fromEntries(Object.keys(BG).map(k => [k, scr === k])),
       topLeftIcon: isRoot && !s.loginRole ? "ph-bold ph-x" : "ph-bold ph-arrow-left",
       onTopLeft: () => scr === "login" ? (s.loginRole ? this.setState({ loginRole: null, pin: "", pinErr: "" }) : (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.close && window.Telegram.WebApp.close())) : sub ? this.back() : scr === roleHome ? this.doLogout() || this.setState({ screen: "login", stack: [], loginRole: null }) : this.tab(roleHome),
-      showTabs: !sub && scr !== "login", tabCount: tabDefs.length,
+      showTabs: !sub && scr !== "login" && !s.wide, tabCount: tabDefs.length,
+      // Keng ekran: chap panel (menyu + chatlar), asosiy ustun kengroq; chatda — to'liq kenglik
+      mainStyle: `width:100%;max-width:${s.wide && scr !== "login" ? (["chat", "chats", "contacts"].includes(scr) ? "none" : "820px") : "560px"};height:100dvh;flex-shrink:0;overflow:hidden;position:relative;display:flex;flex-direction:column;transition:background 0.4s;background:${BG[scr] || "#131a23"}`,
+      side: (() => {
+        const on = !!s.wide && scr !== "login" && !!s.role;
+        const chatArea = ["chats", "chat", "contacts"].includes(scr);
+        const nav = s.role === "parent" ? tabDefs : s.role === "student" ? tabDefs : [...tabDefs.slice(0, 4), ["chats", "Chatlar", "ph-chats-circle"], ...tabDefs.slice(4)];
+        const who = s.role === "student" ? ((s.students.find(x => x.id === s.meId) || {}).name || "O'quvchi") : s.role === "parent" ? "Ota-ona" : (s.isDir ? "Direktor" : "Ustoz");
+        return { on, chatArea: on && chatArea && s.role !== "parent", noChat: !(on && chatArea && s.role !== "parent"), who,
+          nav: nav.map(([k, label, icon]) => { const act = scr === k || (k === "chats" && chatArea);
+            return { label, icon: (act ? "ph-fill " : "ph-bold ") + icon, go: () => this.tab(k),
+              style: `display:flex;align-items:center;gap:12px;height:42px;padding:0 12px;border-radius:12px;font-size:15px;font-weight:${act ? 800 : 600};background:${act ? "#2a3646" : "transparent"};color:${act ? "#5aa9f2" : "#e6ebf1"};text-align:left` }; }) };
+      })(),
       receipt: { open: !!s.receipt }, receiptEl: s.receipt ? this.renderReceipt(s.receipt) : null,
       v2, v3, login, me, goParentPayTab: () => this.tab("p_pay"), showMap: () => this.flash("Manzil: " + (CFG.ADDRESS || "—")),
       logout: () => { this.doLogout(); this.setState({ screen: "login", stack: [], loginRole: null, pin: "" }); this.flash("Akkauntdan chiqdingiz"); },
