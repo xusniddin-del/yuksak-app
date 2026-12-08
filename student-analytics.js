@@ -62,7 +62,7 @@
     const avgDelay = delays.length ? delays.reduce((a, b) => a + b, 0) / delays.length : 0;
     const lastPay = pays[pays.length - 1];
     const benefitKam = o.benefit ? o.benefit.type === "kam" : (x.benefit && x.benefit.type === "kam");
-    const payments = pays.map(p => ({ month: MONTHS_CAP[+String(p.date).slice(5, 7) - 1] || "", date: p.date, amount: p.amount, method: p.method, status: "To'langan", delay: Math.max(0, Number(String(p.date).slice(8, 10)) - 1),
+    const payments = pays.map(p => ({ month: MONTHS_CAP[+String(p.month || p.date).slice(5, 7) - 1] || "", date: p.date, amount: p.amount, method: p.method, status: "To'langan", delay: Math.max(0, Number(String(p.date).slice(8, 10)) - 1),
       dateLabel: fmt(p.date), amountLabel: money(p.amount) + " so'm", delayLabel: "" }));
 
     const hasData = n > 0;

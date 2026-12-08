@@ -796,9 +796,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             <div style="{{ pay.avatarStyle }}">{{ pay.initials }}</div>
             <div style="display:flex;flex-direction:column;min-width:0;flex:1">
               <span style="font-size:17px;font-weight:800">{{ pay.name }}</span>
-              <span style="font-size:12px;opacity:0.9">{{ pay.modeLabel }} · qoldi {{ pay.remaining }} so'm</span>
+              <span style="font-size:12px;opacity:0.9">{{ pay.modeLabel }} · {{ pay.monLabel }}: qoldi {{ pay.remaining }} so'm</span>
             </div>
           </div>
+          <span style="font-size:17px;font-weight:800;padding:4px 4px 0">Qaysi oy uchun</span>
+          <div style="display:flex;gap:6px;overflow-x:auto">
+            <sc-for list="{{ pay.months }}" as="m" hint-placeholder-count="3">
+              <button onClick="{{ m.pick }}" style="{{ m.style }}"><span style="font-size:14px;font-weight:800">{{ m.label }}</span><span style="font-size:11px;opacity:0.75">{{ m.sub }}</span></button>
+            </sc-for>
+          </div>
+          <sc-if value="{{ pay.totalDebt }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;color:#ff9a9a;padding:0 4px">{{ pay.totalDebt }}</span></sc-if>
           <div style="background:#222c3a;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px;align-items:center">
             <span style="font-size:13px;opacity:0.9">To'lov summasi</span>
             <div style="display:flex;align-items:baseline;gap:6px;justify-content:center;width:100%">
@@ -936,6 +943,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           </div>
           <div style="display:flex;flex-direction:column;gap:8px">
             <span style="font-size:17px;font-weight:800;padding:4px 4px 0">To'lov · {{ L.mon }}</span>
+            <sc-if value="{{ stu.hasPastDebt }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;gap:8px;align-items:flex-start;background:rgba(255,107,107,0.14);color:#ff9a9a;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:700;line-height:1.4"><i class="ph-fill ph-warning-circle" style="font-size:18px;flex-shrink:0;color:#ff6b6b"></i>{{ stu.pastDebtLine }}</div>
+            </sc-if>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#222c3a;border-radius:16px;padding:5px">
               <sc-for list="{{ stu.payModes }}" as="m" hint-placeholder-count="2">
                 <button onClick="{{ m.pick }}" style="{{ m.style }}">{{ m.label }}</button>
@@ -989,6 +999,43 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 </sc-for>
               </div>
             </sc-if>
+            <span style="font-size:17px;font-weight:800;padding:8px 4px 0">To'lov tarixi</span>
+            <div style="background:#222c3a;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:2px">
+                <sc-for list="{{ stu.hist.cells }}" as="c" hint-placeholder-count="4">
+                  <button onClick="{{ c.pick }}" style="{{ c.style }}">
+                    <span style="{{ c.dot }}"><i class="{{ c.icon }}"></i></span>
+                    <span style="font-size:12.5px;font-weight:700">{{ c.label }}<span style="opacity:0.6;font-size:10.5px">{{ c.year }}</span></span>
+                  </button>
+                </sc-for>
+              </div>
+              <sc-if value="{{ stu.hist.hasSel }}" hint-placeholder-val="{{ false }}">
+                <div style="background:#2a3646;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px">
+                  <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:16px;font-weight:800">{{ stu.hist.sel.title }}</span><span style="{{ stu.hist.sel.statusStyle }}">{{ stu.hist.sel.status }}</span></div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;font-size:12px">
+                    <div style="display:flex;flex-direction:column"><span style="color:#8b9bb0">Kerak</span><span style="font-size:14px;font-weight:800">{{ stu.hist.sel.due }}</span></div>
+                    <div style="display:flex;flex-direction:column"><span style="color:#8b9bb0">To'landi</span><span style="font-size:14px;font-weight:800">{{ stu.hist.sel.paid }}</span></div>
+                    <div style="display:flex;flex-direction:column"><span style="color:#8b9bb0">Qoldi</span><span style="font-size:14px;font-weight:800">{{ stu.hist.sel.left }}</span></div>
+                  </div>
+                  <sc-if value="{{ stu.hist.sel.hasPays }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;flex-direction:column;gap:4px">
+                      <sc-for list="{{ stu.hist.sel.pays }}" as="t" hint-placeholder-count="1"><span style="font-size:12.5px;color:#c9d3df">• {{ t }}</span></sc-for>
+                    </div>
+                  </sc-if>
+                  <div style="display:flex;gap:6px">
+                    <sc-if value="{{ stu.hist.sel.canPay }}" hint-placeholder-val="{{ true }}">
+                      <button onClick="{{ stu.hist.sel.pay }}" style="flex:1;height:40px;border-radius:12px;background:#4fce7f;color:#0f1f14;font-size:13.5px;font-weight:800">Shu oyga to'lov</button>
+                    </sc-if>
+                    <button onClick="{{ stu.hist.sel.toggleSkip }}" style="flex:1;height:40px;border-radius:12px;background:#33425a;color:#fff;font-size:13.5px;font-weight:700">{{ stu.hist.sel.skipLabel }}</button>
+                  </div>
+                </div>
+              </sc-if>
+              <label style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:#8b9bb0">O'qishni boshlagan oy
+                <select value="{{ stu.hist.since }}" onChange="{{ stu.hist.onSince }}" style="height:36px;border-radius:10px;border:none;background:#2a3646;color:#fff;font:inherit;font-size:13.5px;font-weight:700;padding:0 8px">
+                  <sc-for list="{{ stu.hist.sinceOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.k }}">{{ o.label }}</option></sc-for>
+                </select>
+              </label>
+            </div>
             <sc-if value="{{ stu.hasPayments }}" hint-placeholder-val="{{ false }}">
               <div style="background:#222c3a;border-radius:18px;padding:2px 14px">
                 <sc-for list="{{ stu.payments }}" as="p" hint-placeholder-count="1">
@@ -997,6 +1044,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                     <div style="display:flex;flex-direction:column;flex:1;min-width:0">
                       <span style="font-size:14px;font-weight:700">{{ p.amountLabel }}</span>
                       <span style="font-size:12px;color:#8b9bb0">{{ p.method }} · {{ p.date }}{{ p.noteSuffix }}</span>
+                      <select value="{{ p.month_ }}" onChange="{{ p.onMon }}" style="align-self:flex-start;margin-top:4px;height:28px;border-radius:8px;border:none;background:#2a3646;color:#7cc4ff;font:inherit;font-size:12px;font-weight:700;padding:0 6px">
+                        <sc-for list="{{ p.monOpts }}" as="o" hint-placeholder-count="2"><option value="{{ o.k }}">{{ o.label }}</option></sc-for>
+                      </select>
                     </div>
                     <button onClick="{{ p.remove }}" style="background:transparent;color:#fff;opacity:0.75;font-size:16px;width:32px;height:32px"><i class="ph-bold ph-x"></i></button>
                   </div>
@@ -1860,11 +1910,21 @@ const MON_NAME = MON_L[_now.getMonth()], MON_CAP = capF(MON_NAME);
 const NEXT_MON = MON_L[(_now.getMonth() + 1) % 12], NEXT_CAP = capF(NEXT_MON);
 const PREV_CAP = capF(MON_L[(_now.getMonth() + 11) % 12]);
 const MONTH_START = TODAY.slice(0, 8) + "01";
+// ---- To'lov oylari: har bir to'lov qaysi oy uchun ekanini p.month ("2026-11") saqlaydi.
+// Eski to'lovlarda month yo'q — ular sanasidagi oyga tegishli deb hisoblanadi.
+const MK = TODAY.slice(0, 7);
+const mkAdd = (mk, n) => { const [y, m] = mk.split("-").map(Number); const d = new Date(y, m - 1 + n, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; };
+const mkLabel = mk => capF(MON_L[+mk.slice(5, 7) - 1]) + (mk.slice(0, 4) !== MK.slice(0, 4) ? " " + mk.slice(0, 4) : "");
+const mkShort = mk => capF(MON_L[+mk.slice(5, 7) - 1].slice(0, 3));
+const payMon = p => (p && /^\d{4}-\d{2}$/.test(p.month || "")) ? p.month : String((p && p.date) || TODAY).slice(0, 7);
+// O'qishni boshlagan oy: qo'lda belgilangani yoki eng birinchi to'lov oyi (12 oydan uzoq emas)
+const sinceOf = x => { const first = (x.payments || []).map(payMon).sort()[0]; let m = /^\d{4}-\d{2}$/.test(x.since || "") ? x.since : (first || MK); if (m > MK) m = MK; const min = mkAdd(MK, -12); return m < min ? min : m; };
+const monthsOf = x => { const out = []; for (let m = sinceOf(x); m <= MK; m = mkAdd(m, 1)) out.push(m); return out; };
 const monCapOf = iso => capF(MON_L[(+String(iso || TODAY).slice(5, 7) || 1) - 1]);
 const _mon = new Date(_now); _mon.setDate(_now.getDate() - ((_now.getDay() + 6) % 7));
 // ILOVA VERSIYASI — har yangilanishda shu raqam va version.json dagi "v" birga oshiriladi.
 // Telefondagi ilova version.json da kattaroq raqam ko'rsa — «Yangilash» tugmasi chiqadi.
-const APP_VER = 19;
+const APP_VER = 20;
 const DAYS = ["Du", "Se", "Ch", "Pa", "Ju", "Sh"].map((short, i) => { const d = new Date(_mon); d.setDate(_mon.getDate() + i); return { short, num: d.getDate(), date: _iso(d), mon: MON_L[d.getMonth()] }; });
 const dayLabel = iso => { const d = DAYS.find(y => y.date === iso); if (d) return `${d.num}-${d.mon}`; if (!iso || !/^\d{4}-/.test(iso)) return iso || ""; return `${+iso.slice(8, 10)}-${MON_L[+iso.slice(5, 7) - 1]}`; };
 const WD_FULL = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
@@ -2113,7 +2173,7 @@ class Component extends DCLogic {
     const g = GROUPS.find(z => z.id === x.g) || G0();
     const now = new Date();
     return { sid: x.id, key: Date.now(), no: (this.state.students || []).reduce((a, y) => a + (y.payments || []).length, 0) + 1, date: `${d}.${m}.${y}`, time: `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`,
-      student: x.name, group: g.name, month: `${MON[+m - 1][0].toUpperCase() + MON[+m - 1].slice(1)} ${y}`, mode: pi.perLesson ? "Davomat bo'yicha" : "Oylik",
+      student: x.name, group: g.name, month: (pm => `${MON[+pm.slice(5, 7) - 1][0].toUpperCase() + MON[+pm.slice(5, 7) - 1].slice(1)} ${pm.slice(0, 4)}`)(payMon(p)), mode: pi.perLesson ? "Davomat bo'yicha" : "Oylik",
       price: mny(pi.gross || pi.fee) + " so'm", discount: pi.discount ? "-" + mny(pi.discount) + " so'm" : "", due: mny(pi.due) + " so'm",
       amount: mny(p.amount) + " so'm", method: p.method === "Karta" ? "Karta (terminal)" : p.method || "Naqd", left: mny(Math.max(0, pi.due - pi.paidSum - p.amount)) + " so'm",
       admin: p.admin || ADMINS()[0], note: p.note || "" };
@@ -2450,21 +2510,40 @@ class Component extends DCLogic {
     const payInfo = x => {
       const fee = toNum(x.fee || gById(x.g).fee);
       const per = Math.round(fee / MONTH_LESSONS / 1000) * 1000;
-      const cnt = ks => s.lessons.filter(l => l.g === x.g && l.status === "done" && l.date >= MONTH_START && s.att[l.id] && ks.includes(s.att[l.id][x.id])).length;
-      const attended = Math.min(MONTH_LESSONS, (x.baseAtt ?? 0) + cnt(["keldi", "kech"]));
-      const excused = (x.baseExc ?? 0) + cnt(["sababli"]);
-      const unexcused = (x.baseUnexc ?? 0) + cnt(["sababsiz"]);
       const perLesson = x.payMode === "davomat";
       const b = x.benefit || { type: "none" };
-      const gross = perLesson ? Math.max(0, fee - per * excused) : fee;
-      const discount = b.type === "kam" ? gross : b.type === "chegirma" ? Math.round(gross * (b.pct || 0) / 100 / 1000) * 1000 : 0;
-      const due = gross - discount;
-      if (b.type === "kam") return { fee, per, attended, excused, unexcused, perLesson, gross, discount, benefit: b, due: 0, paidSum: 0, remaining: 0, status: "free" };
-      const paidSum = (x.payments || []).filter(p => String(p.date) >= MONTH_START).reduce((a, p) => a + (Number(p.amount) || 0), 0);
-      const status = paidSum >= due && due > 0 ? "paid" : paidSum > 0 ? "partial" : "unpaid";
-      return { fee, per, attended, excused, unexcused, perLesson, gross, discount, benefit: b, due, paidSum, remaining: Math.max(0, due - paidSum), status };
+      const cnt = (mk, ks) => s.lessons.filter(l => l.g === x.g && l.status === "done" && String(l.date).slice(0, 7) === mk && s.att[l.id] && ks.includes(s.att[l.id][x.id])).length;
+      // Bitta oy hisobi
+      const one = mk => {
+        const cur = mk === MK;
+        const excused = (cur ? x.baseExc ?? 0 : 0) + cnt(mk, ["sababli"]);
+        const gross = perLesson ? Math.max(0, fee - per * excused) : fee;
+        const discount = b.type === "kam" ? gross : b.type === "chegirma" ? Math.round(gross * (b.pct || 0) / 100 / 1000) * 1000 : 0;
+        const skip = (x.skip || []).includes(mk);
+        const due = skip ? 0 : gross - discount;
+        const pays = (x.payments || []).filter(p => payMon(p) === mk);
+        const paid = pays.reduce((a, p) => a + (Number(p.amount) || 0), 0);
+        const status = b.type === "kam" ? "free" : skip ? "skip" : paid >= due && due > 0 ? "paid" : due === 0 ? "free" : paid > 0 ? "partial" : "unpaid";
+        return { mk, excused, gross, discount, due, paid, remaining: status === "free" || status === "skip" ? 0 : Math.max(0, due - paid), status, pays };
+      };
+      const months = monthsOf(x).map(one);
+      const C = months[months.length - 1] || one(MK);
+      const attended = Math.min(MONTH_LESSONS, (x.baseAtt ?? 0) + cnt(MK, ["keldi", "kech"]));
+      const unexcused = (x.baseUnexc ?? 0) + cnt(MK, ["sababsiz"]);
+      const debtMonths = months.filter(m => m.remaining > 0);
+      const debt = debtMonths.reduce((a, m) => a + m.remaining, 0);
+      // Umumiy holat (barcha oylar): qarzi bormi
+      const ostatus = b.type === "kam" ? "free" : debt === 0 ? "paid" : debtMonths.some(m => m.paid > 0) ? "partial" : "unpaid";
+      const base = { fee, per, attended, excused: C.excused, unexcused, perLesson, gross: C.gross, discount: C.discount, benefit: b, months, debtMonths, debt, ostatus,
+        oldest: debtMonths[0] ? debtMonths[0].mk : MK, debtLabel: debtMonths.map(m => mkShort(m.mk)).join(", ") };
+      if (b.type === "kam") return { ...base, due: 0, paidSum: 0, remaining: 0, status: "free" };
+      return { ...base, due: C.due, paidSum: C.paid, remaining: C.remaining, status: C.status === "skip" ? "free" : C.status };
     };
-    const ST = { free: ["Imtiyozli", "linear-gradient(180deg,#3ed17a,#1fa85a)"], paid: ["To'langan", "linear-gradient(180deg,#3ed17a,#1fa85a)"], partial: ["Qisman", "linear-gradient(180deg,#ffbf3a,#ff9500)"], unpaid: ["Qarzdor", "linear-gradient(180deg,#ff6b6b,#e8414a)"] };
+    // Kerakli oy uchun hisob (to'lov oynasi va chek uchun)
+    const monthPI = (x, mk) => { const P = payInfo(x); const m = P.months.find(z => z.mk === mk) || { mk, due: P.due, paid: 0, remaining: P.due, gross: P.gross, discount: P.discount, status: "unpaid" }; return { ...P, due: m.due, paidSum: m.paid, remaining: m.remaining, gross: m.gross, discount: m.discount, mk }; };
+    // Summani eng eski qarz oyidan boshlab taqsimlash (ota-ona ilovasidan to'lov uchun)
+    const allocate = (x, amount) => { const P = payInfo(x); const out = []; let left = amount; P.debtMonths.forEach(m => { if (left <= 0) return; const a = Math.min(left, m.remaining); out.push({ month: m.mk, amount: a }); left -= a; }); if (left > 0) out.push({ month: out.length ? out[out.length - 1].month : MK, amount: left }); return out; };
+    const ST = { skip: ["O'qimagan", "#3a4658"], free: ["Imtiyozli", "linear-gradient(180deg,#3ed17a,#1fa85a)"], paid: ["To'langan", "linear-gradient(180deg,#3ed17a,#1fa85a)"], partial: ["Qisman", "linear-gradient(180deg,#ffbf3a,#ff9500)"], unpaid: ["Qarzdor", "linear-gradient(180deg,#ff6b6b,#e8414a)"] };
     const METHODS = [{ k: "Naqd", icon: "ph-fill ph-money", c: "#3ed17a,#1fa85a", hint: "Naqd pul qo'lda qabul qilinadi va shu yerda qayd etiladi." },
       { k: "Karta", icon: "ph-fill ph-credit-card", c: "#b48cff,#7b4fe0", hint: "Markazdagi terminal orqali Uzcard yoki Humo karta bilan. Izohga chek raqamini yozing." }];
     METHODS[0].hint = "Naqd pul markazda administrator huzurida qabul qilinadi.";
@@ -2517,8 +2596,8 @@ class Component extends DCLogic {
       toggleLeft: () => this.setState({ showLeft: !s.showLeft }),
       leftMembers: leftList.map(x => ({ ...x, initials: ini(x.name), avatarStyle: av(x.id, 38) + ";opacity:0.7", leftReason: `Chiqarildi · ${x.leftReason || "sababsiz"}`,
         restore: () => { this.setState(st => ({ students: st.students.map(y => y.id === x.id ? { ...y, left: false } : y) })); this.flash(`${x.name} guruhga qaytarildi`); } })),
-      members: members.map(x => ({ ...x, coins: x.coins || 0, payModeShort: x.payMode === "davomat" ? "Davomat bo'yicha" : "Oylik", dueShort: money(payInfo(x).due) + " so'm", stLabel: ST[payInfo(x).status][0], stBg: ST[payInfo(x).status][1], initials: ini(x.name), avatarStyle: av(x.id), payLabel: ST[payInfo(x).status][0],
-        payStyle: `font-size:11px;font-weight:700;padding:4px 8px;border-radius:9px;background:${payInfo(x).status === "paid" ? "#2a3646" : payInfo(x).status === "free" ? "rgba(79,206,127,0.16);color:#4fce7f" : ST[payInfo(x).status][1]};color:#fff`,
+      members: members.map(x => ({ ...x, coins: x.coins || 0, payModeShort: x.payMode === "davomat" ? "Davomat bo'yicha" : "Oylik", dueShort: money(payInfo(x).due) + " so'm", stLabel: ST[payInfo(x).ostatus][0], stBg: ST[payInfo(x).ostatus][1], initials: ini(x.name), avatarStyle: av(x.id), payLabel: payInfo(x).debt > 0 && payInfo(x).debtMonths.length > 1 ? `Qarz · ${payInfo(x).debtLabel}` : ST[payInfo(x).ostatus][0],
+        payStyle: `font-size:11px;font-weight:700;padding:4px 8px;border-radius:9px;background:${payInfo(x).ostatus === "paid" ? "#2a3646" : payInfo(x).ostatus === "free" ? "rgba(79,206,127,0.16);color:#4fce7f" : ST[payInfo(x).ostatus][1]};color:#fff`,
         open: () => this.push("student", { studentId: x.id }) })),
       attend: () => { const l = this.lessonFor(G.id); l ? this.openAtt(l.id) : this.flash("Bu guruhda hali dars yo'q — jadvalga dars qo'shing"); },
       schedule: () => { const l = this.state.lessons.find(x => x.g === G.id && x.date >= TODAY); this.setState({ screen: "schedule", stack: [], day: l ? l.date : TODAY }); },
@@ -2574,23 +2653,57 @@ class Component extends DCLogic {
       isChegirma: PI.benefit.type === "chegirma",
       pcts: [10, 20, 30, 50].map(p => ({ label: p + "%", style: `height:36px;border-radius:11px;font-size:14px;font-weight:800;background:${PI.benefit.pct === p ? "#5aa9f2" : "#222c3a"};color:${PI.benefit.pct === p ? "#fff" : "#c9d3df"}`,
         pick: () => setStu({ benefit: { type: "chegirma", pct: p } }) })),
-      goPay: () => this.push("payment", { payForm: { amount: money(PI.remaining || PI.due), method: "Naqd", date: TODAY, note: "", notify: true } }),
+      goPay: () => { const mp = monthPI(X, PI.oldest); this.push("payment", { payForm: { amount: money(mp.remaining || mp.due), month: PI.oldest, method: "Naqd", date: TODAY, note: "", notify: true } }); },
       hasPayments: (X.payments || []).length > 0,
+      hasPastDebt: PI.debtMonths.some(m => m.mk < MK),
+      pastDebtLine: `Qarz: ${PI.debtMonths.map(m => `${mkLabel(m.mk)} ${money(m.remaining)}`).join(" · ")} — jami ${money(PI.debt)} so'm`,
+      hist: (() => {
+        const selMk = s.histMk && PI.months.some(m => m.mk === s.histMk) ? s.histMk : null;
+        const col = { paid: "#3ed17a", free: "#3ed17a", partial: "#ffbf3a", unpaid: "#ff6b6b", skip: "#5b6878" };
+        const ic = { paid: "ph-bold ph-check", free: "ph-bold ph-check", partial: "ph-bold ph-circle-half", unpaid: "ph-bold ph-x", skip: "ph-bold ph-minus" };
+        const sel = selMk ? PI.months.find(m => m.mk === selMk) : null;
+        const sinceOpts = []; for (let k = 12; k >= 0; k--) sinceOpts.push(mkAdd(MK, -k));
+        return {
+          cells: PI.months.slice().reverse().map(m => ({ label: mkShort(m.mk), year: m.mk.slice(2, 4) !== MK.slice(2, 4) ? "'" + m.mk.slice(2, 4) : "", icon: ic[m.status],
+            pick: () => this.setState({ histMk: selMk === m.mk ? null : m.mk }),
+            style: `flex:0 0 auto;width:58px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;border-radius:14px;color:#fff;background:${selMk === m.mk ? "#33425a" : "#2a3646"};border:2px solid ${selMk === m.mk ? col[m.status] : "transparent"}`,
+            dot: `width:26px;height:26px;border-radius:50%;background:${col[m.status]};display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff` })),
+          hasSel: !!sel,
+          sel: sel ? { title: mkLabel(sel.mk), status: ST[sel.status][0], statusStyle: `font-size:12px;font-weight:700;padding:5px 9px;border-radius:9px;color:#fff;background:${ST[sel.status][1]}`,
+            due: money(sel.due) + " so'm", paid: money(sel.paid) + " so'm", left: money(sel.remaining) + " so'm",
+            pays: sel.pays.map(p => `${money(p.amount)} so'm · ${fmtDate(p.date)} · ${p.method || "Naqd"}`), hasPays: sel.pays.length > 0,
+            canPay: sel.remaining > 0,
+            pay: () => this.push("payment", { payForm: { amount: money(sel.remaining), month: sel.mk, method: "Naqd", date: TODAY, note: "", notify: true } }),
+            skipLabel: sel.status === "skip" ? "O'qigan deb qaytarish" : "Bu oy o'qimagan",
+            toggleSkip: () => { const sk = X.skip || []; setStu({ skip: sk.includes(sel.mk) ? sk.filter(k => k !== sel.mk) : [...sk, sel.mk] }); } } : {},
+          since: sinceOf(X), sinceOpts: sinceOpts.map(k => ({ k, label: mkLabel(k), sel: k === sinceOf(X) })),
+          onSince: e => { setStu({ since: e.target.value }); this.setState({ histMk: null }); this.flash("Boshlagan oy: " + mkLabel(e.target.value)); }
+        };
+      })(),
       payments: (X.payments || []).map((p, i, arr) => { const m = METHODS.find(z => z.k === p.method) || METHODS[0];
+        const pm = payMon(p);
         return { ...p, amountLabel: money(p.amount) + " so'm", icon: m.icon, iconWrap: iw(m.c, 34, 11), noteSuffix: p.note ? " · " + p.note : "", date: fmtDate(p.date),
+          month_: pm, forMon: mkLabel(pm) + " uchun", monOpts: [...new Set([...monthsOf(X), mkAdd(MK, 1), pm])].sort().map(k => ({ k, label: mkLabel(k) + " uchun", sel: k === pm })),
+          onMon: e => { const v = e.target.value; setStu({ payments: arr.map((q, j) => j === i ? { ...q, month: v } : q) }); this.flash(`To'lov ${mkLabel(v)} oyiga o'tkazildi`); },
           noteSuffix: (p.admin ? " · " + p.admin : "") + (p.note ? " · " + p.note : ""),
           rowStyle: `display:flex;gap:10px;align-items:center;padding:10px 0;${i < arr.length - 1 ? "border-bottom:1px solid #2f3b4b" : ""}`,
           remove: () => { setStu({ payments: arr.filter((_, j) => j !== i) }); this.flash("To'lov o'chirildi"); } }; })
     };
-    const F = s.payForm || { amount: "", method: "Naqd", date: TODAY, note: "", notify: true };
+    const F0 = s.payForm || { amount: "", method: "Naqd", date: TODAY, note: "", notify: true };
+    const F = { ...F0, month: F0.month || PI.oldest };
+    const FPI = monthPI(X, F.month);
     const setPF = p => this.setState(st => ({ payForm: { ...st.payForm, ...p } }));
     const curM = METHODS.find(m => m.k === F.method) || METHODS[0];
     const pay = { name: X.name, initials: ini(X.name), avatarStyle: av(X.id, 46), modeLabel: PI.perLesson ? "Davomat bo'yicha" : "Oylik (to'liq)",
-      remaining: money(PI.remaining), amount: F.amount, date: F.date, note: F.note, notify: F.notify, methodHint: curM.hint,
+      remaining: money(FPI.remaining), monLabel: mkLabel(F.month), totalDebt: PI.debt > FPI.remaining ? `Jami qarz: ${money(PI.debt)} so'm (${PI.debtLabel})` : "",
+      months: [...new Set([...PI.debtMonths.map(m => m.mk), MK, mkAdd(MK, 1)])].sort().map(k => { const mp = monthPI(X, k);
+        return { label: mkLabel(k), sub: mp.remaining > 0 ? money(mp.remaining) : mp.status === "paid" || mp.status === "free" ? "to'langan" : "oldindan",
+          pick: () => setPF({ month: k, amount: money(mp.remaining || mp.due) }),
+          style: `flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 12px;border-radius:13px;background:${F.month === k ? "#fff" : "#222c3a"};color:${F.month === k ? "#14202e" : "#fff"}` }; }), amount: F.amount, date: F.date, note: F.note, notify: F.notify, methodHint: curM.hint,
       admins: ADMINS(), admin: F.admin || ADMINS()[0], onAdmin: e => setPF({ admin: e.target.value }),
       onAmount: e => setPF({ amount: money(toNum(e.target.value) || "").replace(/^0$/, "") }),
       onDate: e => setPF({ date: e.target.value }), onNote: e => setPF({ note: e.target.value }), onNotify: e => setPF({ notify: e.target.checked }),
-      quick: [["Qolgani", PI.remaining], ["To'liq oy", PI.due], ["Yarmi", Math.round(PI.due / 2000) * 1000]].filter(([, v]) => v > 0).map(([l, v]) => ({ label: `${l} · ${money(v)}`, pick: () => setPF({ amount: money(v) }) })),
+      quick: [["Qolgani", FPI.remaining], ["To'liq oy", FPI.due], ["Yarmi", Math.round(FPI.due / 2000) * 1000]].filter(([, v]) => v > 0).map(([l, v]) => ({ label: `${l} · ${money(v)}`, pick: () => setPF({ amount: money(v) }) })),
       methods: METHODS.map(m => ({ label: m.k, icon: m.icon, iconWrap: iw(m.c, 40, 20), pick: () => setPF({ method: m.k }),
         style: `height:92px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:${F.method === m.k ? "#14202e" : "#fff"};background:${F.method === m.k ? "#fff" : "#222c3a"};border:1px solid ${F.method === m.k ? "#fff" : "#2c3747"};box-shadow:${F.method === m.k ? "0 8px 18px rgba(0,0,0,0.15)" : "none"}` }))
     };
@@ -2599,8 +2712,8 @@ class Component extends DCLogic {
       if (!amt) { this.flash("To'lov summasini kiriting"); return; }
       const base = X.payments || [];
       const adm = F.admin || ADMINS()[0];
-      const newP = { amount: amt, method: F.method, date: F.date || TODAY, note: F.note, admin: adm };
-      const rc = this.makeReceipt(X, newP, PI, base.length + 1);
+      const newP = { amount: amt, method: F.method, date: F.date || TODAY, month: F.month, note: F.note, admin: adm };
+      const rc = this.makeReceipt(X, newP, FPI, base.length + 1);
       setStu({ payments: [...base, { ...newP, receipt: rc }] });
       this.setState({ receipt: rc });
       this.back(); if (false) this.flash(`${money(amt)} so'm qabul qilindi (${F.method}, ${adm})${F.notify ? " · chek yuborildi" : ""}`);
@@ -2657,7 +2770,7 @@ class Component extends DCLogic {
         { k: "m1", date: "1-" + NEXT_MON, hint: "oylik prognoz", day: 1, monthly: true }
       ];
       const D = DAYSIM.find(d => d.k === s.botDay) || DAYSIM[0];
-      const unpaid = PI.status !== "paid" && PI.status !== "free";
+      const unpaid = PI.debt > 0;
       const msgs = [];
       const who = toParent ? `Farzandingiz ${X.name}` : X.name;
       if (cfg.daily && !D.monthly) {
@@ -2665,13 +2778,13 @@ class Component extends DCLogic {
           lines: [{ k: "O'quvchi:", v: X.name }, { k: "Davomat:", v: ATTX[demoSt] + (tl ? ` (${tl.time})` : "") }, { k: "Bahosi:", v: grade ? String(grade) : "—" }, { k: "Uyga vazifasi:", v: hwTxt }, { k: "Bugungi coin:", v: `+${coinToday} (jami ${X.coins || 0})` }],
           buttons: [] };
         if (unpaid && D.day >= 8 && D.day <= 15 && cfg.payRemind) {
-          m.note = `To'lov eslatmasi: ${MON_NAME} oyi uchun ${money(PI.remaining)} so'm. To'lov muddati ${PAYDAY}-${MON_NAME}, ${PAYDAY - D.day} kun qoldi.`;
+          m.note = `To'lov eslatmasi: ${MON_NAME} oyi uchun ${money(PI.debt)} so'm. To'lov muddati ${PAYDAY}-${MON_NAME}, ${PAYDAY - D.day} kun qoldi.`;
           m.noteStyle = "margin-top:4px;background:rgba(255,191,58,0.16);border-left:3px solid #ffbf3a;border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.4;color:#ffe2a3";
           m.note += " To'lov markazda, administrator huzurida qabul qilinadi.";
           m.buttons = [{ label: "Markaz manzili" }, { label: "Administrator" }];
         }
         if (unpaid && D.day > 15 && cfg.overdue) {
-          m.note = `Diqqat: ${MON_NAME} oyi to'lovi muddati ${D.day - PAYDAY} kun o'tdi. Qarzdorlik: ${money(PI.remaining)} so'm. Iltimos, markazga kelib kurs to'lovini to'lang.`;
+          m.note = `Diqqat: ${MON_NAME} oyi to'lovi muddati ${D.day - PAYDAY} kun o'tdi. Qarzdorlik: ${money(PI.debt)} so'm${PI.debtMonths.length > 1 ? ` (${PI.debtLabel})` : ""}. Iltimos, markazga kelib kurs to'lovini to'lang.`;
           m.noteStyle = "margin-top:4px;background:rgba(255,107,107,0.16);border-left:3px solid #ff6b6b;border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.4;color:#ffc2c2";
           m.buttons = [{ label: "Markaz manzili" }, { label: "Administrator" }];
         }
@@ -2720,11 +2833,11 @@ class Component extends DCLogic {
       onCall: e => { const n = (X.pphone || "").replace(/[^\d+]/g, ""); if (!n) { e.preventDefault(); this.flash("Ota-ona raqami kiritilmagan"); return; } this.flash("Qo'ng'iroq: " + X.pphone); },
       onWrite: e => { if (!X.tg) { e.preventDefault(); this.flash("Telegram ID kiritilmagan"); return; } const w = window.Telegram && window.Telegram.WebApp; if (w && w.openTelegramLink) { e.preventDefault(); w.openTelegramLink("tg://user?id=" + X.tg); } },
       statRows: (() => { const myHw = (s.hw || []).filter(h => h.sid === X.id); const T2 = (s.tasks || []).filter(t => t.g === X.g).length; const acc = myHw.filter(h => h.status === "accepted").length;
-        const paid = PI.status === "paid" || PI.status === "free";
-        const L2 = [["D", "Davomat", X.att != null ? X.att + "%" : "—", "#4fce7f"], ["B", "O'rtacha baho", X.avg != null && X.avg !== "" ? String(X.avg) : "—", "#f2a321"], ["V", "Uyga vazifalar", `${acc} / ${Math.max(T2, myHw.length)}`, "#5aa9f2"], ["C", "Coinlar", String(X.coins || 0), "#c08bff"], ["T", MON_CAP + " to'lovi", paid ? "To'langan" : PI.status === "partial" ? "Qisman" : "Qarzdor", paid ? "#4fce7f" : "#ef5b5b"]];
+        const paid = PI.ostatus === "paid" || PI.ostatus === "free";
+        const L2 = [["D", "Davomat", X.att != null ? X.att + "%" : "—", "#4fce7f"], ["B", "O'rtacha baho", X.avg != null && X.avg !== "" ? String(X.avg) : "—", "#f2a321"], ["V", "Uyga vazifalar", `${acc} / ${Math.max(T2, myHw.length)}`, "#5aa9f2"], ["C", "Coinlar", String(X.coins || 0), "#c08bff"], ["T", "To'lov", paid ? "To'langan" : PI.debtMonths.length > 1 ? `Qarz: ${PI.debtLabel}` : PI.ostatus === "partial" ? "Qisman" : "Qarzdor", paid ? "#4fce7f" : "#ef5b5b"]];
         return L2.map(([ch, label, value, c], i) => ({ ch, label, value, dot: `width:30px;height:30px;border-radius:9px;background:${c};color:#0f1720;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0`,
           line: `flex:1;display:flex;align-items:center;gap:8px;min-height:50px;padding-right:14px;${i < L2.length - 1 ? "border-bottom:1px solid #2f3b4b" : ""}`, valStyle: `font-size:15.5px;font-weight:700;color:${i === 4 ? c : "#c9d3df"}` })); })(),
-      stats: [{ value: X.att + "%", label: "Davomat" }, { value: X.avg, label: "O'rtacha baho" }, { value: PI.status === "paid" || PI.status === "free" ? "To'langan" : PI.status === "partial" ? "Qisman" : "Qarzdor", label: MON_CAP + " to'lovi" }],
+      stats: [{ value: X.att + "%", label: "Davomat" }, { value: X.avg, label: "O'rtacha baho" }, { value: PI.ostatus === "paid" || PI.ostatus === "free" ? "To'langan" : PI.ostatus === "partial" ? "Qisman" : "Qarzdor", label: "To'lov holati" }],
       sections: [
         { title: "Mini app", rows: rows([["Kirish paroli", X.pw || "—"], ["Botdagi birinchi xabar", X.botMsg === "pending" ? "⏳ Botga kirishini kutmoqda" : "✓ Yuborilgan"]]) },
         { title: "Shaxsiy ma'lumot", rows: rows([["Telefon", X.phone], ["Tug'ilgan sana", X.birth ? fmtDate(X.birth) : "—"], ["Ustozi", X.teacher || s.teacher.name], ["Telegram ID", X.tg || "—"]]) },
@@ -2855,16 +2968,16 @@ class Component extends DCLogic {
           style: `height:42px;border-radius:12px;font-size:13px;font-weight:700;background:${d.reason === r ? "#5aa9f2" : "#2a3646"};color:${d.reason === r ? "#fff" : "#c9d3df"}` })),
         isAdd: d.mode === "add", isCancel: d.mode === "cancel", hasTime: d.mode === "add" || d.mode === "move",
         title: { move: "Darsni ko'chirish", cancel: "Darsni bekor qilish", add: "Qo'shimcha dars", delGroup: "Guruhni o'chirish", removeStudent: "Kursdan chiqarish", parentPay: "Kurs to'lovi" }[d.mode],
-        sub: d.mode === "parentPay" ? `${ME.name} · ${MON_NAME} oyi · ${money(MPI.remaining)} so'm` : ds ? `${ds.name} "${gById(ds.g).name}" guruhidan chiqariladi. Keyin guruh sahifasidan qaytarish mumkin.` : dg ? `"${dg.name}" guruhi, uning ${s.students.filter(x => x.g === dg.id).length} o'quvchisi va dars jadvali o'chiriladi. Buni qaytarib bo'lmaydi.` : l ? `${gById(l.g).name} · ${l.time}, ${dayLabel(l.date)}` : "Guruh, sana va vaqtni tanlang",
-        cta: { move: "Ko'chirish", cancel: "Bekor qilish", add: "Qo'shish", delGroup: "O'chirish", removeStudent: "Chiqarish", parentPay: `${money(MPI.remaining)} so'm to'lash` }[d.mode],
+        sub: d.mode === "parentPay" ? `${ME.name} · ${MPI.debtLabel || MON_CAP} · ${money(MPI.debt)} so'm` : ds ? `${ds.name} "${gById(ds.g).name}" guruhidan chiqariladi. Keyin guruh sahifasidan qaytarish mumkin.` : dg ? `"${dg.name}" guruhi, uning ${s.students.filter(x => x.g === dg.id).length} o'quvchisi va dars jadvali o'chiriladi. Buni qaytarib bo'lmaydi.` : l ? `${gById(l.g).name} · ${l.time}, ${dayLabel(l.date)}` : "Guruh, sana va vaqtni tanlang",
+        cta: { move: "Ko'chirish", cancel: "Bekor qilish", add: "Qo'shish", delGroup: "O'chirish", removeStudent: "Chiqarish", parentPay: `${money(MPI.debt)} so'm to'lash` }[d.mode],
         ctaStyle: `height:50px;border-radius:16px;color:#fff;font-size:16px;font-weight:700;background:${d.mode === "cancel" || d.mode === "delGroup" || d.mode === "removeStudent" ? "#ef5b5b" : "#5aa9f2"}`,
         onGroup: e => setD({ group: e.target.value }), onDate: e => setD({ date: e.target.value }), onTime: e => setD({ time: e.target.value }),
         onReason: e => setD({ reason: e.target.value }), onNotify: e => setD({ notify: e.target.checked }),
         confirm: () => {
           if (d.mode === "parentPay") {
             const base = ME.payments || [];
-            this.setState(st => ({ students: st.students.map(y => y.id === ME.id ? { ...y, payments: [...base, { amount: MPI.remaining, method: d.pm || "Click", date: TODAY, note: "Ota-ona ilovasi orqali" }] } : y), dialog: null }));
-            this.flash(`${money(MPI.remaining)} so'm to'landi (${d.pm || "Click"}). Rahmat!`); return;
+            this.setState(st => ({ students: st.students.map(y => y.id === ME.id ? { ...y, payments: [...base, ...allocate(ME, MPI.debt).map(a => ({ amount: a.amount, month: a.month, method: d.pm || "Click", date: TODAY, note: "Ota-ona ilovasi orqali" }))] } : y), dialog: null }));
+            this.flash(`${money(MPI.debt)} so'm to'landi (${d.pm || "Click"}). Rahmat!`); return;
           }
           if (d.mode === "removeStudent") {
             this.setState(st => ({ students: st.students.map(x => x.id === d.sid ? { ...x, left: true, leftReason: d.reason } : x), dialog: null }));
@@ -3019,7 +3132,7 @@ class Component extends DCLogic {
     const myRank = mPeers.findIndex(p => p.id === ME.id) + 1;
     const TASKS = (s.tasks || []).filter(t => t.g === ME.g).slice().reverse().map(t => ({ ...t, due: t.due ? dayLabel(t.due) : "muddatsiz" }));
     const TST = { none: ["Topshirilmagan", "#2a3646"], new: ["Tekshirilmoqda", "linear-gradient(180deg,#ffbf3a,#ff9500)"], accepted: ["Qabul qilindi", "linear-gradient(180deg,#3ed17a,#1fa85a)"], rejected: ["Rad etildi", "linear-gradient(180deg,#ff6b6b,#e8414a)"] };
-    const unpaidMe = MPI.status !== "paid" && MPI.status !== "free";
+    const unpaidMe = MPI.debt > 0;
     const daysLeft = PAYDAY - +TODAY.slice(8, 10);
     const me = { ...ME, coins: ME.coins || 0, first: ME.name.split(" ")[0], initials: ini(ME.name), avatarStyle: av(ME.id, 48) + ";border:2px solid rgba(255,255,255,0.8)", group: MEG.name, icon: MEG.icon, groupIcon: iw(MEG.c, 44, 14),
       rank: myRank, peersCount: mPeers.length,
@@ -3061,7 +3174,7 @@ class Component extends DCLogic {
       hasReceipt: (ME.payments || []).some(p => p.receipt),
       openReceipt: () => { const last = [...(ME.payments || [])].reverse().find(p => p.receipt);
         if (last) this.setState({ receipt: { ...last.receipt, key: Date.now() } }); },
-      unpaid: unpaidMe, remaining: money(MPI.remaining), paidSum: money(MPI.paidSum), due: money(MPI.due),
+      unpaid: unpaidMe, remaining: money(MPI.debt), paidSum: money(MPI.paidSum), due: money(MPI.due),
       deadline: !unpaidMe ? "to'langan" : daysLeft >= 0 ? `muddat ${PAYDAY}-${MON_NAME} · ${daysLeft} kun qoldi` : `muddat ${-daysLeft} kun o'tdi`,
       payMode: MPI.perLesson ? "davomat bo'yicha" : "oylik to'liq", payStatus: ST[MPI.status][0],
       payHero: `border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 28px rgba(0,0,0,0.18);background:${unpaidMe ? "linear-gradient(135deg,#ff8a5b,#e8414a)" : "linear-gradient(135deg,#3ed17a,#1fa85a)"}`,
@@ -3079,7 +3192,7 @@ class Component extends DCLogic {
       })(),
       msgs: [
         ...s.outbox.filter(o => o.g === ME.g).reverse().map(o => ({ icon: "ph-fill ph-calendar-x", iconWrap: iw("#ff6b6b,#e8414a", 36, 12), title: o.newWhen ? "Dars ko'chirildi" : "Dars bekor qilindi", time: o.time, text: `${MEG.name}: ${o.when}${o.newWhen ? " → " + o.newWhen : ""}${o.reason ? ". Sabab: " + o.reason : ""}` })),
-        ...(unpaidMe ? [{ icon: "ph-fill ph-wallet", iconWrap: iw("#ffbf3a,#ff9500", 36, 12), title: "To'lov eslatmasi", time: "bugun 20:00", text: `${MON_CAP} oyi uchun ${money(MPI.remaining)} so'm. Muddat ${PAYDAY}-${MON_NAME}. To'lov markazda, administrator huzurida.` }] : []),
+        ...(unpaidMe ? [{ icon: "ph-fill ph-wallet", iconWrap: iw("#ffbf3a,#ff9500", 36, 12), title: "To'lov eslatmasi", time: "bugun 20:00", text: `${MPI.debtLabel || MON_CAP} uchun ${money(MPI.debt)} so'm. Muddat ${PAYDAY}-${MON_NAME}. To'lov markazda, administrator huzurida.` }] : []),
         { icon: "ph-fill ph-clipboard-text", iconWrap: iw("#4fb0ff,#1f7fea", 36, 12), title: "Kunlik hisobot · " + LBL.dnum, time: "kecha 20:00", text: `Davomat: ${ATTW[tSt]} · Baho: ${tGr} · Coin +2` },
         { icon: "ph-fill ph-chart-line-up", iconWrap: iw("#b48cff,#7b4fe0", 36, 12), title: PREV_CAP + " oyi natijalari", time: "1-" + MON_NAME, text: MR ? `Davomat ${MR.attPct}%, o'rtacha baho ${MR.avgGrade}. Prognoz: ${MR.levelLabel.toLowerCase()}.` : "" }
       ]
@@ -3252,10 +3365,12 @@ class Component extends DCLogic {
       const act = s.students.filter(x => !x.left && GROUPS.some(g => g.id === x.g && !g.archived));
       const pis = act.map(x => ({ x, pi: payInfo(x) }));
       const allPays = s.students.flatMap(x => (x.payments || []).map(p => ({ ...p, sid: x.id })));
+      // Kassaga tushgan — shu oyda qabul qilingan pul (sanasi bo'yicha). Yig'ilgan — aynan shu oy uchun to'langan pul.
       const income = allPays.filter(p => String(p.date) >= MONTH_START).reduce((a, p) => a + (Number(p.amount) || 0), 0);
+      const collected = allPays.filter(p => payMon(p) === MK).reduce((a, p) => a + (Number(p.amount) || 0), 0);
       const expected = pis.reduce((a, { pi }) => a + (pi.due || 0), 0);
-      const debt = pis.filter(({ pi }) => pi.remaining > 0 && pi.status !== "free").sort((a, b) => b.pi.remaining - a.pi.remaining);
-      const debtSum = debt.reduce((a, { pi }) => a + pi.remaining, 0);
+      const debt = pis.filter(({ pi }) => pi.debt > 0).sort((a, b) => b.pi.debt - a.pi.debt);
+      const debtSum = debt.reduce((a, { pi }) => a + pi.debt, 0);
       const monthLs = s.lessons.filter(l => l.date >= MONTH_START && l.date <= TODAY && s.att[l.id]);
       const attOf = ls => { let c = 0, t = 0; ls.forEach(l => Object.entries(s.att[l.id] || {}).forEach(([sid, v]) => { t++; if (v === "keldi" || v === "kech") c++; })); return t ? Math.round(c / t * 100) : null; };
       const avgAtt = attOf(monthLs);
@@ -3273,8 +3388,8 @@ class Component extends DCLogic {
       dash = {
         show: true,
         kpis: [
-          { l: `${MON_CAP} daromadi`, v: short(income), s: `${money(income)} so'm`, c: "#3ed17a,#1fa85a", icon: "ph-fill ph-money" },
-          { l: "Kutilayotgan", v: short(expected), s: expected ? `${Math.round(income / expected * 100)}% yig'ildi` : "—", c: "#4fb0ff,#1f7fea", icon: "ph-fill ph-target" },
+          { l: `Kassaga tushgan · ${MON_CAP}`, v: short(income), s: `${money(income)} so'm`, c: "#3ed17a,#1fa85a", icon: "ph-fill ph-money" },
+          { l: `${MON_CAP} uchun yig'ildi`, v: short(collected), s: expected ? `${short(expected)} dan ${Math.round(collected / expected * 100)}%` : "—", c: "#4fb0ff,#1f7fea", icon: "ph-fill ph-target" },
           { l: "Qarzdorlar", v: String(debt.length), s: `${money(debtSum)} so'm`, c: "#ff8a5b,#e8414a", icon: "ph-fill ph-warning-circle" },
           { l: "O'quvchilar", v: String(act.length), s: `${GROUPS.filter(g => !g.archived).length} guruh · ${TCH.length + 1} ustoz`, c: "#b48cff,#7b4fe0", icon: "ph-fill ph-student" },
           { l: "Davomat (oy)", v: avgAtt === null ? "—" : avgAtt + "%", s: `${monthLs.length} ta dars`, c: "#ffbf3a,#ff9500", icon: "ph-fill ph-list-checks" },
@@ -3282,7 +3397,7 @@ class Component extends DCLogic {
         ].map(k => ({ ...k, iconStyle: iw(k.c, 36, 11) })),
         months: months.map(m => ({ ...m, v: m.sum ? short(m.sum) : "", barStyle: `width:100%;max-width:34px;height:${Math.max(4, Math.round(m.sum / maxM * 110))}px;border-radius:8px 8px 3px 3px;background:${m.cur ? "linear-gradient(180deg,#ffd66b,#ff9500)" : "#3a4658"}` })),
         groups: grpAtt.map(g => ({ ...g, label: g.pct + "%", barStyle: `height:100%;width:${g.pct}%;border-radius:6px;background:${g.pct >= 85 ? "#3ed17a" : g.pct >= 60 ? "#ffbf3a" : "#ff6b6b"}` })), hasGroups: grpAtt.length > 0,
-        debtors: debt.slice(0, 15).map(({ x, pi }) => ({ name: x.name, group: gById(x.g).name, sum: money(pi.remaining) + " so'm", status: pi.status === "partial" ? "Qisman" : "To'lamagan",
+        debtors: debt.slice(0, 15).map(({ x, pi }) => ({ name: x.name, group: gById(x.g).name, sum: money(pi.debt) + " so'm", status: pi.debtLabel + (pi.ostatus === "partial" ? " · qisman" : ""),
           remind: async () => { const r = await this.call("remind", { sid: x.id }); this.flash(r.message || (r.ok ? "Eslatma yuborildi" : "Yuborilmadi")); },
           open: () => this.push("student", { studentId: x.id }) })),
         hasDebtors: debt.length > 0, noDebtors: debt.length === 0, moreDebtors: debt.length > 15 ? `Yana ${debt.length - 15} ta…` : "",
@@ -3661,7 +3776,7 @@ class Component extends DCLogic {
         const M = ["Yanvar", "Fevral", "Mart", "Aprel", "May", "Iyun", "Iyul", "Avgust", "Sentabr", "Oktabr", "Noyabr", "Dekabr"];
         const mon = TODAY.slice(0, 7); let came = 0, all = 0, tc = 0, ta = 0;
         s.lessons.forEach(l => { const a = s.att && s.att[l.id]; if (!a) return; Object.values(a).forEach(v => { const ok = v === "keldi" || v === "kech"; if (l.date && l.date.slice(0, 7) === mon) { all++; if (ok) came++; } if (l.date === TODAY) { ta++; if (ok) tc++; } }); });
-        let debtN = 0; try { debtN = s.students.filter(x => !x.left).filter(x => { const pi = payInfo(x); return pi.remaining > 0 && pi.status !== "free"; }).length; } catch (e) {}
+        let debtN = 0; try { debtN = s.students.filter(x => !x.left).filter(x => { return payInfo(x).debt > 0; }).length; } catch (e) {}
         const grN = GROUPS.filter(g => !g.archived).length, stN = s.students.filter(x => !x.left).length;
         const nowL = today.find(l => l.status === "now");
         const row = (icon, label, note, c, go, show = true) => ({ icon, label, note: String(note || ""), c, go, show });
