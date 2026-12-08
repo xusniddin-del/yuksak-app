@@ -43,41 +43,57 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 </helmet>
 <div style="height:100dvh;display:flex;justify-content:center;background:#10151f">
 <sc-if value="{{ side.on }}" hint-placeholder-val="{{ false }}">
-  <div style="width:340px;flex-shrink:0;height:100dvh;background:#17202c;border-right:1px solid #263140;display:flex;flex-direction:column;color:#fff">
-    <div style="display:flex;align-items:center;gap:10px;padding:16px 16px 10px">
-      <img src="logo.jpg" alt="" style="width:40px;height:40px;border-radius:12px;object-fit:cover">
-      <div style="display:flex;flex-direction:column;min-width:0"><span style="font-size:17px;font-weight:800">USTOZIM APP</span><span style="font-size:12.5px;color:#8b9bb0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ side.who }}</span></div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:2px;padding:4px 10px 10px;border-bottom:1px solid #263140">
-      <sc-for list="{{ side.nav }}" as="n" hint-placeholder-count="6">
-        <button onClick="{{ n.go }}" style="{{ n.style }}"><i class="{{ n.icon }}" style="font-size:20px;width:24px"></i><span>{{ n.label }}</span></button>
-      </sc-for>
-    </div>
-    <sc-if value="{{ side.chatArea }}" hint-placeholder-val="{{ false }}">
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px 6px">
-        <span style="font-size:13px;font-weight:800;color:#8b9bb0;letter-spacing:0.3px">CHATLAR</span>
-        <button onClick="{{ v3.roomsV.newChat }}" aria-label="Yangi suhbat" style="height:32px;border-radius:10px;padding:0 10px;background:#2a3646;color:#5aa9f2;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px"><i class="ph-bold ph-pencil-simple-line"></i>Yangi</button>
+  <div style="width:74px;flex-shrink:0;height:100dvh;background:#121922;display:flex;flex-direction:column;align-items:stretch;color:#fff;overflow-y:auto">
+    <button onClick="{{ side.openMenu }}" aria-label="Menyu" style="height:58px;flex-shrink:0;background:transparent;color:#aab6c4;display:flex;align-items:center;justify-content:center"><i class="ph-bold ph-list" style="font-size:24px"></i></button>
+    <sc-for list="{{ side.nav }}" as="n" hint-placeholder-count="6">
+      <button onClick="{{ n.go }}" title="{{ n.label }}" style="{{ n.style }}"><i class="{{ n.icon }}" style="font-size:24px"></i><span style="font-size:11px;font-weight:600;white-space:nowrap">{{ n.label }}</span></button>
+    </sc-for>
+  </div>
+  <sc-if value="{{ side.hasList }}" hint-placeholder-val="{{ false }}">
+    <div style="{{ side.listStyle }}">
+      <div style="height:58px;flex-shrink:0;display:flex;align-items:center;gap:8px;padding:0 12px">
+        <div style="flex:1;height:38px;border-radius:19px;background:#242f3d;display:flex;align-items:center;gap:8px;padding:0 14px;color:#7d8ea3">
+          <i class="ph-bold ph-magnifying-glass" style="font-size:16px"></i>
+          <input value="{{ side.q }}" onChange="{{ side.onQ }}" placeholder="Qidirish" class="lt" style="flex:1;min-width:0;height:36px;border:none;background:transparent;color:#fff;font:inherit;font-size:14.5px;outline:none">
+        </div>
+        <button onClick="{{ v3.roomsV.newChat }}" title="Yangi suhbat" aria-label="Yangi suhbat" style="width:38px;height:38px;border-radius:50%;background:transparent;color:#aab6c4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ph-bold ph-pencil-simple-line" style="font-size:20px"></i></button>
       </div>
-      <div style="flex:1;overflow-y:auto;padding:0 8px 12px;display:flex;flex-direction:column;gap:2px">
-        <sc-if value="{{ v3.roomsV.loading }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#8b9bb0;padding:12px">Yuklanmoqda…</span></sc-if>
-        <sc-for list="{{ v3.roomsV.all }}" as="r" hint-placeholder-count="5">
+      <div style="flex:1;overflow-y:auto;padding:0 6px 12px;display:flex;flex-direction:column">
+        <sc-if value="{{ v3.roomsV.loading }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#8b9bb0;padding:14px">Yuklanmoqda…</span></sc-if>
+        <sc-if value="{{ side.noRooms }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#8b9bb0;padding:14px">Hech narsa topilmadi</span></sc-if>
+        <sc-for list="{{ side.rooms }}" as="r" hint-placeholder-count="6">
           <button onClick="{{ r.open }}" style="{{ r.rowStyle }}">
-            <sc-if value="{{ r.isGroup }}" hint-placeholder-val="{{ true }}"><span style="{{ r.iconStyle }}"><i class="{{ r.icon }}" style="font-size:22px"></i></span></sc-if>
+            <sc-if value="{{ r.isGroup }}" hint-placeholder-val="{{ true }}"><span style="{{ r.iconStyle }}"><i class="{{ r.icon }}" style="font-size:24px"></i></span></sc-if>
             <sc-if value="{{ r.isDM }}" hint-placeholder-val="{{ false }}"><span style="{{ r.iconStyle }}">{{ r.initials }}</span></sc-if>
-            <div style="display:flex;flex-direction:column;flex:1;min-width:0;gap:2px">
-              <div style="display:flex;gap:6px;align-items:center"><span style="font-size:15px;font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.name }}</span><span style="font-size:11px;color:#8b9bb0">{{ r.time }}</span></div>
-              <span style="font-size:13px;color:#a9b6c6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.lastLine }}</span>
+            <div style="display:flex;flex-direction:column;flex:1;min-width:0;gap:3px">
+              <div style="display:flex;gap:6px;align-items:center"><span style="font-size:15px;font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.name }}</span><span style="{{ r.timeStyle }}">{{ r.time }}</span></div>
+              <span style="{{ r.lastStyle }}">{{ r.lastLine }}</span>
             </div>
           </button>
         </sc-for>
       </div>
-    </sc-if>
-    <sc-if value="{{ side.noChat }}" hint-placeholder-val="{{ true }}"><div style="flex:1"></div></sc-if>
-  </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ side.menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ side.closeMenu }}" style="position:fixed;inset:0;z-index:50;background:rgba(0,0,0,0.45)">
+      <div onClick="{{ stop }}" style="position:absolute;left:0;top:0;bottom:0;width:290px;background:#17212b;color:#fff;display:flex;flex-direction:column;box-shadow:6px 0 24px rgba(0,0,0,0.4)">
+        <div style="padding:22px 20px 16px;border-bottom:1px solid #0f151c;display:flex;flex-direction:column;gap:12px">
+          <div style="{{ side.meAv }}">{{ side.meIni }}</div>
+          <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15.5px;font-weight:700">{{ side.meName }}</span><span style="font-size:13px;color:#5aa9f2">{{ side.who }}</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;padding:8px 0">
+          <sc-for list="{{ side.menu }}" as="m" hint-placeholder-count="3">
+            <button onClick="{{ m.go }}" style="height:46px;display:flex;align-items:center;gap:22px;padding:0 22px;background:transparent;color:#e6ebf1;font-size:14.5px;font-weight:600;text-align:left"><i class="{{ m.icon }}" style="font-size:21px;color:#8b9bb0"></i>{{ m.label }}</button>
+          </sc-for>
+        </div>
+        <div style="margin-top:auto;padding:16px 22px;font-size:12px;color:#5f7083;line-height:1.5">USTOZIM APP · Yuksak ta'lim<br>{{ side.ver }}</div>
+      </div>
+    </div>
+  </sc-if>
 </sc-if>
-<div style="flex:1;min-width:0;display:flex;justify-content:center">
+<div style="{{ stageStyle }}">
 <div style="{{ mainStyle }}">
-    <div style="position:absolute;top:-120px;right:-80px;width:300px;height:300px;border-radius:50%;background:rgba(90,169,242,0.10);filter:blur(60px);pointer-events:none"></div>
+    <sc-if value="{{ narrowView }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;top:-120px;right:-80px;width:300px;height:300px;border-radius:50%;background:rgba(90,169,242,0.10);filter:blur(60px);pointer-events:none"></div></sc-if>
     <div style="height:max(env(safe-area-inset-top), 6px);flex-shrink:0"></div>
 
     <sc-if value="{{ showHead }}" hint-placeholder-val="{{ true }}">
@@ -2068,7 +2084,7 @@ const monCapOf = iso => capF(MON_L[(+String(iso || TODAY).slice(5, 7) || 1) - 1]
 const _mon = new Date(_now); _mon.setDate(_now.getDate() - ((_now.getDay() + 6) % 7));
 // ILOVA VERSIYASI — har yangilanishda shu raqam va version.json dagi "v" birga oshiriladi.
 // Telefondagi ilova version.json da kattaroq raqam ko'rsa — «Yangilash» tugmasi chiqadi.
-const APP_VER = 23;
+const APP_VER = 24;
 const DAYS = ["Du", "Se", "Ch", "Pa", "Ju", "Sh"].map((short, i) => { const d = new Date(_mon); d.setDate(_mon.getDate() + i); return { short, num: d.getDate(), date: _iso(d), mon: MON_L[d.getMonth()] }; });
 const dayLabel = iso => { const d = DAYS.find(y => y.date === iso); if (d) return `${d.num}-${d.mon}`; if (!iso || !/^\d{4}-/.test(iso)) return iso || ""; return `${+iso.slice(8, 10)}-${MON_L[+iso.slice(5, 7) - 1]}`; };
 const WD_FULL = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
@@ -2346,6 +2362,12 @@ class Component extends DCLogic {
     // Kompyuter (keng ekran): chapda menyu va chatlar, o'ngda ochiq bo'lim — Telegram Desktop kabi
     const onRs = () => { const w = window.innerWidth >= 980; if (w !== !!this.state.wide) this.setState({ wide: w }); };
     window.addEventListener("resize", onRs); onRs();
+    window.addEventListener("keydown", e => {
+      if (e.key === "Escape" && this.state.sideMenu) { this.setState({ sideMenu: false }); return; }
+      if (!this._pinPress || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || "")) return;
+      if (/^[0-9]$/.test(e.key)) { e.preventDefault(); this._pinPress(e.key); }
+      else if (e.key === "Backspace") { e.preventDefault(); this._pinPress("del"); }
+    });
     try { const t = Number(localStorage.getItem("yt_apk_later") || 0); if (Date.now() - t < 3 * 864e5) this.setState({ apkLater: true }); } catch (e) {}
     this._api = (window.APP_CONFIG || {}).API_URL || "";
     this._saved = {}; this._pending = new Set(); this._groupsJson = "[]";
@@ -2587,7 +2609,7 @@ class Component extends DCLogic {
     if (s.screen !== "chat" && this._au && !this._au.paused) this._au.pause();
     if (s.screen === "contacts" && !s.contacts && !this._ctBusy) { this._ctBusy = true; this.call("contacts").then(r => { this._ctBusy = false; this.setState({ contacts: r.ok ? r.list : [], chatMe: r.me || s.chatMe }); }); }
     const chatArea = ["chats", "chat", "contacts"].includes(s.screen);
-    const needRooms = s.screen === "chats" ? !s.rooms : s.wide && chatArea && (!s.rooms || Date.now() - (this._roomsAt || 0) > 15000);
+    const needRooms = s.screen === "chats" && !s.wide ? !s.rooms : s.wide && s.role && s.role !== "parent" && s.screen !== "login" && (!s.rooms || Date.now() - (this._roomsAt || 0) > 15000);
     if (needRooms && !this._roomsBusy && s.role) { this._roomsBusy = true; this._roomsAt = Date.now(); this.call("rooms").then(r => { this._roomsBusy = false; this.setState({ rooms: r.ok ? r.rooms : (this.state.rooms || []), chatMe: r.me || s.chatMe }); }); }
   }
   async pollChat(text, extra = {}) {
@@ -3363,6 +3385,7 @@ class Component extends DCLogic {
       { k: "student", title: "O'quvchi", sub: "Shaxsiy 4 xonali parol bilan", icon: "ph-fill ph-student", c: "#3ed17a,#1fa85a", home: "s_home" }
     ];
     const LR = ROLES.find(r => r.k === s.loginRole);
+    this._pinPress = s.screen === "login" && LR ? k => press(k) : null;   // kompyuter klaviaturasidan parol terish
     const press = k => {
       if (k === "del") return this.setState({ pin: s.pin.slice(0, -1), pinErr: "" });
       if (!k) return;
@@ -3982,17 +4005,41 @@ class Component extends DCLogic {
       topLeftIcon: isRoot && !s.loginRole ? "ph-bold ph-x" : "ph-bold ph-arrow-left",
       onTopLeft: () => scr === "login" ? (s.loginRole ? this.setState({ loginRole: null, pin: "", pinErr: "" }) : (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.close && window.Telegram.WebApp.close())) : sub ? this.back() : scr === roleHome ? this.doLogout() || this.setState({ screen: "login", stack: [], loginRole: null }) : this.tab(roleHome),
       showTabs: !sub && scr !== "login" && !s.wide, tabCount: tabDefs.length,
-      // Keng ekran: chap panel (menyu + chatlar), asosiy ustun kengroq; chatda — to'liq kenglik
-      mainStyle: `width:100%;max-width:${s.wide && scr !== "login" ? (["chat", "chats", "contacts"].includes(scr) ? "none" : "820px") : "560px"};height:100dvh;flex-shrink:0;overflow:hidden;position:relative;display:flex;flex-direction:column;transition:background 0.4s;background:${BG[scr] || "#131a23"}`,
+      // Keng ekran — Telegram Desktop kabi: [menyu tasmasi][chatlar ro'yxati][ochiq bo'lim]. Butun ekran bir xil fonda.
+      narrowView: !s.wide,
+      stageStyle: `flex:1;min-width:0;display:flex;justify-content:center;background:${BG[scr] || "#131a23"};transition:background 0.4s`,
+      mainStyle: `width:100%;max-width:${s.wide ? (["chat", "chats", "contacts"].includes(scr) ? "none" : scr === "login" ? "640px" : "980px") : "560px"};height:100dvh;flex-shrink:0;overflow:hidden;position:relative;display:flex;flex-direction:column;background:${BG[scr] || "#131a23"};transition:background 0.4s`,
       side: (() => {
         const on = !!s.wide && scr !== "login" && !!s.role;
         const chatArea = ["chats", "chat", "contacts"].includes(scr);
-        const nav = s.role === "parent" ? tabDefs : s.role === "student" ? tabDefs : [...tabDefs.slice(0, 4), ["chats", "Chatlar", "ph-chats-circle"], ...tabDefs.slice(4)];
-        const who = s.role === "student" ? ((s.students.find(x => x.id === s.meId) || {}).name || "O'quvchi") : s.role === "parent" ? "Ota-ona" : (s.isDir ? "Direktor" : "Ustoz");
-        return { on, chatArea: on && chatArea && s.role !== "parent", noChat: !(on && chatArea && s.role !== "parent"), who,
+        const hasList = on && s.role !== "parent";
+        const nav = s.role === "parent" || s.role === "student" ? tabDefs : [...tabDefs.slice(0, 4), ["chats", "Chatlar", "ph-chats-circle"], ...tabDefs.slice(4)];
+        const ME_ = s.role === "student" ? (s.students.find(x => x.id === s.meId) || {}) : null;
+        const meName = ME_ ? ME_.name || "O'quvchi" : s.role === "parent" ? "Ota-ona" : (s.teacher || {}).name || "";
+        const mePhoto = ME_ ? ME_.photo : s.role === "parent" ? null : (s.teacher || {}).photo;
+        const who = s.role === "student" ? "O'quvchi" : s.role === "parent" ? "Ota-ona" : s.isDir ? "Direktor" : "Ustoz";
+        const q = (s.sideQ || "").trim().toLowerCase();
+        const rooms = v3.roomsV.all.filter(r => !q || (r.name + " " + r.lastLine).toLowerCase().includes(q)).map(r => ({ ...r,
+          rowStyle: `width:100%;flex-shrink:0;display:flex;gap:12px;align-items:center;padding:8px 10px;border-radius:12px;color:#fff;text-align:left;background:${r.active ? "#2b5278" : "transparent"}`,
+          iconStyle: r.isDM ? av((r.name || "").length, 52) + ";font-size:18px" : iw(r.c || "#4fb0ff,#1f7fea", 52, 26),
+          timeStyle: `font-size:12px;color:${r.active ? "#cfe3f7" : "#7d8ea3"};flex-shrink:0`,
+          lastStyle: `font-size:13.5px;color:${r.active ? "#cfe3f7" : "#8b9bb0"};overflow:hidden;text-overflow:ellipsis;white-space:nowrap` }));
+        const close = () => this.setState({ sideMenu: false });
+        return { on, hasList, chatArea, who, meName, q: s.sideQ || "", onQ: e => this.setState({ sideQ: e.target.value }),
+          rooms, noRooms: !!s.rooms && !rooms.length,
+          listStyle: `width:${typeof window !== "undefined" && window.innerWidth >= 1400 ? 420 : 360}px;flex-shrink:0;height:100dvh;background:#17212b;border-right:1px solid #0f151c;display:flex;flex-direction:column;color:#fff`,
           nav: nav.map(([k, label, icon]) => { const act = scr === k || (k === "chats" && chatArea);
             return { label, icon: (act ? "ph-fill " : "ph-bold ") + icon, go: () => this.tab(k),
-              style: `display:flex;align-items:center;gap:12px;height:42px;padding:0 12px;border-radius:12px;font-size:15px;font-weight:${act ? 800 : 600};background:${act ? "#2a3646" : "transparent"};color:${act ? "#5aa9f2" : "#e6ebf1"};text-align:left` }; }) };
+              style: `height:64px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:${act ? "#232e3c" : "transparent"};color:${act ? "#5aa9f2" : "#8b9bb0"};border-left:3px solid ${act ? "#5aa9f2" : "transparent"}` }; }),
+          menuOpen: !!s.sideMenu, openMenu: () => this.setState({ sideMenu: true }), closeMenu: close,
+          meIni: ini(meName || "?"), meAv: `width:64px;height:64px;border-radius:50%;background:linear-gradient(180deg,#6fb6ff,#2f86ea);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;overflow:hidden;${mePhoto ? `background-image:url(${mePhoto});background-size:cover;background-position:center;color:transparent` : ""}`,
+          ver: "Versiya " + APP_VER,
+          menu: [
+            ...(s.role === "parent" ? [] : [["ph-bold ph-user-circle", "Mening profilim", () => { close(); this.tab(s.role === "student" ? "s_prof" : "profile"); }]]),
+            ...(s.role === "parent" ? [] : [["ph-bold ph-pencil-simple-line", "Yangi suhbat", () => { close(); this.push("contacts", { contacts: null, ctQ: "" }); }]]),
+            ["ph-bold ph-arrows-clockwise", "Yangilash", () => { close(); location.reload(); }],
+            ["ph-bold ph-sign-out", "Chiqish", () => { close(); this.doLogout(); this.setState({ screen: "login", stack: [], loginRole: null, pin: "" }); }]
+          ].map(([icon, label, go]) => ({ icon, label, go })) };
       })(),
       receipt: { open: !!s.receipt }, receiptEl: s.receipt ? this.renderReceipt(s.receipt) : null,
       v2, v3, login, me, goParentPayTab: () => this.tab("p_pay"), showMap: () => this.flash("Manzil: " + (CFG.ADDRESS || "—")),
