@@ -1,0 +1,31 @@
+{
+  "name": "ustozim-desktop",
+  "productName": "USTOZIM APP",
+  "version": "1.0.0",
+  "description": "Yuksak ta'lim — USTOZIM APP (kompyuter uchun)",
+  "author": "Vector Studio",
+  "main": "main.js",
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "electron": "22.3.27",
+    "electron-builder": "24.13.3"
+  },
+  "build": {
+    "appId": "uz.ustozim.desktop",
+    "productName": "USTOZIM APP",
+    "copyright": "Yuksak ta'lim",
+    "files": ["main.js", "offline.html", "build/icon.png"],
+    "directories": { "output": "dist" },
+    "win": { "icon": "build/icon.png", "artifactName": "USTOZIM-APP-Setup-${arch}.${ext}" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "USTOZIM APP",
+      "runAfterFinish": true
+    }
+  }
+}

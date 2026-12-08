@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>USTOZIM APP</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #131a23; color: #fff; font-family: "Segoe UI", system-ui, sans-serif; }
+  body { display: flex; align-items: center; justify-content: center; }
+  .box { text-align: center; max-width: 360px; padding: 24px; }
+  .ic { font-size: 54px; margin-bottom: 8px; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  p { color: #9fb0c3; font-size: 15px; line-height: 1.5; margin: 0 0 22px; }
+  button { height: 48px; padding: 0 28px; border: none; border-radius: 14px; background: #5aa9f2; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
+</style>
+</head>
+<body>
+  <div class="box">
+    <div class="ic">📡</div>
+    <h1>Internet yo'q</h1>
+    <p>Kompyuter internetga ulanganini tekshiring va qayta urinib ko'ring.</p>
+    <button id="b">Qayta urinish</button>
+  </div>
+  <script>
+    var u = new URLSearchParams(location.search).get("u");
+    document.getElementById("b").onclick = function () { location.href = u; };
+    setInterval(function () { if (navigator.onLine) location.href = u; }, 8000);
+  </script>
+</body>
+</html>
