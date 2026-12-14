@@ -1335,6 +1335,7 @@ function checkBot() {
 // ===================== AVTO SMS (Ustozim SMS ilovasi orqali) =====================
 // Ustoz telefoniga "Ustozim SMS" (Android) ilovasini o'rnatadi, ilovadagi 6 xonali kod bilan ulaydi.
 // Server SMS'larni navbatga qo'yadi ("SMS" varag'i), telefon har daqiqada olib, o'z SIM kartasidan yuboradi.
+var SMS_FROM_H = 4, SMS_TO_H = 22;   // SMS yuborish vaqti: 04:00–22:00
 var SMS_HDR = ["id", "at", "route", "phone", "text", "kind", "ref", "status", "err", "sentAt", "notBefore"];
 function smsSheet_() { return sheet_("SMS", SMS_HDR); }
 function smsPhone_(p) { var s = String(p || "").replace(/\D/g, ""); if (s.length === 9) s = "998" + s; return s.length === 12 && s.indexOf("998") === 0 ? "+" + s : ""; }
@@ -1528,9 +1529,14 @@ function smsPull_(key, max) {
     if (n < 2) return { ok: true, sms: [], name: devName_(key) };
     var from = Math.max(2, n - 999), rng = sh.getRange(from, 1, n - from + 1, SMS_HDR.length), rows = rng.getValues();
     var now = Date.now(), d = null, dirty = false;
+    // SMS faqat 04:00–22:00 oralig'ida ketadi. Kechki vazifa ogohlantirishi (22:00 da tuziladi) 23:00 gacha ketib ulguradi
+    var hm = Utilities.formatDate(new Date(now), CFG.TZ, "HH:mm"), hh = Number(hm.slice(0, 2));
+    var dayOk = hh >= SMS_FROM_H && hh < SMS_TO_H, habitOk = hh >= SMS_FROM_H && hh < SMS_TO_H + 1;
+    if (!habitOk) return { ok: true, sms: [], name: devName_(key), wait: "SMS soat " + SMS_FROM_H + ":00 dan keyin ketadi" };
     for (var i = 0; i < rows.length && out.length < max; i++) {
       var r = rows[i];
       if (r[2] !== key) continue;
+      if (!dayOk && r[5] !== "habit") continue;
       var stuck = r[7] === "sending" && r[9] && now - new Date(r[9]).getTime() > 10 * 60000;
       if (r[7] !== "new" && !stuck) continue;
       if (r[10] && new Date(r[10]).getTime() > now) continue;
