@@ -190,9 +190,15 @@ function api_(b) {
   if (a === "pub") return pubReport_(b);
   if (a && a.indexOf("d_") === 0) return devApi_(b);
   if (a === "faceLogin") return faceLogin_(b);
+  if (a === "dirSetup") return dirSetup_(b);
+  if (a === "intruder") return intruder_(b);
+  if (a === "dirMode") return { ok: true, hasLogin: !!prop_("DIR_LOGIN") };
   var sess = session_(b.token);
   if (!sess) return { ok: false, error: "auth", message: "Qaytadan kiring" };
   if (sess.role === "teacher" && !sess.tid) sess.role = "director";   // 1-versiyadagi ustoz sessiyasi = direktor
+  // Direktor sessiyasi faqat joriy login/parol bilan ochilgan bo'lsa amal qiladi
+  if (sess.role === "director" && String(sess.dv || "") !== String(prop_("DIR_VER") || "")) { PropertiesService.getScriptProperties().deleteProperty("tok_" + b.token); return { ok: false, error: "auth", message: "Qaytadan kiring" }; }
+  if (sess.role === "director" && sess.setup) return { ok: false, error: "auth", message: "Avval login va parol o'rnating" };
   touch_(sess);
   if (a === "ping") return { ok: true };
   if (a === "photo") return photo_(sess, b);
@@ -200,6 +206,9 @@ function api_(b) {
   if (a === "chat") return chat_(sess, b);
   if (a === "rooms") return rooms_(sess);
   if (a === "contacts") return contacts_(sess);
+  if (a === "coinlog") return coinLog_(sess, b);
+  if (a === "intruders") return intruders_(sess);
+  if (a === "dirChange") return dirChange_(sess, b);
   if (a === "media") return media_(sess, b);
   if (a === "load") {
     var d = readAll_();
@@ -236,6 +245,127 @@ function limFail_(scope, user) {
 }
 function limMsg_(user) { return { ok: false, error: "limit", message: "Juda ko'p xato urinish. " + (user ? "15 daqiqadan" : "1 soatdan") + " keyin qayta urinib ko'ring" }; }
 
+// ===================== DIREKTOR LOGIN/PAROL =====================
+function passHash_(pw, salt) {
+  var raw = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(salt) + "|" + String(pw), Utilities.Charset.UTF_8);
+  return raw.map(function (x) { return ("0" + ((x + 256) % 256).toString(16)).slice(-2); }).join("");
+}
+function dirCheck_(login, pw) {
+  var l = String(login || "").trim().toLowerCase();
+  if (!/^[a-z0-9_.]{4,32}$/.test(l)) return "Login 4–32 belgi: lotin harflari, raqam, _ yoki .";
+  if (String(pw || "").length < 6) return "Parol kamida 6 belgi bo'lsin";
+  if (/^(\d)\1+$/.test(pw) || ["123456", "1234567", "12345678", "qwerty", "password", "parol123"].indexOf(String(pw).toLowerCase()) >= 0) return "Parol juda oddiy, boshqasini tanlang";
+  return "";
+}
+function dirSave_(login, pw) {
+  var salt = Utilities.getUuid().replace(/-/g, ""), ver = String(Date.now());
+  setProp_("DIR_LOGIN", String(login).trim().toLowerCase());
+  setProp_("DIR_SALT", salt);
+  setProp_("DIR_HASH", passHash_(pw, salt));
+  setProp_("DIR_VER", ver);   // eski barcha direktor sessiyalari endi ishlamaydi
+  return ver;
+}
+// Birinchi marta: eski PIN bilan kirgach login va parol o'rnatish
+function dirSetup_(b) {
+  var c = CacheService.getScriptCache(), key = "dirsetup_" + String(b.setupToken || "");
+  if (!c.get(key) || prop_("DIR_LOGIN")) return { ok: false, message: "Vaqt tugadi. Qaytadan kiring" };
+  var err = dirCheck_(b.login, b.password); if (err) return { ok: false, message: err };
+  c.remove(key);
+  var ver = dirSave_(b.login, b.password);
+  var d = readAll_();
+  log_("direktor", "Login va parol o'rnatildi");
+  if (d.teacher.tgId) send_(d.teacher.tgId, "🔐 <b>Direktor login va paroli o'rnatildi</b>\nLogin: <b>" + esc_(String(b.login).trim().toLowerCase()) + "</b>\nEski 4 xonali PIN endi direktor paneliga kirmaydi.");
+  return { ok: true, token: newToken_({ role: "director", dv: ver }), role: "director", meId: null, data: viewFor_(d, { role: "director" }) };
+}
+// Profil → login/parolni o'zgartirish (eski parol kerak)
+function dirChange_(sess, b) {
+  if (sess.role !== "director") return { ok: false, message: "Ruxsat yo'q" };
+  if (passHash_(String(b.old || ""), prop_("DIR_SALT")) !== prop_("DIR_HASH")) return { ok: false, message: "Hozirgi parol noto'g'ri" };
+  var lg = String(b.login || prop_("DIR_LOGIN")).trim().toLowerCase();
+  var err = dirCheck_(lg, b.password); if (err) return { ok: false, message: err };
+  var ver = dirSave_(lg, b.password);
+  var d = readAll_();
+  if (d.teacher.tgId) send_(d.teacher.tgId, "🔐 Direktor paroli o'zgartirildi. Boshqa qurilmalardagi direktor sessiyalari yopildi.");
+  return { ok: true, token: newToken_({ role: "director", dv: ver }), login: lg };
+}
+// Apps Script'da qo'lda ishga tushiriladi: parol unutilsa — login/parolni o'chiradi (keyin eski PIN bilan qayta o'rnatiladi)
+function direktorParolniTiklash() {
+  ["DIR_LOGIN", "DIR_SALT", "DIR_HASH"].forEach(function (k) { PropertiesService.getScriptProperties().deleteProperty(k); });
+  setProp_("DIR_VER", String(Date.now()));
+  Logger.log("Direktor login/paroli o'chirildi. Ilovada Direktor → eski 4 xonali PIN bilan kirib, yangisini o'rnating.");
+}
+
+// ===================== BEGONA URINISHLAR (direktor paneli) =====================
+// Direktor paroli xato kiritilganda old kameradan rasm keladi: Drive'ga saqlanadi, direktorga Telegram'da yuboriladi
+function intrSheet_() { return sheet_("Urinishlar", ["Vaqt", "Kiritilgan login", "Qurilma", "Rasm"]); }
+function intruder_(b) {
+  var c = CacheService.getScriptCache(), n = Number(c.get("intr_n") || 0);
+  if (n >= 30) return { ok: false };   // soatiga 30 tadan ko'p emas
+  c.put("intr_n", String(n + 1), 3600);
+  var d = readAll_(), fileId = "", when = Utilities.formatDate(new Date(), CFG.TZ, "dd.MM.yyyy HH:mm:ss");
+  var login = String(b.login || "").slice(0, 40), dev = String(b.device || "").slice(0, 160);
+  var m = String(b.photo || "").match(/^data:image\/jpeg;base64,(.+)$/);
+  var blob = null;
+  if (m && m[1].length < 600000) {
+    try {
+      blob = Utilities.newBlob(Utilities.base64Decode(m[1]), "image/jpeg", "urinish-" + Date.now() + ".jpg");
+      fileId = folder_().createFile(blob).getId();
+    } catch (e) { log_("urinish rasm", String(e)); }
+  }
+  intrSheet_().appendRow([when, login, dev, fileId]);
+  var cap = "🚨 <b>Direktor paneliga xato kirish urinishi</b>\n🕒 " + when + (login ? "\n👤 Login: <code>" + esc_(login) + "</code>" : "") + "\n📱 " + esc_(dev.slice(0, 90));
+  if (d.teacher.tgId) {
+    var token = prop_("BOT_TOKEN");
+    if (blob && token) {
+      try { UrlFetchApp.fetch("https://api.telegram.org/bot" + token + "/sendPhoto", { method: "post", muteHttpExceptions: true, payload: { chat_id: d.teacher.tgId, caption: cap, parse_mode: "HTML", photo: blob } }); }
+      catch (e) { send_(d.teacher.tgId, cap); }
+    } else send_(d.teacher.tgId, cap + "\n(rasm olinmadi — kamera ruxsati yo'q)");
+  }
+  return { ok: true };
+}
+function intruders_(sess) {
+  if (sess.role !== "director") return { ok: false };
+  var sh = intrSheet_(), last = sh.getLastRow();
+  if (last < 2) return { ok: true, list: [] };
+  var from = Math.max(2, last - 59);
+  var list = sh.getRange(from, 1, last - from + 1, 4).getValues().map(function (r) { return { at: String(r[0]), login: String(r[1]), device: String(r[2]), photo: String(r[3]) }; }).reverse();
+  return { ok: true, list: list };
+}
+
+// ===================== COIN TARIXI =====================
+// Har bir saqlashda coin o'zgarishi yoziladi: kim, qachon, kimga, qancha
+function coinSheet_() { return sheet_("Coin tarixi", ["Vaqt", "Kim o'zgartirdi", "Rol", "O'quvchi", "Guruh", "Oldin", "Keyin", "Farq", "Izoh", "sid", "ts"]); }
+function logCoins_(d, sess, prev, notes) {
+  var before = {}; (prev || []).forEach(function (x) { before[x.id] = Number(x.coins) || 0; });
+  var who = sess.role === "director" ? d.teacher.name + " (direktor)" : sess.role === "teacher" ? ((findTeacher_(d, sess.tid) || {}).name || "Ustoz") : "Tizim";
+  var role = sess.role === "director" ? "Direktor" : sess.role === "teacher" ? "Ustoz" : "Tizim";
+  var rows = [], big = [], now = new Date(), when = Utilities.formatDate(now, CFG.TZ, "dd.MM.yyyy HH:mm");
+  d.students.forEach(function (x) {
+    if (!(x.id in before)) return;
+    var a = before[x.id], z = Number(x.coins) || 0;
+    if (a === z) return;
+    var note = String((notes || {})[x.id] || "").slice(0, 120);
+    rows.push([when, who, role, x.name, groupOf_(d, x.g).name || "", a, z, z - a, note, String(x.id), now.getTime()]);
+    if (Math.abs(z - a) >= 100) big.push(x.name + ": " + a + " → " + z + " (" + (z - a > 0 ? "+" : "") + (z - a) + ")");
+  });
+  if (!rows.length) return;
+  var sh = coinSheet_(); sh.getRange(sh.getLastRow() + 1, 1, rows.length, rows[0].length).setValues(rows);
+  if (big.length && d.teacher.tgId) send_(d.teacher.tgId, "🪙 <b>Katta coin o'zgarishi</b>\n👤 " + esc_(who) + " · " + when + "\n" + big.map(esc_).join("\n"));
+}
+function coinLog_(sess, b) {
+  var d = readAll_(), sh = coinSheet_(), last = sh.getLastRow();
+  if (last < 2) return { ok: true, list: [] };
+  var from = Math.max(2, last - 1999);
+  var allowed = null;
+  if (sess.role === "teacher") { var gids = myGroupIds_(d, sess.tid); allowed = {}; d.students.forEach(function (x) { if (gids.indexOf(x.g) >= 0) allowed[String(x.id)] = 1; }); }
+  if (sess.role === "student") { allowed = {}; allowed[String(sess.sid)] = 1; }
+  var want = b.sid ? String(b.sid) : null;
+  var list = sh.getRange(from, 1, last - from + 1, 11).getValues().filter(function (r) {
+    var sid = String(r[9]); return (!allowed || allowed[sid]) && (!want || want === sid);
+  }).map(function (r) { return { at: String(r[0]), by: String(r[1]), role: String(r[2]), name: String(r[3]), group: String(r[4]), from: Number(r[5]), to: Number(r[6]), delta: Number(r[7]), note: String(r[8]), sid: String(r[9]) }; }).reverse().slice(0, 400);
+  return { ok: true, list: list };
+}
+
 function login_(b) {
   var d = readAll_();
   var pin = String(b.pin || "");
@@ -244,18 +374,27 @@ function login_(b) {
   if (limBlocked_(scope, user)) return limMsg_(user);
   var bad = { ok: false, error: "pin", message: "Parol noto'g'ri, qayta urinib ko'ring" };
   var r = loginCheck_(b, d, pin, user, bad);
-  if (r === bad) limFail_(scope, user);
+  if (r === bad || (r && r.error === "pin")) limFail_(scope, user);
   return r;
 }
 function loginCheck_(b, d, pin, user, bad) {
-  if (!/^\d{4,8}$/.test(pin)) return bad;
-  var isDirPin = pin === String(d.pins.teacher || CFG.DEFAULT_TEACHER_PIN);
-  if (b.role === "director" || (b.role === "teacher" && isDirPin)) {
-    if (!isDirPin) return bad;
-    if (user && !d.teacher.tgId) { d.teacher.tgId = String(user.id); writeKeys_(d, ["teacher"]); }
-    cleanTokens_();
-    return { ok: true, token: newToken_({ role: "director" }), role: "director", meId: null, data: viewFor_(d, { role: "director" }) };
+  if (b.role === "director") {
+    var L = prop_("DIR_LOGIN");
+    if (L) {
+      // Login va parol bilan
+      var lg = String(b.login || "").trim().toLowerCase(), pw = String(b.password || "");
+      if (!lg || !pw || lg !== L || passHash_(pw, prop_("DIR_SALT")) !== prop_("DIR_HASH")) return { ok: false, error: "pin", message: "Login yoki parol noto'g'ri" };
+      if (user && !d.teacher.tgId) { d.teacher.tgId = String(user.id); writeKeys_(d, ["teacher"]); }
+      cleanTokens_();
+      return { ok: true, token: newToken_({ role: "director", dv: prop_("DIR_VER") }), role: "director", meId: null, data: viewFor_(d, { role: "director" }) };
+    }
+    // Login/parol hali o'rnatilmagan: eski PIN faqat bir marta — login va parol o'rnatish uchun
+    if (pin !== String(d.pins.teacher || CFG.DEFAULT_TEACHER_PIN)) return bad;
+    var st = Utilities.getUuid().replace(/-/g, "");
+    CacheService.getScriptCache().put("dirsetup_" + st, "1", 900);
+    return { ok: false, needSetup: true, setupToken: st, message: "Direktor uchun login va parol o'rnating" };
   }
+  if (!/^\d{4,8}$/.test(pin)) return bad;
   if (b.role === "teacher") {
     var t = d.teachers.filter(function (x) { return String(x.pin) === pin; })[0];
     if (!t) return bad;
@@ -416,6 +555,7 @@ function save_(sess, patch) {
         changed.push(k);
       });
     }
+    if (sess.role !== "student" && patch.students) { try { logCoins_(d, sess, prevStudents, patch.coinNotes); } catch (e) { log_("coin log", String(e)); } }
     if (sess.role !== "student") {
       if (patch.students) welcomeNew_(d, prevStudents);
       if (patch.outbox) sendOutbox_(d, prevOutbox);
