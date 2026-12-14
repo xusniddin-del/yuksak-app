@@ -21,7 +21,7 @@ var CFG = {
   SMS_APK: "https://github.com/xusniddin-del/yuksak-app/releases/latest/download/UstozimSMS.apk",
   APP_BASE: "https://xusniddin-del.github.io/yuksak-app/"
 };
-var KEYS = ["groups", "students", "lessons", "hw", "tasks", "att", "grades", "actv", "custom", "outbox", "botCfg", "teacher", "pins", "notif", "seq", "teachers", "shop", "orders"];
+var KEYS = ["groups", "students", "lessons", "hw", "tasks", "att", "grades", "actv", "custom", "outbox", "botCfg", "teacher", "pins", "notif", "seq", "teachers", "shop", "orders", "habit"];
 var MON = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
 var CHUNK = 40000;
 
@@ -94,6 +94,7 @@ function withDefaults_(d) {
   d.teachers = d.teachers || [];
   d.shop = d.shop || [];
   d.orders = d.orders || [];
+  d.habit = d.habit || { on: false, groups: [], students: [] };
   return d;
 }
 
@@ -208,6 +209,10 @@ function api_(b) {
   if (a === "contacts") return contacts_(sess);
   if (a === "coinlog") return coinLog_(sess, b);
   if (a === "intruders") return intruders_(sess);
+  if (a === "habitToday") return habitToday_(sess);
+  if (a === "habitSubmit") return habitSubmit_(sess, b);
+  if (a === "habitPending") return habitPending_(sess);
+  if (a === "habitReview") return habitReview_(sess, b);
   if (a === "dirChange") return dirChange_(sess, b);
   if (a === "media") return media_(sess, b);
   if (a === "load") {
@@ -367,6 +372,149 @@ function coinLog_(sess, b) {
   }).map(function (r) { return { at: String(r[0]), by: String(r[1]), role: String(r[2]), name: String(r[3]), group: String(r[4]), from: Number(r[5]), to: Number(r[6]), delta: Number(r[7]), note: String(r[8]), sid: String(r[9]) }; }).reverse().slice(0, 400);
   return { ok: true, list: list };
 }
+
+// ===================== KUNDALIK VAZIFALAR =====================
+// Har kuni 3 ta ertalabki (04:00–06:00) va 3 ta kechki (22:00 gacha) vazifa. Ustoz/direktor ✅/❌ bosadi — coin shunga qarab beriladi/ayiriladi.
+// Muddat o'tib ham yuklanmasa — avtomatik "bajarilmadi": coin ayiriladi, ota-onaga SMS+bot, direktorga xabar (habitMorningCheck/habitEveningCheck trigerlari).
+var HABIT_TASKS = [
+  { slot: "m1", when: "morning", title: "Ertalabki mashq", desc: "Soat 4:30da turib ertalabki mashq qiling — mashq jarayonining TUMALOQ videosini yuboring", kind: "video", coin: 1, icon: "💪" },
+  { slot: "m2", when: "morning", title: "Ota-onaga mehribonlik", desc: "Ota-onangizga mehribonlik ko'rsating, qo'llarini o'ping — shu lahzaning TUMALOQ rasmini yuboring", kind: "photo", coin: 5, icon: "🤗" },
+  { slot: "m3", when: "morning", title: "Kitob o'qish", desc: "Kamida 1 bet kitob o'qing — nima o'qiganingiz haqida OVOZLI xabar yuboring", kind: "voice", coin: 1, icon: "📖" },
+  { slot: "e1", when: "evening", title: "Ota-onaga g'amxo'rlik", desc: "Ota-onangizning oyoq-qo'llarini ovqalab bering — shu lahzaning rasmini yuboring", kind: "photo", coin: 5, icon: "🦶" },
+  { slot: "e2", when: "evening", title: "Darsni aytib berish", desc: "Kursda o'tilgan darsni oilangizga qisqacha aytib bering (kamida 2 daqiqa) — OVOZLI xabar yuboring", kind: "voice", coin: 1, icon: "🧔" },
+  { slot: "e3", when: "evening", title: "Kechki tasdiq", desc: "Bugungi vazifalarni bajarganingizni ayting, soat 22:00 da uxlashga tayyorlaning", kind: "voice", coin: 2, icon: "😴" }
+];
+function habitTask_(slot) { return HABIT_TASKS.filter(function (t) { return t.slot === slot; })[0]; }
+function todayKey_() { return Utilities.formatDate(new Date(), CFG.TZ, "yyyy-MM-dd"); }
+function habitActive_(d, x) {
+  var h = d.habit || {};
+  if (!h.on) return false;
+  if ((h.students || []).indexOf(x.id) >= 0) return true;
+  return (h.groups || []).indexOf(x.g) >= 0;
+}
+var HABIT_HDR = ["id", "sid", "slot", "date", "kind", "file", "status", "coin", "at", "by", "note"];
+function habitSheet_() { return sheet_("Kunlik vazifalar", HABIT_HDR); }
+function habitRows_(date) {
+  var sh = habitSheet_(), n = sh.getLastRow();
+  if (n < 2) return [];
+  var vals = sh.getRange(2, 1, n - 1, HABIT_HDR.length).getValues(), out = [];
+  vals.forEach(function (r, i) {
+    if (date && String(r[3]) !== date) return;
+    out.push({ row: i + 2, id: String(r[0]), sid: String(r[1]), slot: r[2], date: String(r[3]), kind: r[4], file: r[5], status: r[6], coin: Number(r[7]) || 0, at: r[8], by: r[9], note: r[10] });
+  });
+  return out;
+}
+function habitToday_(sess) {
+  if (sess.role !== "student") return { ok: false };
+  var d = readAll_(), x = findStudent_(d, sess.sid);
+  if (!x) return { ok: false };
+  if (!habitActive_(d, x)) return { ok: true, on: false };
+  var date = todayKey_(), hh = Number(Utilities.formatDate(new Date(), CFG.TZ, "H"));
+  var mine = {}; habitRows_(date).filter(function (r) { return r.sid === String(x.id); }).forEach(function (r) { mine[r.slot] = r; });
+  var list = HABIT_TASKS.map(function (t) {
+    var r = mine[t.slot];
+    var winOpen = t.when === "morning" ? (hh >= 4 && hh < 6) : true;
+    var winClosed = t.when === "morning" ? hh >= 6 : hh >= 22;
+    return {
+      slot: t.slot, when: t.when, title: t.title, desc: t.desc, kind: t.kind, coin: t.coin, icon: t.icon,
+      status: r ? r.status : "yoq", canSend: !r && winOpen && !winClosed, closed: !r && winClosed, note: r ? r.note : ""
+    };
+  });
+  return { ok: true, on: true, list: list };
+}
+function habitSubmit_(sess, b) {
+  if (sess.role !== "student") return { ok: false };
+  var t = habitTask_(String(b.slot || ""));
+  if (!t) return { ok: false, message: "Vazifa topilmadi" };
+  var m = String(b.data || "").match(/^data:([\w\/+.-]+)(?:;[^,]*)?;base64,(.+)$/);
+  if (!m) return { ok: false, message: "Fayl o'qilmadi" };
+  var mime = m[1];
+  if (!UPLOAD_MIME.test(mime)) return { ok: false, message: "Bu turdagi faylni yuborib bo'lmaydi" };
+  var bytes = Utilities.base64Decode(m[2]);
+  if (bytes.length > 12 * 1024 * 1024) return { ok: false, message: "Fayl 12 MB dan katta bo'lmasin" };
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var d = readAll_(), x = findStudent_(d, sess.sid);
+    if (!x || !habitActive_(d, x)) return { ok: false, message: "Bu vazifa sizga yoqilmagan" };
+    var now = new Date(), hh = Number(Utilities.formatDate(now, CFG.TZ, "H")), date = todayKey_();
+    if (t.when === "morning" && (hh < 4 || hh >= 6)) return { ok: false, message: "Ertalabki vazifalar faqat 04:00–06:00 oralig'ida qabul qilinadi" };
+    if (t.when === "evening" && hh >= 22) return { ok: false, message: "Kechki vazifalar 22:00 gacha qabul qilinadi" };
+    var exist = habitRows_(date).filter(function (r) { return r.sid === String(x.id) && r.slot === t.slot; })[0];
+    if (exist && exist.status === "approved") return { ok: false, message: "Bu vazifa allaqachon tasdiqlangan" };
+    var file;
+    try { file = folder_().createFile(Utilities.newBlob(bytes, mime, x.name + " — " + t.title)); }
+    catch (e) { log_("vazifa yuklash", String(e)); return { ok: false, message: "Yuklab bo'lmadi, birozdan keyin urining" }; }
+    var fid = file.getId(), sh = habitSheet_();
+    if (exist) sh.getRange(exist.row, 1, 1, HABIT_HDR.length).setValues([[exist.id, x.id, t.slot, date, t.kind, fid, "pending", 0, now, "", ""]]);
+    else sh.appendRow([Utilities.getUuid().slice(0, 8), x.id, t.slot, date, t.kind, fid, "pending", 0, now, "", ""]);
+    return { ok: true, message: "Yuborildi! Ustoz ko'rib chiqadi." };
+  } finally { lock.releaseLock(); }
+}
+function habitPending_(sess) {
+  if (sess.role === "student") return { ok: false };
+  var d = readAll_(), gids = sess.role === "teacher" ? myGroupIds_(d, sess.tid) : null;
+  var list = [];
+  habitRows_(todayKey_()).filter(function (r) { return r.status === "pending"; }).forEach(function (r) {
+    var x = findStudent_(d, r.sid), t = habitTask_(r.slot);
+    if (!x || !t) return;
+    if (gids && gids.indexOf(x.g) < 0) return;
+    list.push({ id: r.id, sid: x.id, name: x.name, group: groupOf_(d, x.g).name || "", slot: r.slot, title: t.title, icon: t.icon, kind: r.kind, coin: t.coin, file: r.file, at: r.at });
+  });
+  return { ok: true, list: list };
+}
+function habitReview_(sess, b) {
+  if (sess.role === "student") return { ok: false };
+  var good = !!b.ok, id = String(b.id || "");
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var d = readAll_(), date = todayKey_();
+    var r = habitRows_(date).filter(function (z) { return z.id === id; })[0];
+    if (!r || r.status !== "pending") return { ok: false, message: "Topilmadi yoki allaqachon ko'rib chiqilgan" };
+    var x = findStudent_(d, r.sid), t = habitTask_(r.slot);
+    if (!x || !t) return { ok: false };
+    if (sess.role === "teacher" && myGroupIds_(d, sess.tid).indexOf(x.g) < 0) return { ok: false };
+    var who = sess.role === "director" ? d.teacher.name + " (direktor)" : ((findTeacher_(d, sess.tid) || {}).name || "Ustoz");
+    var delta = good ? t.coin : -t.coin;
+    var note = String(b.note || "").slice(0, 160);
+    habitSheet_().getRange(r.row, 7, 1, 5).setValues([[good ? "approved" : "rejected", delta, new Date(), who, note]]);
+    var before = Number(x.coins) || 0;
+    x.coins = before + delta;
+    writeKeys_(d, ["students"]);
+    refreshViews_(d);
+    coinSheet_().appendRow([Utilities.formatDate(new Date(), CFG.TZ, "dd.MM.yyyy HH:mm"), who, sess.role === "director" ? "Direktor" : "Ustoz", x.name, groupOf_(d, x.g).name || "", before, x.coins, delta, (good ? "✅ " : "❌ ") + t.icon + " " + t.title, String(x.id), Date.now()]);
+    if (x.tg) send_(x.tg, (good ? "✅ <b>Vazifa tasdiqlandi!</b>\n" : "❌ <b>Vazifa qabul qilinmadi</b>\n") + esc_(t.icon + " " + t.title) + "\n" + (delta > 0 ? "+" : "") + delta + " coin" + (note ? "\n" + esc_(note) : ""));
+    return { ok: true };
+  } finally { lock.releaseLock(); }
+}
+// Muddat o'tganda (06:00 / 22:00) — hali yuklanmagan vazifalar uchun avtomatik "bajarilmadi"
+function habitDeadline_(when) {
+  var d = readAll_();
+  if (!d.habit || !d.habit.on) return;
+  var date = todayKey_();
+  var slots = HABIT_TASKS.filter(function (t) { return t.when === when; });
+  var have = {}; habitRows_(date).forEach(function (r) { have[r.sid + ":" + r.slot] = 1; });
+  var sh = habitSheet_(), appendRows = [], changed = false, wTxt = when === "morning" ? "ertalabki" : "kechki";
+  d.students.filter(function (x) { return !x.left && habitActive_(d, x); }).forEach(function (x) {
+    var missed = slots.filter(function (t) { return !have[x.id + ":" + t.slot]; });
+    if (!missed.length) return;
+    changed = true;
+    missed.forEach(function (t) { appendRows.push([Utilities.getUuid().slice(0, 8), x.id, t.slot, date, t.kind, "", "missed", -t.coin, new Date(), "Tizim", ""]); });
+    var delta = missed.reduce(function (a, t) { return a + t.coin; }, 0), before = Number(x.coins) || 0;
+    x.coins = before - delta;
+    var names = missed.map(function (t) { return t.icon + " " + t.title; }).join(", ");
+    coinSheet_().appendRow([Utilities.formatDate(new Date(), CFG.TZ, "dd.MM.yyyy HH:mm"), "Tizim", "Tizim", x.name, groupOf_(d, x.g).name || "", before, x.coins, -delta, "🚨 bajarilmadi: " + names, String(x.id), Date.now()]);
+    var warn = "🚨 <b>" + (wTxt.charAt(0).toUpperCase() + wTxt.slice(1)) + " vazifa bajarilmadi</b>\n" + esc_(x.name) + "\n" + names + "\n−" + delta + " coin";
+    if (x.tg) send_(x.tg, warn);
+    if (x.ptg && x.ptg !== x.tg) send_(x.ptg, warn);
+    var pphone = smsPhone_(x.pphone) || smsPhone_(x.phone);
+    if (pphone) smsQueue_([{ route: routeFor_(d, x.g), phone: pphone, text: shortName_(x.name) + ": bugungi " + wTxt + " vazifa bajarilmadi, " + delta + " coin ayirildi." + smsFooter_(), kind: "habit", ref: "habit:" + date + ":" + x.id + ":" + when }]);
+    if (d.teacher.tgId) send_(d.teacher.tgId, "📛 " + esc_(x.name) + " (" + esc_(groupOf_(d, x.g).name || "") + ") — " + wTxt + " vazifa bajarilmadi");
+  });
+  if (appendRows.length) sh.getRange(sh.getLastRow() + 1, 1, appendRows.length, HABIT_HDR.length).setValues(appendRows);
+  if (changed) { writeKeys_(d, ["students"]); refreshViews_(d); }
+}
+function habitMorningCheck() { habitDeadline_("morning"); }
+function habitEveningCheck() { habitDeadline_("evening"); }
 
 function login_(b) {
   var d = readAll_();
@@ -1164,6 +1312,9 @@ function setup() {
   tg_("setMyCommands", { commands: [{ command: "start", description: "Boshlash" }, { command: "parol", description: "Ilova parolini olish" }, { command: "ilova", description: "Ilovani ochish" }, { command: "id", description: "Telegram ID" }] });
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === "dailyJob") ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger("dailyJob").timeBased().atHour(8).everyDays(1).inTimezone(CFG.TZ).create();
+  ["habitMorningCheck", "habitEveningCheck"].forEach(function (fn) { ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === fn) ScriptApp.deleteTrigger(t); }); });
+  ScriptApp.newTrigger("habitMorningCheck").timeBased().atHour(6).everyDays(1).inTimezone(CFG.TZ).create();
+  ScriptApp.newTrigger("habitEveningCheck").timeBased().atHour(22).everyDays(1).inTimezone(CFG.TZ).create();
   var d = readAll_(); writeKeys_(d, KEYS); refreshViews_(d);
   Logger.log("Webhook: " + JSON.stringify(r1));
   Logger.log("Tayyor! Botga /start yozib sinab ko'ring.");

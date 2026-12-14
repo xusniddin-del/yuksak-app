@@ -1518,6 +1518,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
               <span style="display:flex;flex-direction:column;gap:2px;flex:1"><span style="font-size:17px;font-weight:700">{{ me.rank }}-o'rin · {{ me.coins }} coin</span><span style="font-size:13.5px;color:#8b9bb0">{{ me.goalSub }}</span></span>
             </span>
           </button>
+          <sc-if value="{{ v3.kunlikV.on }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ me.openKunlik }}" style="background:#222c3a;border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:12px;color:#f2f5f8;text-align:left">
+              <span style="width:52px;height:52px;border-radius:50%;background:linear-gradient(180deg,#6fe0a0,#1fa85a);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ph-fill ph-check-circle" style="font-size:26px;color:#0b3a1f"></i></span>
+              <span style="display:flex;flex-direction:column;gap:2px;flex:1"><span style="font-size:15px;font-weight:700">Kundalik vazifalar</span><span style="font-size:13.5px;color:#8b9bb0">{{ v3.kunlikV.progress }}</span></span>
+              <i class="ph-bold ph-caret-right" style="font-size:18px;color:#8b9bb0"></i>
+            </button>
+          </sc-if>
           <div style="background:#222c3a;border-radius:18px;padding:2px 16px">
             <sc-for list="{{ v3.sProf.rows }}" as="r" hint-placeholder-count="4"><div style="padding:10px 0;border-bottom:1px solid #2f3b4b"><div style="font-size:16px">{{ r.value }}</div><div style="font-size:13px;color:#8b9bb0;margin-top:2px">{{ r.label }}</div></div></sc-for>
             <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 0">
@@ -1534,6 +1541,101 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             <sc-for list="{{ v3.sProf.cells }}" as="c" hint-placeholder-count="6"><div style="{{ c.style }}"><span style="font-size:21px;font-weight:800;text-align:center;line-height:1.1">{{ c.big }}</span><span style="font-size:11.5px;opacity:0.9;text-align:center;line-height:1.25">{{ c.label }}</span></div></sc-for>
           </div>
           <span style="font-size:12.5px;color:#8b9bb0;padding:0 4px;line-height:1.4;text-align:center">Parolni unutsangiz, botga /parol deb yozing. Ma'lumotlarda xato bo'lsa, ustozingizga ayting.</span>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.kunlik }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <sc-if value="{{ v3.kunlikV.loading }}" hint-placeholder-val="{{ false }}"><div style="background:#222c3a;border-radius:18px;padding:18px;text-align:center;color:#8b9bb0;font-size:14px">Yuklanmoqda…</div></sc-if>
+          <sc-if value="{{ v3.kunlikV.on }}" hint-placeholder-val="{{ false }}">
+            <div style="background:#222c3a;border-radius:18px;padding:12px 14px;text-align:center;font-size:14.5px;font-weight:700;color:#4fce7f">{{ v3.kunlikV.progress }}</div>
+            <sc-for list="{{ v3.kunlikV.list }}" as="t" hint-placeholder-count="6">
+              <div style="background:#222c3a;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px">
+                <div style="display:flex;align-items:center;gap:10px">
+                  <span style="font-size:26px">{{ t.icon }}</span>
+                  <span style="display:flex;flex-direction:column;flex:1;min-width:0">
+                    <span style="font-size:15px;font-weight:700">{{ t.title }}</span>
+                    <span style="font-size:12.5px;color:#8b9bb0">{{ t.desc }}</span>
+                  </span>
+                  <span style="font-size:13px;font-weight:800;color:#ffd66b;white-space:nowrap">{{ t.coinLabel }}</span>
+                </div>
+                <sc-if value="{{ t.hasStatus }}" hint-placeholder-val="{{ false }}"><span style="{{ t.statusStyle }}">{{ t.statusLabel }}</span></sc-if>
+                <sc-if value="{{ t.hasNote }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;color:#ff8a8a">{{ t.note }}</span></sc-if>
+                <sc-if value="{{ t.showRecorder }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;align-items:center;gap:12px">
+                    <button onPointerDown="{{ t.recDown }}" onPointerUp="{{ t.recUp }}" onPointerLeave="{{ t.recCancel }}" style="{{ t.recBtnStyle }}"><i class="{{ t.icon2 }}"></i></button>
+                    <span style="font-size:13px;color:#8b9bb0;flex:1">{{ t.recLabel }}</span>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ t.showPhoto }}" hint-placeholder-val="{{ false }}">
+                  <label style="height:48px;border-radius:14px;background:#2f3b4b;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:700;cursor:pointer"><input type="file" accept="image/*" capture="user" onChange="{{ t.onPhoto }}" style="display:none"><i class="{{ t.icon2 }}"></i>{{ t.photoLabel }}</label>
+                </sc-if>
+              </div>
+            </sc-for>
+          </sc-if>
+          <sc-if value="{{ v3.kunlikV.notOn }}" hint-placeholder-val="{{ false }}"><div style="background:#222c3a;border-radius:18px;padding:18px;text-align:center;color:#8b9bb0;font-size:14px">Sizga kundalik vazifalar hali yoqilmagan</div></sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.kunlikQ }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <sc-if value="{{ v3.kunlikQV.loading }}" hint-placeholder-val="{{ false }}"><div style="background:#222c3a;border-radius:18px;padding:18px;text-align:center;color:#8b9bb0;font-size:14px">Yuklanmoqda…</div></sc-if>
+          <sc-if value="{{ v3.kunlikQV.empty }}" hint-placeholder-val="{{ false }}"><div style="background:#222c3a;border-radius:18px;padding:18px;text-align:center;color:#8b9bb0;font-size:14px">Hozircha tasdiqlash kerak bo'lgan vazifa yo'q</div></sc-if>
+          <sc-for list="{{ v3.kunlikQV.list }}" as="r" hint-placeholder-count="3">
+            <div style="background:#222c3a;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;align-items:center;gap:10px">
+                <span style="font-size:24px">{{ r.icon }}</span>
+                <span style="display:flex;flex-direction:column;flex:1;min-width:0">
+                  <span style="font-size:15px;font-weight:700">{{ r.name }}</span>
+                  <span style="font-size:12.5px;color:#8b9bb0">{{ r.group }} · {{ r.title }}</span>
+                </span>
+                <span style="font-size:13px;font-weight:800;color:#ffd66b">{{ r.coinLabel }}</span>
+              </div>
+              <sc-if value="{{ r.isPhoto }}" hint-placeholder-val="{{ false }}">
+                <sc-if value="{{ r.mediaWait }}" hint-placeholder-val="{{ false }}"><div style="height:160px;border-radius:14px;background:#1a222e;display:flex;align-items:center;justify-content:center;color:#8b9bb0;font-size:13px">Yuklanmoqda…</div></sc-if>
+                <sc-if value="{{ r.mediaUrl }}" hint-placeholder-val="{{ false }}"><img src="{{ r.mediaUrl }}" style="width:100%;max-height:260px;object-fit:cover;border-radius:14px"></sc-if>
+              </sc-if>
+              <sc-if value="{{ r.isVideo }}" hint-placeholder-val="{{ false }}">
+                <sc-if value="{{ r.mediaWait }}" hint-placeholder-val="{{ false }}"><div style="height:160px;border-radius:14px;background:#1a222e;display:flex;align-items:center;justify-content:center;color:#8b9bb0;font-size:13px">Yuklanmoqda…</div></sc-if>
+                <sc-if value="{{ r.mediaUrl }}" hint-placeholder-val="{{ false }}"><video src="{{ r.mediaUrl }}" controls style="width:100%;max-height:260px;border-radius:14px;background:#000"></video></sc-if>
+              </sc-if>
+              <sc-if value="{{ r.isVoice }}" hint-placeholder-val="{{ false }}">
+                <sc-if value="{{ r.mediaWait }}" hint-placeholder-val="{{ false }}"><div style="height:48px;border-radius:14px;background:#1a222e;display:flex;align-items:center;justify-content:center;color:#8b9bb0;font-size:13px">Yuklanmoqda…</div></sc-if>
+                <sc-if value="{{ r.mediaUrl }}" hint-placeholder-val="{{ false }}"><audio src="{{ r.mediaUrl }}" controls style="width:100%"></audio></sc-if>
+              </sc-if>
+              <div style="display:flex;gap:10px">
+                <button onClick="{{ r.reject }}" style="flex:1;height:46px;border-radius:14px;background:rgba(239,91,91,0.14);color:#ff8a8a;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px"><i class="ph-bold ph-x"></i>Rad etish</button>
+                <button onClick="{{ r.approve }}" style="flex:1;height:46px;border-radius:14px;background:rgba(79,206,127,0.16);color:#4fce7f;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px"><i class="ph-bold ph-check"></i>Tasdiqlash</button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.kunlikCfg }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="background:#222c3a;border-radius:18px;padding:14px;display:flex;align-items:center;gap:12px">
+            <span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:700">Tizim yoqilgan</span><span style="font-size:12.5px;color:#8b9bb0">Yoqilsa — belgilangan guruh/o'quvchilarga kundalik vazifalar ko'rinadi</span></span>
+            <button onClick="{{ v3.kunlikCfgV.toggleOn }}" style="{{ v3.kunlikCfgV.track }}"><span style="{{ v3.kunlikCfgV.knob }}"></span></button>
+          </div>
+          <span style="font-size:13px;font-weight:800;color:#8b9bb0;padding:4px 4px 0;letter-spacing:0.3px">GURUHLAR (butun guruhga yoqiladi)</span>
+          <div style="background:#222c3a;border-radius:18px;padding:2px 14px">
+            <sc-for list="{{ v3.kunlikCfgV.groups }}" as="g" hint-placeholder-count="3">
+              <label style="display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid #2f3b4b;cursor:pointer">
+                <input type="checkbox" checked="{{ g.checked }}" onChange="{{ g.toggle }}" style="width:20px;height:20px;accent-color:#4fce7f">
+                <span style="flex:1;font-size:15px">{{ g.name }}</span>
+              </label>
+            </sc-for>
+          </div>
+          <span style="font-size:13px;font-weight:800;color:#8b9bb0;padding:4px 4px 0;letter-spacing:0.3px">ALOHIDA O'QUVCHILAR</span>
+          <div style="background:#222c3a;border-radius:18px;padding:2px 14px">
+            <sc-for list="{{ v3.kunlikCfgV.studentsList }}" as="x" hint-placeholder-count="4">
+              <label style="display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid #2f3b4b;cursor:pointer">
+                <input type="checkbox" checked="{{ x.checked }}" onChange="{{ x.toggle }}" style="width:20px;height:20px;accent-color:#4fce7f">
+                <span style="flex:1;display:flex;flex-direction:column"><span style="font-size:15px">{{ x.name }}</span><span style="font-size:12px;color:#8b9bb0">{{ x.group }}</span></span>
+              </label>
+            </sc-for>
+          </div>
         </div>
       </sc-if>
 
@@ -2168,7 +2270,7 @@ const _mon = new Date(_now); _mon.setDate(_now.getDate() - ((_now.getDay() + 6) 
 // ILOVA VERSIYASI — har yangilanishda shu raqam va version.json dagi "v" birga oshiriladi.
 // Telefondagi ilova version.json da kattaroq raqam ko'rsa — «Yangilash» tugmasi chiqadi.
 const KB_ONLY = (() => { try { return window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(any-pointer: coarse)").matches && !("ontouchstart" in window); } catch (e) { return false; } })();
-const APP_VER = 27;
+const APP_VER = 28;
 const DAYS = ["Du", "Se", "Ch", "Pa", "Ju", "Sh"].map((short, i) => { const d = new Date(_mon); d.setDate(_mon.getDate() + i); return { short, num: d.getDate(), date: _iso(d), mon: MON_L[d.getMonth()] }; });
 const dayLabel = iso => { const d = DAYS.find(y => y.date === iso); if (d) return `${d.num}-${d.mon}`; if (!iso || !/^\d{4}-/.test(iso)) return iso || ""; return `${+iso.slice(8, 10)}-${MON_L[+iso.slice(5, 7) - 1]}`; };
 const WD_FULL = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
@@ -2176,7 +2278,7 @@ const WEEK_OF_MONTH = Math.floor((_now.getDate() - 1) / 7) + 1;
 const LBL = { today: `${WD_FULL[_now.getDay()]}, ${_now.getDate()}-${MON_NAME}`, dnum: `${_now.getDate()}-${MON_NAME}`, mon: MON_NAME, monCap: MON_CAP, next: NEXT_MON, nextCap: NEXT_CAP, address: CFG.ADDRESS || "—", phone: CFG.PHONE || "—" };
 const TEACHERS = [];
 const ADMINS = () => [...TEACHERS.slice(0, 1), ...(CFG.ADMINS || [])].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i);
-const SYNC_KEYS = ["students", "lessons", "hw", "tasks", "att", "grades", "actv", "custom", "outbox", "botCfg", "teacher", "pins", "notif", "teachers", "shop", "orders"];
+const SYNC_KEYS = ["students", "lessons", "hw", "tasks", "att", "grades", "actv", "custom", "outbox", "botCfg", "habit", "teacher", "pins", "notif", "teachers", "shop", "orders"];
 
 const GROUPS = [];
 const NOGROUP = { id: "-", name: "Guruh yo'q", icon: "ph-fill ph-users-three", c: "#8a94a3,#5b6573", days: [], time: "—", end: "—", room: "—", level: "Boshlang'ich", fee: "0", start: "" };
@@ -2257,6 +2359,9 @@ const BG = {
   coinlog: "#17202c",
   intruders: "#17202c",
   dirSec: "#17202c",
+  kunlik: "#17202c",
+  kunlikQ: "#17202c",
+  kunlikCfg: "#17202c",
   chat: "#17202c",
   s_prof: "#17202c"
 };
@@ -2311,7 +2416,7 @@ class Component extends DCLogic {
     teacher: { name: "Ustoz", spec: "", phone: "", tg: "", email: "", dirs: "", exp: "", branch: "", birth: "", bio: "", photo: null }, tDraft: null, pins: {},
     screen: this.props.startScreen ?? "login", stack: [], role: "teacher", loginRole: null, pin: "", pinErr: "", subLink: {}, day: TODAY, lessons: buildLessons(), hw: HW, hwFilter: "new",
     students: STUDENTS, groupId: "fe", studentId: 1, attLesson: null, att: {}, grades: {}, actv: {}, coinGroupId: "fe", custom: {}, ng: emptyNg(), gv: 0, botTo: "parent", botDay: "d5", outbox: [], tasks: [], booting: false, meId: null, teachers: [], shop: [], orders: [], isDir: false,
-    botCfg: { daily: true, payRemind: true, overdue: true, monthly: true, cancel: true }, showArchive: true, showLeft: false,
+    botCfg: { daily: true, payRemind: true, overdue: true, monthly: true, cancel: true }, habit: { on: false, groups: [], students: [] }, showArchive: true, showLeft: false,
     form: emptyForm(), dialog: null, toast: null, notif: true
   };
   railRef = el => {
@@ -2506,7 +2611,7 @@ class Component extends DCLogic {
     (d.students || []).forEach(x => { if (x.pw) USED_PW.add(x.pw); });
     const T = d.teacher || this.state.teacher;
     TEACHERS.splice(0, TEACHERS.length, T.name, ...(r.role === "director" ? (d.teachers || []).map(t => t.name) : []), ...(CFG.TEACHERS || []).filter(n => n !== T.name));
-    const raw = { teachers: d.teachers || [], shop: d.shop || [], orders: d.orders || [], teacher: T, pins: d.pins || {}, lessons: d.lessons || [], hw: d.hw || [], tasks: d.tasks || [], students: d.students || [], att: d.att || {}, grades: d.grades || {}, actv: d.actv || {}, custom: d.custom || {}, outbox: d.outbox || [], botCfg: d.botCfg || this.state.botCfg, notif: d.notif !== undefined ? d.notif : true };
+    const raw = { teachers: d.teachers || [], shop: d.shop || [], orders: d.orders || [], teacher: T, pins: d.pins || {}, lessons: d.lessons || [], hw: d.hw || [], tasks: d.tasks || [], students: d.students || [], att: d.att || {}, grades: d.grades || {}, actv: d.actv || {}, custom: d.custom || {}, outbox: d.outbox || [], botCfg: d.botCfg || this.state.botCfg, habit: d.habit || { on: false, groups: [], students: [] }, notif: d.notif !== undefined ? d.notif : true };
     this._saved = { ...raw };
     this._groupsJson = JSON.stringify(GROUPS);
     this._role = r.role; this._tid = r.tid || null; this._pending = new Set();
@@ -2736,6 +2841,8 @@ class Component extends DCLogic {
     if (s.screen !== "chat" && this._au && !this._au.paused) this._au.pause();
     if (s.screen === "coinlog" && !s.coinLog && !this._clBusy) { this._clBusy = true; this.call("coinlog", s.clSid ? { sid: s.clSid } : {}).then(r => { this._clBusy = false; this.setState({ coinLog: r.ok ? r.list : [] }); }); }
     if (s.screen === "intruders" && !s.intrList && !this._inBusy) { this._inBusy = true; this.call("intruders").then(r => { this._inBusy = false; const list = r.ok ? r.list : []; this.setState({ intrList: list }); this.needMedia(list.filter(x => x.photo).map(x => ({ text: "[rasm2] " + x.photo + " " + x.photo }))); }); }
+    if (s.role === "student" && !s.kunlik && !this._kBusy) { this._kBusy = true; this.call("habitToday").then(r => { this._kBusy = false; this.setState({ kunlik: r.ok ? r : { on: false } }); }); }
+    if (s.screen === "kunlikQ" && !s.kunlikQ && !this._kqBusy) { this._kqBusy = true; this._kqMediaDone = false; this.call("habitPending").then(r => { this._kqBusy = false; this.setState({ kunlikQ: r.ok ? r.list : [] }); }); }
     if (s.screen === "contacts" && !s.contacts && !this._ctBusy) { this._ctBusy = true; this.call("contacts").then(r => { this._ctBusy = false; this.setState({ contacts: r.ok ? r.list : [], chatMe: r.me || s.chatMe }); }); }
     const chatArea = ["chats", "chat", "contacts"].includes(s.screen);
     const needRooms = s.screen === "chats" && !s.wide ? !s.rooms : s.wide && s.role && s.role !== "parent" && s.screen !== "login" && (!s.rooms || Date.now() - (this._roomsAt || 0) > 15000);
@@ -2906,6 +3013,58 @@ class Component extends DCLogic {
     this.flash("Yuborilmoqda…");
     const res = await this.call("receipt", { sid: r.sid, receipt: r, query });
     this.flash(res.message || (res.ok ? "Yuborildi" : "Yuborilmadi"));
+  }
+  // ---- Kundalik vazifalar: o'quvchi tomonidan yuborish (ovoz/video — bosib turish; rasm — fayl) ----
+  kDown(slot, kind, e) {
+    if (e.button > 0) return;
+    e.preventDefault();
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch (er) {}
+    this._kSlot = slot; this._kRecording = true;
+    this.kRecStart(kind);
+  }
+  kUp() { this._kRecording = false; this.kRecStop(); }
+  async kRecStart(kind) {
+    if (!window.YTRec || !window.YTRec.supported) { this.flash("Bu qurilmada yozib olish ishlamaydi"); return; }
+    const slot = this._kSlot;
+    this.setState({ kRec: { slot, sec: 0 } });
+    let ctl;
+    try { ctl = await window.YTRec.start(kind === "video" ? "video" : "audio", { onTick: sec => { if (this._kRecCtl === ctl) this.setState({ kRec: { slot, sec } }); } }); }
+    catch (er) { this.setState({ kRec: null }); this.flash(er.message); return; }
+    if (!this._kRecording) { ctl.cancel(); this.setState({ kRec: null }); return; }
+    this._kRecCtl = ctl;
+    try { navigator.vibrate && navigator.vibrate(30); } catch (er) {}
+  }
+  async kRecStop() {
+    const ctl = this._kRecCtl; this._kRecCtl = null;
+    if (!ctl) return;
+    const r = await ctl.stop();
+    this.setState({ kRec: null });
+    if (!r || r.blob.size < 800) { this.flash("Juda qisqa. Tugmani bosib turib yozing"); return; }
+    const slot = this._kSlot;
+    this.setState({ kSending: slot });
+    try {
+      const data = await window.YTRec.toDataUrl(r.blob, r.mime);
+      const res = await this.call("habitSubmit", { slot, data });
+      this.flash(res.message || (res.ok ? "Yuborildi!" : "Yuborilmadi"));
+    } catch (er) { this.flash(er.message || "Yuborilmadi"); }
+    this.setState({ kSending: null, kunlik: null });
+  }
+  async kPhoto(slot, f) {
+    if (f.size > 20 * 1024 * 1024) { this.flash("Rasm 20 MB dan katta bo'lmasin"); return; }
+    let data;
+    try { data = await window.YTImg.resize(f, 900, 0.82); }
+    catch (er) { this.flash("Bu faylni rasm sifatida ochib bo'lmadi"); return; }
+    data = "data:image/jpeg;base64," + data.slice(data.indexOf(",") + 1);
+    this.setState({ kSending: slot });
+    const res = await this.call("habitSubmit", { slot, data });
+    this.flash(res.message || (res.ok ? "Yuborildi!" : "Yuborilmadi"));
+    this.setState({ kSending: null, kunlik: null });
+  }
+  // ---- Kundalik vazifalar: ustoz/direktor tasdiqlash ----
+  async kReview(id, ok) {
+    this.setState(st => ({ kunlikQ: (st.kunlikQ || []).filter(r => r.id !== id) }));
+    const res = await this.call("habitReview", { id, ok });
+    if (!res.ok) this.flash(res.message || "Amalga oshmadi");
   }
 
   renderVals() {
@@ -3582,7 +3741,7 @@ class Component extends DCLogic {
     const daysLeft = PAYDAY - +TODAY.slice(8, 10);
     const me = { ...ME, coins: ME.coins || 0, first: ME.name.split(" ")[0], initials: ini(ME.name), avatarStyle: av(ME.id, 48) + ";border:2px solid rgba(255,255,255,0.8)", group: MEG.name, icon: MEG.icon, groupIcon: iw(MEG.c, 44, 14),
       rank: myRank, peersCount: mPeers.length,
-      noNext: !nextL, goShop: () => this.tab("s_shop"), goRank: () => this.tab("s_rank"),
+      noNext: !nextL, goShop: () => this.tab("s_shop"), goRank: () => this.tab("s_rank"), openKunlik: () => this.push("kunlik", { kunlik: null }),
       ...(() => { const top = mPeers[0] || ME, mc = ME.coins || 0, tc = Math.max(top.coins || 0, 1), first = myRank === 1;
         return { goalTitle: first ? "Siz guruhda 1-o'rindasiz!" : "Oy o'quvchisi bo'lish uchun",
           goalSub: first ? `${mc} coin · o'rningizni saqlang` : `yana ${Math.max(1, (top.coins || 0) - mc + 1)} coin kerak · sizda ${mc}`,
@@ -3645,7 +3804,7 @@ class Component extends DCLogic {
     };
 
     const scr = s.screen;
-    const sub = ["group", "student", "attendance", "add", "coinGroup", "groupNew", "payment", "report", "bot", "profileEdit", "dash", "teachers", "shopAdmin", "sms", "chat", "contacts", "coinlog", "intruders", "dirSec"].includes(scr) || (scr === "chats" && s.role !== "student");
+    const sub = ["group", "student", "attendance", "add", "coinGroup", "groupNew", "payment", "report", "bot", "profileEdit", "dash", "teachers", "shopAdmin", "sms", "chat", "contacts", "coinlog", "intruders", "dirSec", "kunlik", "kunlikQ", "kunlikCfg"].includes(scr) || (scr === "chats" && s.role !== "student");
     const heads = {
       home: ["USTOZIM APP", s.isDir ? "Direktor" : "Ustoz paneli"], groups: ["Guruhlarim", `${GROUPS.length} ta guruh · ${s.students.length} o'quvchi`],
       group: [G.name, `${daysLabel(G)} · ${G.time}`], student: ["O'quvchi", gById(X.g).name],
@@ -4169,9 +4328,61 @@ class Component extends DCLogic {
         this._token = r.token; try { localStorage.setItem("yt_token", r.token); } catch (e) {}
         this.setState({ ds: {} }); this.back(); this.flash("Saqlandi. Boshqa qurilmalardagi direktor sessiyalari yopildi");
       } };
-    const v3 = { saveEdit, sProf, tEditV, chatV, roomsV, contactsV, coinLogV, intrV, dirSecV, isEdit: !!s.editId, editLabel: "Ma'lumotlarni tahrirlash",
+    // ---- Kundalik vazifalar: o'quvchi ekrani ----
+    const KICON = { video: "ph-bold ph-video-camera", photo: "ph-bold ph-camera", voice: "ph-bold ph-microphone" };
+    const kunlikV = (() => {
+      if (s.role !== "student") return { on: false, notOn: false, loading: false, list: [] };
+      if (s.kunlik === undefined) return { on: false, notOn: false, loading: true, list: [] };
+      const data = s.kunlik || {};
+      if (!data.on) return { on: false, notOn: true, loading: false, list: [] };
+      const list = (data.list || []).map(t => {
+        const sending = s.kSending === t.slot, recording = s.kRec && s.kRec.slot === t.slot;
+        const canAct = t.canSend && !sending;
+        const statusLabel = t.status === "approved" ? "✅ Tasdiqlandi" : t.status === "rejected" ? "❌ Rad etildi" : t.status === "pending" ? "⏳ Ko'rib chiqilmoqda" : t.status === "missed" ? "🚫 Bajarilmadi" : t.closed ? "🚫 Muddat o'tdi" : "";
+        return { ...t, icon2: KICON[t.kind] || "ph-bold ph-upload-simple",
+          coinLabel: (t.coin > 0 ? "+" : "") + t.coin + " coin",
+          statusLabel, hasStatus: !!statusLabel,
+          statusStyle: `font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:9px;align-self:flex-start;background:${t.status === "approved" ? "rgba(79,206,127,0.16);color:#4fce7f" : t.status === "rejected" || t.status === "missed" ? "rgba(239,91,91,0.16);color:#ff8a8a" : t.status === "pending" ? "rgba(242,163,33,0.16);color:#f2a321" : "rgba(139,155,176,0.16);color:#8b9bb0"}`,
+          hasNote: t.status === "rejected" && !!t.note,
+          showRecorder: canAct && (t.kind === "video" || t.kind === "voice"),
+          showPhoto: canAct && t.kind === "photo",
+          recLabel: recording ? "Yozilmoqda… " + (s.kRec.sec || 0) + "s" : sending ? "Yuborilmoqda…" : (t.kind === "video" ? "Bosib turing — tumaloq video" : "Bosib turing — ovozli xabar"),
+          recDown: e => this.kDown(t.slot, t.kind, e), recUp: () => this.kUp(), recCancel: () => this.kUp(),
+          recBtnStyle: `width:60px;height:60px;border-radius:50%;background:${recording ? "#ef5b5b" : "#5aa9f2"};display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .15s${recording ? ";transform:scale(1.12)" : ""};color:#fff;font-size:26px`,
+          photoLabel: sending ? "Yuborilmoqda…" : "Rasm yuborish",
+          onPhoto: e => { const f = e.target.files[0]; e.target.value = ""; if (f) this.kPhoto(t.slot, f); } };
+      });
+      const done = list.filter(t => t.status === "approved").length;
+      return { on: true, loading: false, list, progress: `${done}/${list.length} tasdiqlangan` };
+    })();
+    // ---- Kundalik vazifalar: ustoz/direktor tasdiqlash navbati ----
+    const kunlikQV = (() => {
+      const list = (s.kunlikQ || []).map(r => {
+        const mk = r.kind === "photo" ? "rasm2" : r.kind === "video" ? "video" : "ovoz";
+        const url = MED[r.file];
+        return { ...r, icon2: KICON[r.kind] || "ph-bold ph-file", coinLabel: "+" + r.coin + " coin",
+          isPhoto: r.kind === "photo", isVideo: r.kind === "video", isVoice: r.kind === "voice",
+          mediaUrl: url && url !== "err" ? url : "", mediaWait: !url,
+          approve: () => this.kReview(r.id, true), reject: () => this.kReview(r.id, false) };
+      });
+      return { loading: !s.kunlikQ, empty: !!s.kunlikQ && !list.length, list };
+    })();
+    if (s.screen === "kunlikQ" && s.kunlikQ && !this._kqMediaDone) { this._kqMediaDone = true; this.needMedia(s.kunlikQ.map(r => ({ text: `[${r.kind === "photo" ? "rasm2" : r.kind === "video" ? "video" : "ovoz"}] ${r.file} ${r.file}` }))); }
+    // ---- Kundalik vazifalar: direktor sozlamalari ----
+    const HB = s.habit || { on: false, groups: [], students: [] };
+    const kunlikCfgV = {
+      on: !!HB.on,
+      toggleOn: () => this.setState(st2 => ({ habit: { ...st2.habit, on: !st2.habit.on } })),
+      track: `width:52px;height:30px;border-radius:15px;padding:3px;flex-shrink:0;display:flex;background:${HB.on ? "#4fce7f" : "#3a4658"};justify-content:${HB.on ? "flex-end" : "flex-start"}`,
+      knob: "width:24px;height:24px;border-radius:50%;background:#fff",
+      groups: GROUPS.filter(g => !g.archived).map(g => ({ id: g.id, name: g.name, checked: HB.groups.includes(g.id),
+        toggle: () => this.setState(st2 => { const on2 = st2.habit.groups.includes(g.id); return { habit: { ...st2.habit, groups: on2 ? st2.habit.groups.filter(x => x !== g.id) : [...st2.habit.groups, g.id] } }; }) })),
+      studentsList: s.students.filter(x => !x.left).map(x => ({ id: x.id, name: x.name, group: gById(x.g).name, inGroup: HB.groups.includes(x.g), checked: HB.students.includes(x.id),
+        toggle: () => this.setState(st2 => { const on2 = st2.habit.students.includes(x.id); return { habit: { ...st2.habit, students: on2 ? st2.habit.students.filter(i => i !== x.id) : [...st2.habit.students, x.id] } }; }) }))
+    };
+    const v3 = { saveEdit, sProf, tEditV, chatV, roomsV, contactsV, coinLogV, intrV, dirSecV, kunlikV, kunlikQV, kunlikCfgV, isEdit: !!s.editId, editLabel: "Ma'lumotlarni tahrirlash",
       openChats: () => this.push("chats", { rooms: null }), openGroupChat: () => this.push("chat", { chatRoom: G.id, chat: { msgs: [], members: [], loaded: false } }) };
-    Object.assign(heads, { coinlog: ["Coin tarixi", "Kim, qachon, kimga, qancha"], intruders: ["Begona kirish urinishlari", "Direktor paroli xato kiritilganda"], dirSec: ["Login va parol", "Direktor paneliga kirish"], chats: ["Chatlar", "Guruhlar va shaxsiy suhbatlar"], contacts: ["Yangi suhbat", "Kimga yozasiz?"], chat: [chatV.title, chatV.sub], s_prof: ["Profilim", ME.name] });
+    Object.assign(heads, { coinlog: ["Coin tarixi", "Kim, qachon, kimga, qancha"], intruders: ["Begona kirish urinishlari", "Direktor paroli xato kiritilganda"], dirSec: ["Login va parol", "Direktor paneliga kirish"], chats: ["Chatlar", "Guruhlar va shaxsiy suhbatlar"], contacts: ["Yangi suhbat", "Kimga yozasiz?"], chat: [chatV.title, chatV.sub], s_prof: ["Profilim", ME.name], kunlik: ["Kundalik vazifalar", kunlikV.on ? kunlikV.progress : "Bugungi vazifalar"], kunlikQ: ["Kundalik vazifalar", "Tasdiqlash"], kunlikCfg: ["Kundalik vazifalar", "Kimlarga yoqilgan"] });
     if (s.editId) heads.add = ["O'quvchini tahrirlash", s.form.name || ""];
     const goGroup = gid => e => { e.preventDefault(); this.setState({ screen: "group", stack: ["groups"], groupId: gid }); };
     const R = {
@@ -4365,6 +4576,8 @@ class Component extends DCLogic {
           row("ph-fill ph-robot", "Bot va eslatmalar", "", "#1aa3b4", () => this.push("bot")),
           row("ph-fill ph-wallet", "To'lovlar", debtN ? `${debtN} qarzdor` : "", "#4fce7f", () => this.push("dash"), isDir),
           row("ph-fill ph-coins", "Coin tarixi", "kim, qachon", "#ffd24a", () => this.push("coinlog", { coinLog: null, clQ: "", clSid: null })),
+          row("ph-fill ph-check-circle", "Kundalik vazifalar", "tasdiqlash", "#4fce7f", () => this.push("kunlikQ", { kunlikQ: null })),
+          row("ph-fill ph-sliders", "Kundalik vazifalar sozlamalari", "", "#5aa9f2", () => this.push("kunlikCfg", {}), isDir),
           row("ph-fill ph-camera", "Begona kirish urinishlari", "", "#ff6b6b", () => this.push("intruders", { intrList: null }), isDir),
           row("ph-fill ph-lock-key", "Direktor login va paroli", "", "#8b9bb0", () => this.push("dirSec", { ds: {} }), isDir)].filter(m => m.show);
         return { sub: `onlayn · ${isDir ? "direktor" : "ustoz"}${TT.spec ? " · " + TT.spec : ""}`,
