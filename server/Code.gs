@@ -273,6 +273,8 @@ function dirSetup_(b) {
   c.remove(key);
   var ver = dirSave_(b.login, b.password);
   var d = readAll_();
+  var su = tgUser_(b.initData);
+  if (su) { d.teacher.tgId = String(su.id); writeKeys_(d, ["teacher"]); unlinkStaff_(d); }
   log_("direktor", "Login va parol o'rnatildi");
   if (d.teacher.tgId) send_(d.teacher.tgId, "🔐 <b>Direktor login va paroli o'rnatildi</b>\nLogin: <b>" + esc_(String(b.login).trim().toLowerCase()) + "</b>\nEski 4 xonali PIN endi direktor paneliga kirmaydi.");
   return { ok: true, token: newToken_({ role: "director", dv: ver }), role: "director", meId: null, data: viewFor_(d, { role: "director" }) };
@@ -384,7 +386,9 @@ function loginCheck_(b, d, pin, user, bad) {
       // Login va parol bilan
       var lg = String(b.login || "").trim().toLowerCase(), pw = String(b.password || "");
       if (!lg || !pw || lg !== L || passHash_(pw, prop_("DIR_SALT")) !== prop_("DIR_HASH")) return { ok: false, error: "pin", message: "Login yoki parol noto'g'ri" };
-      if (user && !d.teacher.tgId) { d.teacher.tgId = String(user.id); writeKeys_(d, ["teacher"]); }
+      // Login+parol bilan Telegram ichidan kirgan — haqiqiy direktor: xabarlar shu Telegram'ga keladi
+      if (user && String(d.teacher.tgId || "") !== String(user.id)) { d.teacher.tgId = String(user.id); writeKeys_(d, ["teacher"]); }
+      unlinkStaff_(d);
       cleanTokens_();
       return { ok: true, token: newToken_({ role: "director", dv: prop_("DIR_VER") }), role: "director", meId: null, data: viewFor_(d, { role: "director" }) };
     }
@@ -411,7 +415,8 @@ function loginCheck_(b, d, pin, user, bad) {
     var st = d.students.filter(function (x) { return !x.left && String(x.pw) === pin; })[0];
     if (!st) return bad;
     var changed = false;
-    if (user && !st.tg) { st.tg = String(user.id); changed = true; }      // Telegram akkauntini bog'lash
+    // Telegram akkauntini bog'lash — faqat bu ID direktor/ustozniki bo'lmasa va boshqa o'quvchiga bog'lanmagan bo'lsa
+    if (user && !st.tg && staffIds_(d).indexOf(String(user.id)) < 0 && !d.students.some(function (x) { return String(x.tg) === String(user.id); })) { st.tg = String(user.id); changed = true; }
     if (st.botMsg === "pending") { st.botMsg = "sent"; changed = true; }   // ilovaga kirdi — demak parolni olgan
     if (changed) { writeKeys_(d, ["students"]); refreshViews_(d); }
     return { ok: true, token: newToken_({ role: "student", sid: st.id }), role: "student", meId: st.id, data: viewFor_(d, { role: "student", sid: st.id }) };
@@ -993,6 +998,23 @@ function sendReceipt_(sess, b) {
 }
 
 // ---------- Bot xabarlari ----------
+// Direktor va ustozlarning Telegram ID'lari
+function staffIds_(d) {
+  var a = [];
+  if (d.teacher && d.teacher.tgId) a.push(String(d.teacher.tgId));
+  (d.teachers || []).forEach(function (t) { if (t.tgId) a.push(String(t.tgId)); });
+  return a;
+}
+// Xodim ID'si o'quvchiga xato bog'lanib qolgan bo'lsa — uzib tashlaymiz
+function unlinkStaff_(d) {
+  var ids = staffIds_(d), n = 0;
+  d.students.forEach(function (x) { if (x.tg && ids.indexOf(String(x.tg)) >= 0) { delete x.tg; n++; } });
+  if (n) { writeKeys_(d, ["students"]); refreshViews_(d); log_("tg tozalash", n + " ta o'quvchidan xodim ID uzildi"); }
+  return n;
+}
+// Apps Script'da qo'lda ham ishga tushirsa bo'ladi
+function idTozalash() { Logger.log(unlinkStaff_(readAll_()) + " ta o'quvchidan direktor/ustoz ID'si uzildi"); }
+
 function handleUpdate_(u) {
   var cache = CacheService.getScriptCache();
   var dk = "upd_" + u.update_id;
@@ -1009,6 +1031,7 @@ function handleUpdate_(u) {
   if (/^\/start/.test(text)) return onStart_(chat, from, m.from);
   if (/^\/parol/.test(text)) {
     var d = readAll_();
+    if (staffIds_(d).indexOf(from) >= 0) return send_(chat, "Siz direktor/ustoz sifatida ulangansiz. Ilovaga o'z login va parolingiz bilan kiring.", appBtn_());
     var st = d.students.filter(function (x) { return String(x.tg) === from && !x.left; })[0];
     if (st) return send_(chat, "🔐 Ilovaga kirish parolingiz: <code>" + esc_(st.pw) + "</code>", appBtn_());
     return askContact_(chat, "Parolni yuborish uchun avval telefon raqamingizni tasdiqlang.");
@@ -1020,6 +1043,12 @@ function handleUpdate_(u) {
 
 function onStart_(chat, from, user) {
   var d = readAll_();
+  if (staffIds_(d).indexOf(from) >= 0) {
+    unlinkStaff_(d);
+    var tch = (d.teachers || []).filter(function (t) { return String(t.tgId) === from; })[0];
+    if (String(d.teacher.tgId) === from) return send_(chat, "Direktor, xush kelibsiz! Ilovani ochish:", appBtn_("🚀 Panelni ochish"));
+    return send_(chat, "Ustoz" + (tch ? " " + esc_(tch.name) : "") + ", xush kelibsiz! Ilovani ochish:", appBtn_("🚀 Ustoz panelini ochish"));
+  }
   var st = d.students.filter(function (x) { return String(x.tg) === from && !x.left; })[0];
   if (st) {
     if (st.botMsg === "pending") {
@@ -1042,6 +1071,7 @@ function askContact_(chat, text) {
 function onContact_(m, chat, from) {
   var c = m.contact;
   if (String(c.user_id) !== from) return send_(chat, "Iltimos, o'zingizning raqamingizni tugma orqali yuboring.");
+  if (staffIds_(readAll_()).indexOf(from) >= 0) return send_(chat, "Siz direktor/ustoz sifatida ulangansiz.", appBtn_());
   var ph = digits_(c.phone_number);
   var d = readAll_();
   var rm = { reply_markup: { remove_keyboard: true } };
