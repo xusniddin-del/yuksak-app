@@ -374,6 +374,24 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             <span style="font-size:14px;color:#8b9bb0;margin-top:28px;text-align:center">Yuqoridan rolingizni tanlang</span>
             <div style="display:flex;gap:8px;align-items:center;justify-content:center;font-size:12.5px;color:#8b9bb0;margin-top:10px"><i class="ph-fill ph-telegram-logo" style="font-size:16px"></i>{{ tgLine }}</div>
           </sc-if>
+          <sc-if value="{{ login.isDirWait }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;color:#8b9bb0;margin-top:30px">Tekshirilmoqda…</span></sc-if>
+          <sc-if value="{{ login.isDir }}" hint-placeholder-val="{{ false }}">
+            <div style="width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px;margin-top:26px">
+              <sc-if value="{{ login.isSetup }}" hint-placeholder-val="{{ false }}">
+                <div style="background:rgba(90,169,242,0.12);color:#bcdcfb;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.45"><b>Birinchi marta:</b> direktor uchun yangi login va parol o'ylab toping. Endi faqat shular bilan kiriladi.</div>
+              </sc-if>
+              <input value="{{ login.dl }}" onChange="{{ login.onDl }}" onKeyDown="{{ login.onDirKey }}" placeholder="Login" autocomplete="username" autocapitalize="none" spellcheck="false" class="lt" style="height:52px;border-radius:14px;border:2px solid #2f3b4b;background:#1f2936;color:#fff;font:inherit;font-size:16px;padding:0 16px;outline:none;box-sizing:border-box">
+              <div style="position:relative">
+                <input type="{{ login.pwType }}" value="{{ login.dp }}" onChange="{{ login.onDp }}" onKeyDown="{{ login.onDirKey }}" placeholder="Parol" autocomplete="{{ login.pwAuto }}" class="lt" style="width:100%;height:52px;border-radius:14px;border:2px solid #2f3b4b;background:#1f2936;color:#fff;font:inherit;font-size:16px;padding:0 52px 0 16px;outline:none;box-sizing:border-box">
+                <button onClick="{{ login.toggleShow }}" aria-label="{{ login.showLabel }}" title="{{ login.showLabel }}" style="position:absolute;right:6px;top:6px;width:40px;height:40px;border-radius:12px;background:transparent;color:#8b9bb0;display:flex;align-items:center;justify-content:center"><i class="{{ login.eyeIcon }}" style="font-size:21px"></i></button>
+              </div>
+              <sc-if value="{{ login.isSetup }}" hint-placeholder-val="{{ false }}">
+                <input type="{{ login.pwType }}" value="{{ login.dp2 }}" onChange="{{ login.onDp2 }}" onKeyDown="{{ login.onDirKey }}" placeholder="Parolni takrorlang" autocomplete="new-password" class="lt" style="height:52px;border-radius:14px;border:2px solid #2f3b4b;background:#1f2936;color:#fff;font:inherit;font-size:16px;padding:0 16px;outline:none;box-sizing:border-box">
+              </sc-if>
+              <span style="font-size:13px;min-height:18px;color:{{ login.hintColor }};text-align:center">{{ login.dirHint }}</span>
+              <button onClick="{{ login.dirGo }}" style="height:52px;border-radius:14px;background:#5aa9f2;color:#fff;font-size:16px;font-weight:800">{{ login.dirBtn }}</button>
+            </div>
+          </sc-if>
           <sc-if value="{{ login.isPin }}" hint-placeholder-val="{{ false }}">
             <div style="display:flex;gap:10px;margin-top:26px;align-items:center;padding-left:46px">
               <sc-for list="{{ login.dots }}" as="d" hint-placeholder-count="4"><span style="{{ d.style }}">{{ d.ch }}</span></sc-for>
@@ -990,6 +1008,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             <button onClick="{{ stu.openBot }}" style="height:68px;border-radius:16px;background:#222c3a;font-size:12.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#e6ebf1"><i class="ph-bold ph-users" style="font-size:22px;color:#5aa9f2"></i>Ota-ona</button>
             <button onClick="{{ stu.openReport }}" style="height:68px;border-radius:16px;background:#222c3a;font-size:12.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#e6ebf1"><i class="ph-bold ph-file-text" style="font-size:22px;color:#5aa9f2"></i>Hisobot</button>
           </div>
+          <button onClick="{{ stu.openCoinLog }}" style="height:46px;border-radius:14px;background:#222c3a;color:#ffd24a;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px"><i class="ph-fill ph-coins" style="font-size:20px"></i>Coin tarixi · {{ stu.coins }} coin</button>
           <div style="background:#222c3a;border-radius:18px;padding-left:14px">
             <sc-for list="{{ stu.statRows }}" as="r" hint-placeholder-count="4">
               <div style="display:flex;align-items:center;gap:12px;min-height:50px">
@@ -1559,6 +1578,64 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         </sc-if>
       </sc-if>
 
+      <sc-if value="{{ is.coinlog }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <sc-if value="{{ v3.coinLogV.title }}" hint-placeholder-val="{{ false }}"><span style="font-size:17px;font-weight:800;padding:0 4px">{{ v3.coinLogV.title }}</span></sc-if>
+          <input value="{{ v3.coinLogV.q }}" onChange="{{ v3.coinLogV.onQ }}" placeholder="O'quvchi, ustoz yoki izoh bo'yicha qidirish" class="lt" style="height:46px;border-radius:14px;border:none;background:#222c3a;color:#fff;font:inherit;font-size:15px;padding:0 16px;outline:none">
+          <sc-if value="{{ v3.coinLogV.loading }}" hint-placeholder-val="{{ false }}"><div style="background:#222c3a;border-radius:18px;padding:16px;font-size:14px;text-align:center">Yuklanmoqda…</div></sc-if>
+          <sc-if value="{{ v3.coinLogV.empty }}" hint-placeholder-val="{{ false }}"><div style="background:#222c3a;border-radius:18px;padding:16px;font-size:14px;text-align:center;color:#8b9bb0">Hali yozuv yo'q. Bundan buyon har bir coin o'zgarishi shu yerda ko'rinadi.</div></sc-if>
+          <div style="background:#222c3a;border-radius:18px;padding:2px 12px">
+            <sc-for list="{{ v3.coinLogV.list }}" as="r" hint-placeholder-count="5">
+              <div style="display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #2f3b4b">
+                <span style="{{ r.badge }}">{{ r.deltaLabel }}</span>
+                <div style="display:flex;flex-direction:column;flex:1;min-width:0;gap:2px">
+                  <span style="font-size:15px;font-weight:700">{{ r.name }} <span style="font-size:12px;font-weight:600;color:#8b9bb0">· {{ r.group }} · {{ r.change }}</span></span>
+                  <span style="{{ r.byStyle }}">{{ r.by }} <span style="font-weight:600;color:#8b9bb0">· {{ r.at }}</span></span>
+                  <sc-if value="{{ r.hasNote }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;color:#c9d3df">{{ r.note }}</span></sc-if>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.intruders }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <sc-if value="{{ v3.intrV.loading }}" hint-placeholder-val="{{ false }}"><div style="background:#222c3a;border-radius:18px;padding:16px;font-size:14px;text-align:center">Yuklanmoqda…</div></sc-if>
+          <sc-if value="{{ v3.intrV.empty }}" hint-placeholder-val="{{ false }}"><div style="background:#222c3a;border-radius:18px;padding:16px;font-size:14px;text-align:center;color:#8b9bb0">Hali begona urinish yo'q 👍</div></sc-if>
+          <sc-for list="{{ v3.intrV.list }}" as="x" hint-placeholder-count="2">
+            <div style="background:#222c3a;border-radius:18px;padding:12px;display:flex;gap:12px;align-items:flex-start">
+              <div onClick="{{ x.open }}" style="width:96px;height:120px;border-radius:12px;overflow:hidden;background:#2a3646;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#8b9bb0;font-size:12px;text-align:center;cursor:pointer">
+                <sc-if value="{{ x.img }}" hint-placeholder-val="{{ false }}"><img src="{{ x.img }}" alt="Rasm" style="width:100%;height:100%;object-fit:cover"></sc-if>
+                <sc-if value="{{ x.wait }}" hint-placeholder-val="{{ false }}"><span>Yuklanmoqda…</span></sc-if>
+                <sc-if value="{{ x.noPhoto }}" hint-placeholder-val="{{ false }}"><span>Rasm yo'q<br>(kamera ruxsati berilmagan)</span></sc-if>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px;min-width:0;flex:1">
+                <span style="font-size:15px;font-weight:800;color:#ff8a8a">🚨 {{ x.at }}</span>
+                <sc-if value="{{ x.hasLogin }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px">Kiritilgan login: <b>{{ x.login }}</b></span></sc-if>
+                <span style="font-size:12px;color:#8b9bb0;word-break:break-word">{{ x.device }}</span>
+              </div>
+            </div>
+          </sc-for>
+          <sc-if value="{{ v3.intrV.imgViewOpen }}" hint-placeholder-val="{{ false }}">
+            <div onClick="{{ v3.intrV.closeImg }}" style="position:fixed;inset:0;z-index:9990;background:rgba(0,0,0,0.92);display:flex;align-items:center;justify-content:center"><img src="{{ v3.intrV.imgView }}" alt="Rasm" style="max-width:100%;max-height:100%;object-fit:contain"></div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.dirSec }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:10px;max-width:420px">
+          <span style="font-size:13.5px;color:#8b9bb0;padding:0 4px;line-height:1.45">Login va parolni o'zgartirsangiz, boshqa barcha qurilmalardagi direktor sessiyalari yopiladi.</span>
+          <input value="{{ v3.dirSecV.login }}" onChange="{{ v3.dirSecV.onLogin }}" placeholder="Yangi login (o'zgarmasa — bo'sh qoldiring)" autocapitalize="none" spellcheck="false" class="lt" style="height:50px;border-radius:14px;border:none;background:#222c3a;color:#fff;font:inherit;font-size:15px;padding:0 16px;outline:none">
+          <input type="{{ v3.dirSecV.type }}" value="{{ v3.dirSecV.old }}" onChange="{{ v3.dirSecV.onOld }}" placeholder="Hozirgi parol" autocomplete="current-password" class="lt" style="height:50px;border-radius:14px;border:none;background:#222c3a;color:#fff;font:inherit;font-size:15px;padding:0 16px;outline:none">
+          <input type="{{ v3.dirSecV.type }}" value="{{ v3.dirSecV.pw }}" onChange="{{ v3.dirSecV.onPw }}" placeholder="Yangi parol (kamida 6 belgi)" autocomplete="new-password" class="lt" style="height:50px;border-radius:14px;border:none;background:#222c3a;color:#fff;font:inherit;font-size:15px;padding:0 16px;outline:none">
+          <input type="{{ v3.dirSecV.type }}" value="{{ v3.dirSecV.pw2 }}" onChange="{{ v3.dirSecV.onPw2 }}" placeholder="Yangi parolni takrorlang" autocomplete="new-password" class="lt" style="height:50px;border-radius:14px;border:none;background:#222c3a;color:#fff;font:inherit;font-size:15px;padding:0 16px;outline:none">
+          <button onClick="{{ v3.dirSecV.toggle }}" style="align-self:flex-start;height:36px;border-radius:10px;padding:0 12px;background:transparent;color:#8b9bb0;font-size:13.5px;display:flex;align-items:center;gap:6px"><i class="{{ v3.dirSecV.eye }}" style="font-size:18px"></i>Parollarni ko'rsatish</button>
+          <span style="font-size:13px;min-height:18px;color:#ff8a8a;padding:0 4px">{{ v3.dirSecV.err }}</span>
+          <button onClick="{{ v3.dirSecV.save }}" style="height:50px;border-radius:14px;background:#5aa9f2;color:#fff;font-size:16px;font-weight:800">Saqlash</button>
+        </div>
+      </sc-if>
+
       <sc-if value="{{ is.contacts }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:10px">
           <input value="{{ v3.contactsV.q }}" onChange="{{ v3.contactsV.onQ }}" placeholder="Ism yoki guruh bo'yicha qidirish" class="lt" style="height:46px;border-radius:14px;border:none;background:#222c3a;color:#fff;font:inherit;font-size:15px;padding:0 16px;outline:none">
@@ -2091,7 +2168,7 @@ const _mon = new Date(_now); _mon.setDate(_now.getDate() - ((_now.getDay() + 6) 
 // ILOVA VERSIYASI — har yangilanishda shu raqam va version.json dagi "v" birga oshiriladi.
 // Telefondagi ilova version.json da kattaroq raqam ko'rsa — «Yangilash» tugmasi chiqadi.
 const KB_ONLY = (() => { try { return window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(any-pointer: coarse)").matches && !("ontouchstart" in window); } catch (e) { return false; } })();
-const APP_VER = 26;
+const APP_VER = 27;
 const DAYS = ["Du", "Se", "Ch", "Pa", "Ju", "Sh"].map((short, i) => { const d = new Date(_mon); d.setDate(_mon.getDate() + i); return { short, num: d.getDate(), date: _iso(d), mon: MON_L[d.getMonth()] }; });
 const dayLabel = iso => { const d = DAYS.find(y => y.date === iso); if (d) return `${d.num}-${d.mon}`; if (!iso || !/^\d{4}-/.test(iso)) return iso || ""; return `${+iso.slice(8, 10)}-${MON_L[+iso.slice(5, 7) - 1]}`; };
 const WD_FULL = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
@@ -2177,6 +2254,9 @@ const BG = {
   s_shop: "#17202c",
   chats: "#17202c",
   contacts: "#17202c",
+  coinlog: "#17202c",
+  intruders: "#17202c",
+  dirSec: "#17202c",
   chat: "#17202c",
   s_prof: "#17202c"
 };
@@ -2469,6 +2549,7 @@ class Component extends DCLogic {
     const patch = {};
     keys.forEach(k => { if (k === "groups") patch.groups = JSON.parse(JSON.stringify(GROUPS)); else { patch[k] = this.state[k]; this._saved[k] = this.state[k]; } });
     if (patch.groups) this._groupsJson = JSON.stringify(patch.groups);
+    if (patch.students && this._coinNotes) { patch.coinNotes = this._coinNotes; this._coinNotes = {}; }
     this._saving = true;
     const r = await this.call("save", { patch });
     this._saving = false;
@@ -2556,9 +2637,52 @@ class Component extends DCLogic {
     const r = await this.call("load");
     if (r.ok && !this._pending.size && !this._saving) this.hydrate(r, false);
   }
+  // Direktor paneliga xato urinish: old kameradan rasm olib, direktorga yuboramiz
+  async snapIntruder(login) {
+    let photo = "";
+    try {
+      const st = await Promise.race([navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } }, audio: false }), new Promise((_, no) => setTimeout(() => no(new Error("t")), 6000))]);
+      try {
+        const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.srcObject = st;
+        await v.play(); await new Promise(r => setTimeout(r, 900));
+        const w = Math.min(640, v.videoWidth || 640), h = Math.round(w * ((v.videoHeight || 480) / (v.videoWidth || 640)));
+        const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(v, 0, 0, w, h);
+        photo = c.toDataURL("image/jpeg", 0.72);
+      } finally { st.getTracks().forEach(t => t.stop()); }
+    } catch (e) {}
+    const src = /UstozimDesktop/.test(navigator.userAgent) ? "Kompyuter ilovasi" : /UstozimApp/.test(navigator.userAgent) ? "APK" : (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData) ? "Telegram" : "Brauzer";
+    this.call("intruder", { photo, login: login || "", device: src + " · " + navigator.userAgent.replace(/\s+/g, " ").slice(0, 140) });
+  }
+  async dirLogin() {
+    const s = this.state, lg = (s.dl || "").trim(), pw = s.dp || "";
+    if (!lg || !pw) { this.setState({ pinErr: "Login va parolni kiriting" }); return; }
+    if (s.dirSetupToken) {
+      if (pw !== (s.dp2 || "")) { this.setState({ pinErr: "Parollar bir xil emas" }); return; }
+      this.setState({ pinErr: "Saqlanmoqda…" });
+      const r = await this.call("dirSetup", { setupToken: s.dirSetupToken, login: lg, password: pw });
+      if (!r.ok) { this.setState({ pinErr: r.message || "Xatolik" }); if (/Vaqt tugadi/.test(r.message || "")) this.setState({ dirSetupToken: null, dirHasLogin: undefined }); return; }
+      this.setState({ dp: "", dp2: "", dirSetupToken: null, dirHasLogin: true });
+      this.loginDone(r); this.flash("Login va parol saqlandi. Endi faqat shular bilan kirasiz");
+      return;
+    }
+    this.setState({ pinErr: "Tekshirilmoqda…" });
+    const r = await this.call("login", { role: "director", login: lg, password: pw });
+    if (!r.ok) { this.setState({ dp: "", pinErr: r.message || "Login yoki parol noto'g'ri" }); if (r.error === "pin") this.snapIntruder(lg); return; }
+    this.setState({ dp: "", pinErr: "" });
+    this.loginDone(r);
+  }
+  loginDone(r) {
+    this._token = r.token; try { localStorage.setItem("yt_token", r.token); } catch (e) {}
+    this._lastLoad = Date.now();
+    this.hydrate(r, true);
+    const me = r.role === "student" ? (r.data.students || []).find(x => x.id === r.meId) : null;
+    this.flash(me ? `Xush kelibsiz, ${me.name}!` : `Xush kelibsiz, ${(r.data.teacher || {}).name || "ustoz"}!${r.role === "director" ? " (direktor)" : ""}`);
+  }
   async doLogin(LR, p) {
     this.setState({ pin: p, pinErr: "Tekshirilmoqda…" });
     let r = await this.call("login", { role: LR.k, pin: p });
+    if (!r.ok && r.needSetup) { this.setState({ pin: "", pinErr: "", dirSetupToken: r.setupToken, dl: "", dp: "", dp2: "" }); return; }
+    if (!r.ok && LR.k === "director" && r.error === "pin") this.snapIntruder("PIN");
     if (!r.ok && r.needFace) {
       this.setState({ pinErr: "Face ID: yuzingizni tasdiqlang" });
       for (let attempt = 0; attempt < 3 && !r.ok; attempt++) {
@@ -2573,11 +2697,7 @@ class Component extends DCLogic {
       }
     }
     if (!r.ok) { this.setState({ pin: "", pinErr: r.message || "Xatolik yuz berdi" }); return; }
-    this._token = r.token; try { localStorage.setItem("yt_token", r.token); } catch (e) {}
-    this._lastLoad = Date.now();
-    this.hydrate(r, true);
-    const me = r.role === "student" ? (r.data.students || []).find(x => x.id === r.meId) : null;
-    this.flash(me ? `Xush kelibsiz, ${me.name}!` : `Xush kelibsiz, ${(r.data.teacher || {}).name || "ustoz"}!${r.role === "director" ? " (direktor)" : ""}`);
+    this.loginDone(r);
   }
   doLogout() {
     this.flush();
@@ -2614,6 +2734,8 @@ class Component extends DCLogic {
     } else if (this._chatI) { clearInterval(this._chatI); this._chatI = null; this._chatRoom = null; }
     if (s.screen !== "chat" && (this._rec || s.recPrev)) { if (this._rec) this._rec.cancel(); this._rec = null; this.setState({ rec: null, recPrev: null }); }
     if (s.screen !== "chat" && this._au && !this._au.paused) this._au.pause();
+    if (s.screen === "coinlog" && !s.coinLog && !this._clBusy) { this._clBusy = true; this.call("coinlog", s.clSid ? { sid: s.clSid } : {}).then(r => { this._clBusy = false; this.setState({ coinLog: r.ok ? r.list : [] }); }); }
+    if (s.screen === "intruders" && !s.intrList && !this._inBusy) { this._inBusy = true; this.call("intruders").then(r => { this._inBusy = false; const list = r.ok ? r.list : []; this.setState({ intrList: list }); this.needMedia(list.filter(x => x.photo).map(x => ({ text: "[rasm2] " + x.photo + " " + x.photo }))); }); }
     if (s.screen === "contacts" && !s.contacts && !this._ctBusy) { this._ctBusy = true; this.call("contacts").then(r => { this._ctBusy = false; this.setState({ contacts: r.ok ? r.list : [], chatMe: r.me || s.chatMe }); }); }
     const chatArea = ["chats", "chat", "contacts"].includes(s.screen);
     const needRooms = s.screen === "chats" && !s.wide ? !s.rooms : s.wide && s.role && s.role !== "parent" && s.screen !== "login" && (!s.rooms || Date.now() - (this._roomsAt || 0) > 15000);
@@ -2791,7 +2913,9 @@ class Component extends DCLogic {
     for (const k in PHOTO) delete PHOTO[k];
     (s.students || []).forEach(x => { if (x.photo) PHOTO[x.id] = x.photo; });
     window.__APPDATA = { lessons: s.lessons, att: s.att, grades: s.grades, hw: s.hw, tasks: s.tasks };
-    const addCoins = (sid, d) => d && this.setState(st => ({ students: st.students.map(x => x.id === sid ? { ...x, coins: (x.coins || 0) + d } : x) }));
+    // Coin berish: sabab ham yoziladi (serverdagi «Coin tarixi»ga tushadi)
+    const addCoins = (sid, d, why) => { if (!d) return; this._coinNotes = this._coinNotes || {}; const n = (d > 0 ? "+" : "") + d + (why ? " " + why : ""); this._coinNotes[sid] = this._coinNotes[sid] ? this._coinNotes[sid] + ", " + n : n;
+      this.setState(st => ({ students: st.students.map(x => x.id === sid ? { ...x, coins: (x.coins || 0) + d } : x) })); };
     const name = sid => (s.students.find(x => x.id === sid) || {}).name || "";
     const lessonVm = l => {
       const g = gById(l.g); const [statusLabel, tb, tc] = TAG[l.status];
@@ -3126,11 +3250,11 @@ class Component extends DCLogic {
           toggle: () => this.setState(st2 => ({ botCfg: { ...st2.botCfg, [k]: !st2.botCfg[k] } })) }))
       };
     }
-    const stu = { ...X, ...payBlock, openBot: () => this.push("bot"), openReport: () => this.push("report"), coins: X.coins || 0, remove: () => this.setState({ dialog: { mode: "removeStudent", sid: X.id, reason: "Kursni tugatdi", notify: true } }), initials: ini(X.name), avatarStyle: av(X.id, 104).replace("border:2px solid rgba(255,255,255,0.6)", "border:none") + ";font-size:38px;color:#fff" + (X.photo ? `;background-image:url(${X.photo});background-size:cover;background-position:center;color:transparent` : ""), group: gById(X.g).name,
+    const stu = { ...X, ...payBlock, openBot: () => this.push("bot"), openReport: () => this.push("report"), coins: X.coins || 0, openCoinLog: () => this.push("coinlog", { coinLog: null, clQ: "", clSid: X.id }), remove: () => this.setState({ dialog: { mode: "removeStudent", sid: X.id, reason: "Kursni tugatdi", notify: true } }), initials: ini(X.name), avatarStyle: av(X.id, 104).replace("border:2px solid rgba(255,255,255,0.6)", "border:none") + ";font-size:38px;color:#fff" + (X.photo ? `;background-image:url(${X.photo});background-size:cover;background-position:center;color:transparent` : ""), group: gById(X.g).name,
       bonuses: [
         { label: "Do'stini olib keldi", note: "Yangi o'quvchi yozilganda", amount: 50, icon: "ph-fill ph-user-plus", c: "#3ed17a,#1fa85a" },
         { label: "Bizni reklama qildi", note: "50 ta odamga jo'natgan bo'lsa", amount: 30, icon: "ph-fill ph-megaphone", c: "#ff6fae,#e8337f" }
-      ].map(b => ({ ...b, iconWrap: iw(b.c, 40, 12), give: () => { addCoins(X.id, b.amount); this.flash(`${X.name}: +${b.amount} coin`); } })),
+      ].map(b => ({ ...b, iconWrap: iw(b.c, 40, 12), give: () => { addCoins(X.id, b.amount, b.label || b.short || ""); this.flash(`${X.name}: +${b.amount} coin`); } })),
       telHref: "tel:" + (X.pphone || X.phone || "").replace(/[^\d+]/g, ""),
       tgHref: X.tg ? "tg://user?id=" + X.tg : "#",
       onCall: e => { const n = (X.pphone || "").replace(/[^\d+]/g, ""); if (!n) { e.preventDefault(); this.flash("Ota-ona raqami kiritilmagan"); return; } this.flash("Qo'ng'iroq: " + X.pphone); },
@@ -3152,7 +3276,7 @@ class Component extends DCLogic {
     const hwRows = s.hw.filter(h => h.status === s.hwFilter).map(h => ({ ...h, student: name(h.sid), group: gById(h.g).name, initials: ini(name(h.sid)), avatarStyle: av(h.sid, 38),
       fileIcon: /github|figma/.test(h.file) ? "ph-fill ph-link" : "ph-fill ph-file-code",
       isNew: h.status === "new", isAccepted: h.status === "accepted", isRejected: h.status === "rejected",
-      accept: () => { setHw(h.id, { status: "accepted" }); addCoins(h.sid, 1); this.flash(`Qabul qilindi · ${name(h.sid)} +1 coin`); },
+      accept: () => { setHw(h.id, { status: "accepted" }); addCoins(h.sid, 1, "vazifa qabul qilindi"); this.flash(`Qabul qilindi · ${name(h.sid)} +1 coin`); },
       reject: () => { setHw(h.id, { status: "rejected" }); this.flash(name(h.sid) + "ga xabar yuborildi"); },
       undo: () => setHw(h.id, { status: "new" }),
       grades: [1, 2, 3, 4, 5].map(n => ({ n, style: gradeStyle(h.grade === n), pick: () => setHw(h.id, { grade: n }) }))
@@ -3246,6 +3370,8 @@ class Component extends DCLogic {
       const now = {}; ids.forEach(i => now[i] = coinOf(i));
       const prev = attL.coins || {};
       const total = ids.reduce((a, i) => a + now[i], 0);
+      this._coinNotes = this._coinNotes || {};
+      ids.forEach(i => { const dl = now[i] - (prev[i] || 0); if (dl) this._coinNotes[i] = (this._coinNotes[i] ? this._coinNotes[i] + ", " : "") + (dl > 0 ? "+" : "") + dl + " davomat " + (attL.date || ""); });
       this.setState(st => ({
         lessons: st.lessons.map(l => l.id === attL.id ? { ...l, status: "done", coins: now } : l),
         students: st.students.map(x => ids.includes(x.id) ? { ...x, coins: (x.coins || 0) + now[x.id] - (prev[x.id] || 0) } : x)
@@ -3328,10 +3454,10 @@ class Component extends DCLogic {
       const amt = () => Math.max(1, parseInt(cv, 10) || 1);
       return { ...x, rank, initials: ini(x.name), avatarStyle: av(x.id, 38),
         rankStyle: `width:24px;height:24px;border-radius:50%;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:${rank === 1 ? "#ffd66b" : rank === 2 ? "#e4e8ee" : rank === 3 ? "#e8b07a" : "rgba(255,255,255,0.2)"};color:${rank <= 3 ? "#5a3a00" : "#fff"}`,
-        actions: RULES.filter(r => r.short !== "Keldi").map(r => ({ ...r, give: () => { addCoins(x.id, r.amount); this.flash(`${x.name}: +${r.amount} coin (${r.label.toLowerCase()})`); } })),
+        actions: RULES.filter(r => r.short !== "Keldi").map(r => ({ ...r, give: () => { addCoins(x.id, r.amount, r.label.toLowerCase()); this.flash(`${x.name}: +${r.amount} coin (${r.label.toLowerCase()})`); } })),
         custom: cv, onCustom: e => this.setState(st => ({ custom: { ...st.custom, [x.id]: e.target.value.replace(/\D/g, "") } })),
-        plus: () => { const n = amt(); addCoins(x.id, n); this.flash(`${x.name}: +${n} coin`); this.setState(st => ({ custom: { ...st.custom, [x.id]: "" } })); },
-        minus: () => { const n = Math.min(amt(), x.coins || 0); if (!n) return; addCoins(x.id, -n); this.flash(`${x.name}: −${n} coin`); this.setState(st => ({ custom: { ...st.custom, [x.id]: "" } })); }
+        plus: () => { const n = amt(); addCoins(x.id, n, "qo'lda"); this.flash(`${x.name}: +${n} coin`); this.setState(st => ({ custom: { ...st.custom, [x.id]: "" } })); },
+        minus: () => { const n = Math.min(amt(), x.coins || 0); if (!n) return; addCoins(x.id, -n, "qo'lda ayirildi"); this.flash(`${x.name}: −${n} coin`); this.setState(st => ({ custom: { ...st.custom, [x.id]: "" } })); }
       }; });
 
     const PINS = s.pins;
@@ -3392,7 +3518,7 @@ class Component extends DCLogic {
       { k: "student", title: "O'quvchi", sub: "Shaxsiy 4 xonali parol bilan", icon: "ph-fill ph-student", c: "#3ed17a,#1fa85a", home: "s_home" }
     ];
     const LR = ROLES.find(r => r.k === s.loginRole);
-    this._pinPress = s.screen === "login" && LR ? k => press(k) : null;   // kompyuter klaviaturasidan parol terish
+    this._pinPress = s.screen === "login" && LR && !(LR.k === "director" && (s.dirHasLogin !== false || s.dirSetupToken)) ? k => press(k) : null;   // kompyuter klaviaturasidan parol terish
     const press = k => {
       if (k === "del") return this.setState({ pin: s.pin.slice(0, -1), pinErr: "" });
       if (!k) return;
@@ -3411,11 +3537,15 @@ class Component extends DCLogic {
       else if (p === PINS[LR.k]) { this.setState({ role: LR.k, screen: LR.home, stack: [], pin: "", pinErr: "", loginRole: null }); this.flash(`Xush kelibsiz, ${LR.title.toLowerCase()} sifatida kirdingiz`); }
       else this.setState({ pin: "", pinErr: "Parol noto'g'ri, qayta urinib ko'ring" });
     };
-    const login = { isRole: !LR, isPin: !!LR, prompt: LR ? "Shaxsingizni tasdiqlang" : "Kim sifatida kirasiz?",
+    // Direktor: login + parol (o'rnatilmagan bo'lsa — eski PIN bilan bir marta kirib, yangisini o'rnatadi)
+    const isDirRole = !!LR && LR.k === "director";
+    if (isDirRole && s.dirHasLogin === undefined && !this._dirModeBusy) { this._dirModeBusy = true; this.call("dirMode").then(r => { this._dirModeBusy = false; this.setState({ dirHasLogin: r.ok ? !!r.hasLogin : true }); }); }
+    const dirForm = isDirRole && (s.dirHasLogin === true || !!s.dirSetupToken);
+    const login = { isRole: !LR, isPin: !!LR && !dirForm && !(isDirRole && s.dirHasLogin === undefined), prompt: LR ? "Shaxsingizni tasdiqlang" : "Kim sifatida kirasiz?",
       roles: ROLES.map(r => ({ ...r, iconWrap: iw(r.c, 54, 17), pick: () => this.setState({ loginRole: r.k, pin: "", pinErr: "" }) })),
       ...(LR ? { title: LR.title, sub: LR.sub, icon: LR.icon, roleIcon: iw(LR.c, 36, 12), hint: PINS[LR.k] } : {}),
       err: s.pinErr,
-      seg: ["student", "teacher", "director"].map(k => ROLES.find(r => r.k === k)).map(r => ({ title: r.title, pick: () => this.setState({ loginRole: r.k, pin: "", pinErr: "" }),
+      seg: ["student", "teacher", "director"].map(k => ROLES.find(r => r.k === k)).map(r => ({ title: r.title, pick: () => this.setState({ loginRole: r.k, pin: "", pinErr: "", dp: "", dp2: "", dirSetupToken: null }),
         style: `height:42px;border-radius:12px;font-size:14.5px;font-weight:700;${LR && LR.k === r.k ? "background:#5aa9f2;color:#fff" : "background:transparent;color:#c9d3df"}` })),
       hintLine: s.pinErr || (LR ? `${LR.title} paroli — 4 ta raqam` : ""), hintColor: s.pinErr ? "#ff8a8a" : "#8b9bb0",
       // Parol kataklari: nechta raqam terilgani ko'rinadi; 👁 bosilsa — raqamlarning o'zi
@@ -3424,6 +3554,12 @@ class Component extends DCLogic {
           style: `width:46px;height:54px;border-radius:14px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:${f && !s.pinShow ? 30 : 24}px;font-weight:800;color:#fff;background:${f ? "#2b5278" : "#1f2936"};border:2px solid ${cur ? "#5aa9f2" : f ? "#2b5278" : "#2f3b4b"};transition:all .12s` }; }),
       // Kompyuterda (sensorli ekran bo'lmasa) raqam tugmalari kerak emas — klaviaturadan yoziladi
       showPad: !KB_ONLY, kbHint: KB_ONLY,
+      isDirWait: isDirRole && s.dirHasLogin === undefined && !s.dirSetupToken, isDir: dirForm, isSetup: !!s.dirSetupToken,
+      dl: s.dl || "", dp: s.dp || "", dp2: s.dp2 || "", pwType: s.pinShow ? "text" : "password", pwAuto: s.dirSetupToken ? "new-password" : "current-password",
+      onDl: e => this.setState({ dl: e.target.value, pinErr: "" }), onDp: e => this.setState({ dp: e.target.value, pinErr: "" }), onDp2: e => this.setState({ dp2: e.target.value, pinErr: "" }),
+      onDirKey: e => { if (e.key === "Enter") { e.preventDefault(); this.dirLogin(); } },
+      dirGo: () => this.dirLogin(), dirBtn: s.dirSetupToken ? "Saqlash va kirish" : "Kirish",
+      dirHint: s.pinErr || (s.dirSetupToken ? "Login: kamida 4 belgi · Parol: kamida 6 belgi" : ""),
       toggleShow: () => this.setState({ pinShow: !s.pinShow }), eyeIcon: s.pinShow ? "ph-bold ph-eye-slash" : "ph-bold ph-eye", showLabel: s.pinShow ? "Parolni yashirish" : "Parolni ko'rsatish",
       keys: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "del"].map(k => ({ label: k === "del" ? "⌫" : k, press: () => press(k),
         style: k ? `height:62px;border-radius:31px;font-size:${k === "del" ? 22 : 26}px;font-weight:600;color:#f2f5f8;background:${k === "del" ? "transparent" : "#222c3a"}` : "visibility:hidden;height:62px" })),
@@ -3509,7 +3645,7 @@ class Component extends DCLogic {
     };
 
     const scr = s.screen;
-    const sub = ["group", "student", "attendance", "add", "coinGroup", "groupNew", "payment", "report", "bot", "profileEdit", "dash", "teachers", "shopAdmin", "sms", "chat", "contacts"].includes(scr) || (scr === "chats" && s.role !== "student");
+    const sub = ["group", "student", "attendance", "add", "coinGroup", "groupNew", "payment", "report", "bot", "profileEdit", "dash", "teachers", "shopAdmin", "sms", "chat", "contacts", "coinlog", "intruders", "dirSec"].includes(scr) || (scr === "chats" && s.role !== "student");
     const heads = {
       home: ["USTOZIM APP", s.isDir ? "Direktor" : "Ustoz paneli"], groups: ["Guruhlarim", `${GROUPS.length} ta guruh · ${s.students.length} o'quvchi`],
       group: [G.name, `${daysLabel(G)} · ${G.time}`], student: ["O'quvchi", gById(X.g).name],
@@ -3611,7 +3747,8 @@ class Component extends DCLogic {
       hasOrders: myOrders.length > 0
     };
     const decide = (o, ok) => () => {
-      if (ok) { const stu = s.students.find(x => x.id === o.sid); if (!stu || (stu.coins || 0) < o.price) { this.flash("O'quvchida coin yetarli emas"); return; } }
+      if (ok) { const stu = s.students.find(x => x.id === o.sid); if (!stu || (stu.coins || 0) < o.price) { this.flash("O'quvchida coin yetarli emas"); return; }
+        this._coinNotes = this._coinNotes || {}; this._coinNotes[o.sid] = (this._coinNotes[o.sid] ? this._coinNotes[o.sid] + ", " : "") + "−" + o.price + " do'kon: " + o.title; }
       this.setState(st => ({
         orders: st.orders.map(x => x.id === o.id ? { ...x, status: ok ? "done" : "rejected", decidedAt: TODAY } : x),
         students: ok ? st.students.map(x => x.id === o.sid ? { ...x, coins: (x.coins || 0) - o.price } : x) : st.students
@@ -4004,9 +4141,37 @@ class Component extends DCLogic {
         open: () => { const me = s.chatMe; if (!me) return; this.setState(st => ({ screen: "chat", stack: st.stack.filter(x => x !== "contacts"), chatRoom: "dm:" + [me, c.key].sort().join(":"), chatMembers: false, chat: { msgs: [], members: [], loaded: false } })); } })) };
     contactsV.empty = !!s.contacts && !contactsV.list.length;
 
-    const v3 = { saveEdit, sProf, tEditV, chatV, roomsV, contactsV, isEdit: !!s.editId, editLabel: "Ma'lumotlarni tahrirlash",
+    // Coin tarixi
+    const clQ = (s.clQ || "").trim().toLowerCase();
+    const coinLogV = { loading: !s.coinLog, q: s.clQ || "", onQ: e => this.setState({ clQ: e.target.value }), title: s.clSid ? ((s.students.find(x => String(x.id) === String(s.clSid)) || {}).name || "") : "",
+      list: (s.coinLog || []).filter(r => !clQ || (r.name + " " + r.by + " " + r.note + " " + r.group).toLowerCase().includes(clQ)).slice(0, 300).map(r => ({ ...r,
+        deltaLabel: (r.delta > 0 ? "+" : "") + r.delta, change: `${r.from} → ${r.to}`, hasNote: !!r.note,
+        badge: `min-width:58px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex-shrink:0;background:${r.delta > 0 ? "rgba(79,206,127,0.16);color:#4fce7f" : "rgba(255,107,107,0.16);color:#ff8a8a"}`,
+        byStyle: `font-size:12.5px;font-weight:700;color:${r.role === "Direktor" ? "#ffbf3a" : "#9fc3e6"}`, big: Math.abs(r.delta) >= 100 })) };
+    coinLogV.empty = !!s.coinLog && !coinLogV.list.length;
+    // Begona urinishlar
+    const intrV = { loading: !s.intrList, empty: !!s.intrList && !s.intrList.length,
+      list: (s.intrList || []).map(x => ({ ...x, img: x.photo && MED[x.photo] && MED[x.photo] !== "err" ? MED[x.photo] : "", noPhoto: !x.photo, wait: !!x.photo && !MED[x.photo], hasLogin: !!x.login,
+        open: () => { const u = MED[x.photo]; if (u && u !== "err") this.setState({ imgView: u }); } })),
+      imgViewOpen: !!s.imgView && s.screen === "intruders", imgView: s.imgView || "", closeImg: () => this.setState({ imgView: null }) };
+    // Direktor login/parolini o'zgartirish
+    const DS = s.ds || {};
+    const setDS = o => this.setState({ ds: { ...DS, ...o, err: "" } });
+    const dirSecV = { login: DS.login || "", old: DS.old || "", pw: DS.pw || "", pw2: DS.pw2 || "", err: DS.err || "", type: DS.show ? "text" : "password",
+      onLogin: e => setDS({ login: e.target.value }), onOld: e => setDS({ old: e.target.value }), onPw: e => setDS({ pw: e.target.value }), onPw2: e => setDS({ pw2: e.target.value }),
+      toggle: () => setDS({ show: !DS.show }), eye: DS.show ? "ph-bold ph-eye-slash" : "ph-bold ph-eye",
+      save: async () => {
+        if (!DS.old || !DS.pw) { this.setState({ ds: { ...DS, err: "Hozirgi va yangi parolni kiriting" } }); return; }
+        if (DS.pw !== DS.pw2) { this.setState({ ds: { ...DS, err: "Yangi parollar bir xil emas" } }); return; }
+        this.setState({ ds: { ...DS, err: "Saqlanmoqda…" } });
+        const r = await this.call("dirChange", { old: DS.old, password: DS.pw, login: (DS.login || "").trim() || undefined });
+        if (!r.ok) { this.setState({ ds: { ...DS, err: r.message || "Xatolik" } }); return; }
+        this._token = r.token; try { localStorage.setItem("yt_token", r.token); } catch (e) {}
+        this.setState({ ds: {} }); this.back(); this.flash("Saqlandi. Boshqa qurilmalardagi direktor sessiyalari yopildi");
+      } };
+    const v3 = { saveEdit, sProf, tEditV, chatV, roomsV, contactsV, coinLogV, intrV, dirSecV, isEdit: !!s.editId, editLabel: "Ma'lumotlarni tahrirlash",
       openChats: () => this.push("chats", { rooms: null }), openGroupChat: () => this.push("chat", { chatRoom: G.id, chat: { msgs: [], members: [], loaded: false } }) };
-    Object.assign(heads, { chats: ["Chatlar", "Guruhlar va shaxsiy suhbatlar"], contacts: ["Yangi suhbat", "Kimga yozasiz?"], chat: [chatV.title, chatV.sub], s_prof: ["Profilim", ME.name] });
+    Object.assign(heads, { coinlog: ["Coin tarixi", "Kim, qachon, kimga, qancha"], intruders: ["Begona kirish urinishlari", "Direktor paroli xato kiritilganda"], dirSec: ["Login va parol", "Direktor paneliga kirish"], chats: ["Chatlar", "Guruhlar va shaxsiy suhbatlar"], contacts: ["Yangi suhbat", "Kimga yozasiz?"], chat: [chatV.title, chatV.sub], s_prof: ["Profilim", ME.name] });
     if (s.editId) heads.add = ["O'quvchini tahrirlash", s.form.name || ""];
     const goGroup = gid => e => { e.preventDefault(); this.setState({ screen: "group", stack: ["groups"], groupId: gid }); };
     const R = {
@@ -4198,7 +4363,10 @@ class Component extends DCLogic {
           row("ph-fill ph-gift", "Coin do'koni", pendingOrders.length ? `${pendingOrders.length} so'rov` : "", "#c08bff", () => this.push("shopAdmin"), isDir),
           row("ph-fill ph-chat-centered-text", "Avto SMS", "", "#4fce7f", () => { this.push("sms"); this.loadSms(); }),
           row("ph-fill ph-robot", "Bot va eslatmalar", "", "#1aa3b4", () => this.push("bot")),
-          row("ph-fill ph-wallet", "To'lovlar", debtN ? `${debtN} qarzdor` : "", "#4fce7f", () => this.push("dash"), isDir)].filter(m => m.show);
+          row("ph-fill ph-wallet", "To'lovlar", debtN ? `${debtN} qarzdor` : "", "#4fce7f", () => this.push("dash"), isDir),
+          row("ph-fill ph-coins", "Coin tarixi", "kim, qachon", "#ffd24a", () => this.push("coinlog", { coinLog: null, clQ: "", clSid: null })),
+          row("ph-fill ph-camera", "Begona kirish urinishlari", "", "#ff6b6b", () => this.push("intruders", { intrList: null }), isDir),
+          row("ph-fill ph-lock-key", "Direktor login va paroli", "", "#8b9bb0", () => this.push("dirSec", { ds: {} }), isDir)].filter(m => m.show);
         return { sub: `onlayn · ${isDir ? "direktor" : "ustoz"}${TT.spec ? " · " + TT.spec : ""}`,
           qr: () => nowL ? this.openAtt(nowL.id) : this.flash("Hozir davom etayotgan dars yo'q"),
           kpis: [[stN, `o'quvchi · ${grN} guruh`, "#f2f5f8"], [all ? Math.round(came * 100 / all) + "%" : "—", `${M[new Date().getMonth()].toLowerCase()} davomati`, "#4fce7f"], [debtN, "to'lovi kutilayotgan", "#f2994a"], [ta ? `${tc} / ${ta}` : "—", "bugun keldi", "#5aa9f2"]]
