@@ -1090,9 +1090,12 @@ function welcomeNew_(d, prev) {
       var r = send_(x.tg, welcomeText_(d, x), appBtn_());
       if (r && r.ok) x.botMsg = "sent";
     }
-    if (x.ptg && !x.parentWelcomed) {
+    // Ota-onaga xush kelibsiz: har saqlashda qayta-qayta urinmaymiz (noto'g'ri ID bo'lsa skript qulfi band bo'lib, hamma narsa sekinlashardi).
+    // Bir marta urinadi; yetmasa ID o'zgarguncha yoki ota-ona /start bosguncha kutadi.
+    if (x.ptg && !x.parentWelcomed && x.pwFail !== String(x.ptg)) {
       var r2 = send_(x.ptg, parentText_(d, x));
-      if (r2 && r2.ok) x.parentWelcomed = true;
+      if (r2 && r2.ok) { x.parentWelcomed = true; delete x.pwFail; }
+      else x.pwFail = String(x.ptg);
     }
   });
 }
@@ -1207,6 +1210,12 @@ function onStart_(chat, from, user) {
     return send_(chat, "Xush kelibsiz, <b>" + esc_(st.name) + "</b>! Ilovani ochish uchun tugmani bosing.\nParolni unutgan bo'lsangiz: /parol", appBtn_());
   }
   var kids = d.students.filter(function (x) { return String(x.ptg) === from && !x.left; });
+  var fresh = kids.filter(function (k) { return !k.parentWelcomed; });
+  if (fresh.length) {
+    fresh.forEach(function (k) { k.parentWelcomed = true; delete k.pwFail; });
+    writeKeys_(d, ["students"]); refreshViews_(d);
+    return send_(chat, parentText_(d, fresh[0]));
+  }
   if (kids.length) return send_(chat, "Assalomu alaykum! Siz " + kids.map(function (k) { return "<b>" + esc_(k.name) + "</b>"; }).join(", ") + " ning ota-onasi sifatida ulangansiz. Davomat, to'lov va dars xabarlari shu yerga keladi.");
   if (d.teacher.tgId && String(d.teacher.tgId) === from) return send_(chat, "Ustoz, xush kelibsiz! Ilovani ochish:", appBtn_("🚀 Ustoz panelini ochish"));
   return askContact_(chat, "Assalomu alaykum! 👋 " + esc_(CFG.CENTER) + " botiga xush kelibsiz.\n\nSizni tanishimiz uchun pastdagi tugma orqali <b>telefon raqamingizni</b> yuboring.");
