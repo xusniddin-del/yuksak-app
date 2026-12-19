@@ -1430,6 +1430,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
               <input inputMode="numeric" placeholder="Narxi (coin)" value="{{ v2.shopAdmin.form.price }}" onChange="{{ v2.shopAdmin.onPrice }}" class="lt" style="height:42px;border-radius:12px;border:1px solid #33425a;padding:0 12px;font:inherit;font-size:14px;background:#1b2532;color:#f2f5f8;outline:none;min-width:0">
               <input inputMode="numeric" placeholder="Soni (dona)" value="{{ v2.shopAdmin.form.qty }}" onChange="{{ v2.shopAdmin.onQty }}" class="lt" style="height:42px;border-radius:12px;border:1px solid #33425a;padding:0 12px;font:inherit;font-size:14px;background:#1b2532;color:#f2f5f8;outline:none;min-width:0">
             </div>
+            <div style="display:flex;align-items:center;gap:10px;background:#1b2532;border-radius:14px;padding:8px">
+              <span style="width:56px;height:56px;border-radius:14px;background:#2a3646;display:flex;align-items:center;justify-content:center;font-size:26px;overflow:hidden;flex-shrink:0"><sc-if value="{{ v2.shopAdmin.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ v2.shopAdmin.form.img }}" style="width:100%;height:100%;object-fit:cover"></sc-if><sc-if value="{{ v2.shopAdmin.noImg }}" hint-placeholder-val="{{ true }}"><i class="ph-bold ph-image" style="color:#8b9bb0"></i></sc-if></span>
+              <label style="flex:1;height:44px;border-radius:12px;background:#2a3646;color:#fff;font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer"><i class="ph-bold ph-upload-simple"></i>Rasm yuklash<input type="file" accept="image/*" onChange="{{ v2.shopAdmin.onImg }}" style="position:absolute;width:1px;height:1px;opacity:0"></label>
+              <sc-if value="{{ v2.shopAdmin.hasImg }}" hint-placeholder-val="{{ false }}"><button onClick="{{ v2.shopAdmin.clearImg }}" title="Rasmni olib tashlash" style="width:44px;height:44px;border-radius:12px;background:rgba(232,65,74,0.85);color:#fff"><i class="ph-bold ph-x"></i></button></sc-if>
+            </div>
             <div style="display:flex;flex-wrap:wrap;gap:6px;background:#1b2532;border-radius:14px;padding:8px">
               <sc-for list="{{ v2.shopAdmin.icons }}" as="ic" hint-placeholder-count="10"><button onClick="{{ ic.pick }}" style="{{ ic.style }}">{{ ic.ic }}</button></sc-for>
             </div>
@@ -1440,7 +1445,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           <sc-if value="{{ v2.shopAdmin.hasItems }}" hint-placeholder-val="{{ true }}">
             <sc-for list="{{ v2.shopAdmin.items }}" as="i" hint-placeholder-count="2">
               <div style="background:#222c3a;border-radius:18px;padding:12px;display:flex;align-items:center;gap:12px">
-                <span style="width:46px;height:46px;border-radius:14px;background:#2a3646;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">{{ i.icon }}</span>
+                <span style="width:46px;height:46px;border-radius:14px;background:#2a3646;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;overflow:hidden"><sc-if value="{{ i.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ i.img }}" style="width:100%;height:100%;object-fit:cover"></sc-if><sc-if value="{{ i.noImg }}" hint-placeholder-val="{{ true }}">{{ i.icon }}</sc-if></span>
                 <div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:15px;font-weight:800">{{ i.title }}</span><span style="font-size:12px;opacity:0.85">{{ i.meta }}</span></div>
                 <button onClick="{{ i.edit }}" title="Tahrirlash" style="width:36px;height:36px;border-radius:11px;background:rgba(90,169,242,0.18);color:#7cc4ff;font-size:16px"><i class="ph-bold ph-pencil-simple"></i></button>
                 <button onClick="{{ i.plus }}" title="+1 dona" style="width:36px;height:36px;border-radius:11px;background:rgba(79,206,127,0.16);color:#4fce7f;font-size:16px"><i class="ph-bold ph-plus"></i></button>
@@ -1472,7 +1477,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           <sc-if value="{{ v2.sShop.noItems }}" hint-placeholder-val="{{ false }}"><div style="background:#222c3a;border-radius:18px;padding:14px;font-size:14px">Do'konda hali sovg'a yo'q. Tez orada qo'shiladi!</div></sc-if>
           <sc-for list="{{ v2.sShop.items }}" as="i" hint-placeholder-count="4">
             <div style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,210,74,0.3);border-radius:20px;padding:10px 12px 10px 10px;display:flex;align-items:center;gap:12px">
-              <span style="width:60px;height:60px;flex-shrink:0;border-radius:15px;background:linear-gradient(160deg,#ffb86b,#f26a21);display:flex;align-items:center;justify-content:center;font-size:30px">{{ i.icon }}</span>
+              <span style="width:60px;height:60px;flex-shrink:0;border-radius:15px;background:linear-gradient(160deg,#ffb86b,#f26a21);display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden"><sc-if value="{{ i.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ i.img }}" style="width:100%;height:100%;object-fit:cover"></sc-if><sc-if value="{{ i.noImg }}" hint-placeholder-val="{{ true }}">{{ i.icon }}</sc-if></span>
               <div style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0">
                 <span style="font-size:15.5px;font-weight:700;line-height:1.25">{{ i.title }}</span>
                 <span style="display:flex;align-items:center;gap:4px;font-size:17px;font-weight:800;color:#ffd24a"><i class="ph-fill ph-coins"></i>{{ i.priceLabel }}</span>
@@ -2281,7 +2286,7 @@ const _mon = new Date(_now); _mon.setDate(_now.getDate() - ((_now.getDay() + 6) 
 // ILOVA VERSIYASI — har yangilanishda shu raqam va version.json dagi "v" birga oshiriladi.
 // Telefondagi ilova version.json da kattaroq raqam ko'rsa — «Yangilash» tugmasi chiqadi.
 const KB_ONLY = (() => { try { return window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(any-pointer: coarse)").matches && !("ontouchstart" in window); } catch (e) { return false; } })();
-const APP_VER = 32;
+const APP_VER = 33;
 const DAYS = ["Du", "Se", "Ch", "Pa", "Ju", "Sh"].map((short, i) => { const d = new Date(_mon); d.setDate(_mon.getDate() + i); return { short, num: d.getDate(), date: _iso(d), mon: MON_L[d.getMonth()] }; });
 const dayLabel = iso => { const d = DAYS.find(y => y.date === iso); if (d) return `${d.num}-${d.mon}`; if (!iso || !/^\d{4}-/.test(iso)) return iso || ""; return `${+iso.slice(8, 10)}-${MON_L[+iso.slice(5, 7) - 1]}`; };
 const WD_FULL = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
@@ -3939,7 +3944,7 @@ class Component extends DCLogic {
     const sShop = {
       coins: ME.coins || 0, avail, pending: pendingSum, hasPending: pendingSum > 0, pendingLabel: pendingSum ? ` · ${pendingSum} coin tasdiq kutmoqda` : "",
       hasItems: SHOP.length > 0, noItems: SHOP.length === 0,
-      items: SHOP.map(i => { const left = leftOf(i), can = left > 0 && avail >= i.price; return { ...i, icon: i.icon || "🎁", priceLabel: `${i.price} coin`, stockLabel: left > 0 ? `${left} ta qoldi` : "Tugagan",
+      items: SHOP.map(i => { const left = leftOf(i), can = left > 0 && avail >= i.price; return { ...i, icon: i.icon || "🎁", hasImg: !!i.img, noImg: !i.img, priceLabel: `${i.price} coin`, stockLabel: left > 0 ? `${left} ta qoldi` : "Tugagan",
         btnLabel: left <= 0 ? "Tugagan" : can ? "Olish" : `Yana ${i.price - avail} coin`,
         btnStyle: `height:40px;padding:0 14px;border-radius:12px;font-size:14px;font-weight:800;${can ? "background:linear-gradient(180deg,#ffbf3a,#ff9500);color:#fff" : "background:#2a3646;color:rgba(255,255,255,0.85)"}`,
         buy: () => { if (!can) return; this.setState(st => ({ orders: [...(st.orders || []), { id: "o" + Date.now(), sid: ME.id, itemId: i.id, title: i.title, price: i.price, status: "new", at: TODAY }] })); this.flash("So'rov yuborildi · ustoz tasdiqlagach coin yechiladi"); } }; }),
@@ -3961,26 +3966,30 @@ class Component extends DCLogic {
       list: pendingOrders.map(o => ({ ...o, who: sNameOf(o.sid), group: gById((s.students.find(x => x.id === o.sid) || {}).g).name, approve: decide(o, true), reject: decide(o, false) })),
       openShop: () => this.push("shopAdmin")
     };
-    const SF = s.shopForm || { title: "", price: "", qty: "", icon: "🎁", editId: null };
+    const SF = s.shopForm || { title: "", price: "", qty: "", icon: "🎁", img: "", editId: null };
     const shopAdmin = {
       form: SF,
       onTitle: e => this.setState({ shopForm: { ...SF, title: e.target.value } }),
       onPrice: e => this.setState({ shopForm: { ...SF, price: e.target.value.replace(/\D/g, "") } }),
       onQty: e => this.setState({ shopForm: { ...SF, qty: e.target.value.replace(/\D/g, "") } }),
-      icons: ["🎁", "🖊️", "📓", "🎧", "👕", "🍫", "🎮", "📚", "⌨️", "🏆"].map(ic => ({ ic, pick: () => this.setState({ shopForm: { ...SF, icon: ic } }), style: `width:40px;height:40px;border-radius:12px;font-size:20px;background:${SF.icon === ic ? "#5aa9f2" : "#2a3646"}` })),
+      icons: ["🎁", "🖊️", "📓", "🎧", "👕", "🍫", "🎮", "📚", "⌨️", "🏆", "🖥️", "🖱️", "💻", "📱", "⌚", "🔋", "📷", "🕹️", "🎒", "🚲", "✈️", "🏖️", "⛺", "🏔️", "🎡", "🚂", "🧳", "🗺️", "🎟️", "🏕️"].map(ic => ({ ic, pick: () => this.setState({ shopForm: { ...SF, icon: ic } }), style: `width:40px;height:40px;border-radius:12px;font-size:20px;background:${SF.icon === ic ? "#5aa9f2" : "#2a3646"}` })),
+      hasImg: !!SF.img, noImg: !SF.img,
+      onImg: async e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return; if (!/^image\//.test(f.type)) { this.flash("Rasm tanlang (JPG yoki PNG)"); return; }
+        try { const img = await window.YTImg.resize(f, 360, 0.75); this.setState(st => ({ shopForm: { ...(st.shopForm || SF), img } })); } catch (er) { this.flash(er.message || "Rasm ochilmadi"); } },
+      clearImg: () => this.setState({ shopForm: { ...SF, img: "" } }),
       formTitle: SF.editId ? "Sovg'ani tahrirlash" : "Sovg'a qo'shish", addLabel: SF.editId ? "Saqlash" : "Do'konga qo'shish", editing: !!SF.editId,
-      cancelEdit: () => this.setState({ shopForm: { title: "", price: "", qty: "", icon: "🎁", editId: null } }),
+      cancelEdit: () => this.setState({ shopForm: { title: "", price: "", qty: "", icon: "🎁", img: "", editId: null } }),
       add: () => {
         if (!SF.title.trim() || !toNum(SF.price)) { this.flash("Sovg'a nomi va narxini kiriting"); return; }
         if (SF.editId) {
-          this.setState(st => ({ shop: st.shop.map(x => x.id === SF.editId ? { ...x, title: SF.title.trim(), price: toNum(SF.price), qty: toNum(SF.qty) || x.qty, icon: SF.icon } : x), shopForm: { title: "", price: "", qty: "", icon: "🎁", editId: null } }));
+          this.setState(st => ({ shop: st.shop.map(x => x.id === SF.editId ? { ...x, title: SF.title.trim(), price: toNum(SF.price), qty: toNum(SF.qty) || x.qty, icon: SF.icon, img: SF.img || "" } : x), shopForm: { title: "", price: "", qty: "", icon: "🎁", img: "", editId: null } }));
           this.flash("Sovg'a yangilandi"); return;
         }
-        this.setState(st => ({ shop: [...(st.shop || []), { id: "i" + Date.now(), title: SF.title.trim(), price: toNum(SF.price), qty: toNum(SF.qty) || 1, icon: SF.icon }], shopForm: { title: "", price: "", qty: "", icon: "🎁" } }));
+        this.setState(st => ({ shop: [...(st.shop || []), { id: "i" + Date.now(), title: SF.title.trim(), price: toNum(SF.price), qty: toNum(SF.qty) || 1, icon: SF.icon, img: SF.img || "" }], shopForm: { title: "", price: "", qty: "", icon: "🎁" } }));
         this.flash("Sovg'a do'konga qo'shildi");
       },
-      items: SHOP.map(i => ({ ...i, icon: i.icon || "🎁", meta: `${i.price} coin · ${leftOf(i)}/${i.qty} ta qoldi · ${doneCnt(i.id)} ta berilgan`,
-        edit: () => { this.setState({ shopForm: { title: i.title, price: String(i.price), qty: String(i.qty), icon: i.icon || "🎁", editId: i.id } }); setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 50); },
+      items: SHOP.map(i => ({ ...i, icon: i.icon || "🎁", hasImg: !!i.img, noImg: !i.img, meta: `${i.price} coin · ${leftOf(i)}/${i.qty} ta qoldi · ${doneCnt(i.id)} ta berilgan`,
+        edit: () => { this.setState({ shopForm: { title: i.title, price: String(i.price), qty: String(i.qty), icon: i.icon || "🎁", img: i.img || "", editId: i.id } }); setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 50); },
         plus: () => this.setState(st => ({ shop: st.shop.map(x => x.id === i.id ? { ...x, qty: (Number(x.qty) || 0) + 1 } : x) })),
         remove: () => this.setState(st => ({ shop: st.shop.map(x => x.id === i.id ? { ...x, hidden: true } : x) })) })),
       hasItems: SHOP.length > 0,
