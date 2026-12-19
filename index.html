@@ -2278,7 +2278,7 @@ const _mon = new Date(_now); _mon.setDate(_now.getDate() - ((_now.getDay() + 6) 
 // ILOVA VERSIYASI — har yangilanishda shu raqam va version.json dagi "v" birga oshiriladi.
 // Telefondagi ilova version.json da kattaroq raqam ko'rsa — «Yangilash» tugmasi chiqadi.
 const KB_ONLY = (() => { try { return window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(any-pointer: coarse)").matches && !("ontouchstart" in window); } catch (e) { return false; } })();
-const APP_VER = 29;
+const APP_VER = 30;
 const DAYS = ["Du", "Se", "Ch", "Pa", "Ju", "Sh"].map((short, i) => { const d = new Date(_mon); d.setDate(_mon.getDate() + i); return { short, num: d.getDate(), date: _iso(d), mon: MON_L[d.getMonth()] }; });
 const dayLabel = iso => { const d = DAYS.find(y => y.date === iso); if (d) return `${d.num}-${d.mon}`; if (!iso || !/^\d{4}-/.test(iso)) return iso || ""; return `${+iso.slice(8, 10)}-${MON_L[+iso.slice(5, 7) - 1]}`; };
 const WD_FULL = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
@@ -2581,6 +2581,7 @@ class Component extends DCLogic {
     });
     window.addEventListener("pagehide", () => this.flush());
     this.setupPull(); this.setupUpdates();
+    this._kqI = setInterval(() => { if (this.state.screen === "kunlikQ" && document.visibilityState === "visible") this.setState({ _kqT: Date.now() }); }, 9000);
     this._pingI = setInterval(() => { if (this._role && document.visibilityState === "visible") this.call("ping"); }, 45000);
     let tok = null; try { tok = localStorage.getItem("yt_token"); } catch (e) {}
     this.setState({ tgUserId: u ? u.id : null, booting: !!(tok && this._api) });
@@ -2850,7 +2851,7 @@ class Component extends DCLogic {
     if (s.screen === "coinlog" && !s.coinLog && !this._clBusy) { this._clBusy = true; this.call("coinlog", s.clSid ? { sid: s.clSid } : {}).then(r => { this._clBusy = false; this.setState({ coinLog: r.ok ? r.list : [] }); }); }
     if (s.screen === "intruders" && !s.intrList && !this._inBusy) { this._inBusy = true; this.call("intruders").then(r => { this._inBusy = false; const list = r.ok ? r.list : []; this.setState({ intrList: list }); this.needMedia(list.filter(x => x.photo).map(x => ({ text: "[rasm2] " + x.photo + " " + x.photo }))); }); }
     if (s.role === "student" && !s.kunlik && !this._kBusy) { this._kBusy = true; this.call("habitToday").then(r => { this._kBusy = false; this.setState({ kunlik: r.ok ? r : { on: false } }); }); }
-    if (s.screen === "kunlikQ" && !s.kunlikQ && !this._kqBusy) { this._kqBusy = true; this._kqMediaDone = false; this.call("habitPending").then(r => { this._kqBusy = false; this.setState({ kunlikQ: r.ok ? r.list : [] }); }); }
+    if (s.screen === "kunlikQ" && (!s.kunlikQ || Date.now() - (this._kqAt || 0) > 8000) && !this._kqBusy) { const first = !s.kunlikQ; this._kqBusy = true; if (first) this._kqMediaDone = false; this.call("habitPending").then(r => { this._kqBusy = false; this._kqAt = Date.now(); if (!r.ok) { if (first) this.setState({ kunlikQ: [] }); return; } const same = s.kunlikQ && JSON.stringify(s.kunlikQ.map(x => x.id)) === JSON.stringify(r.list.map(x => x.id)); if (!same) { this._kqMediaDone = false; this.setState({ kunlikQ: r.list }); } }); }
     if (s.screen === "contacts" && !s.contacts && !this._ctBusy) { this._ctBusy = true; this.call("contacts").then(r => { this._ctBusy = false; this.setState({ contacts: r.ok ? r.list : [], chatMe: r.me || s.chatMe }); }); }
     const chatArea = ["chats", "chat", "contacts"].includes(s.screen);
     const needRooms = s.screen === "chats" && !s.wide ? !s.rooms : s.wide && s.role && s.role !== "parent" && s.screen !== "login" && (!s.rooms || Date.now() - (this._roomsAt || 0) > 15000);
@@ -2977,10 +2978,10 @@ class Component extends DCLogic {
       this._au.onpause = () => this.setState({ auPlay: false });
       this._au.onplay = () => this.setState({ auPlay: true });
     }
-    if (this._auId === id) { if (this._au.paused) this._au.play().catch(() => this.flash("Ovozni ijro etib bo'lmadi")); else this._au.pause(); return; }
+    if (this._auId === id) { if (this._au.paused) this._au.play().catch(() => this.flash("Ovoz bu qurilmada ochilmadi. Botdagi xabardan eshiting")); else this._au.pause(); return; }
     this._au.pause(); this._au.src = url; this._auId = id;
     this.setState({ auId: id, auT: 0 });
-    this._au.play().catch(() => this.flash("Ovozni ijro etib bo'lmadi"));
+    this._au.play().catch(() => this.flash("Ovoz bu qurilmada ochilmadi. Botdagi xabardan eshiting"));
   }
   async sendChatImage(f) {
     if (!f) return;

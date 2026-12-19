@@ -492,6 +492,7 @@ function habitReview_(sess, b) {
     refreshViews_(d);
     coinSheet_().appendRow([Utilities.formatDate(new Date(), CFG.TZ, "dd.MM.yyyy HH:mm"), who, sess.role === "director" ? "Direktor" : "Ustoz", x.name, groupOf_(d, x.g).name || "", before, x.coins, delta, (good ? "✅ " : "❌ ") + t.icon + " " + t.title, String(x.id), Date.now()]);
     if (x.tg) send_(x.tg, (good ? "✅ <b>Vazifa tasdiqlandi!</b>\n" : "❌ <b>Vazifa qabul qilinmadi</b>\n") + esc_(t.icon + " " + t.title) + "\n" + (delta > 0 ? "+" : "") + delta + " coin" + (note ? "\n" + esc_(note) : ""));
+    try { hrmDone_(id, good, sess.role === "director" ? "direktor" : "ustoz"); } catch (e) { log_("hrm", String(e)); }
     return { ok: true };
   } finally { lock.releaseLock(); }
 }
@@ -551,10 +552,27 @@ function habitNotify_(d, x, t, rowId, src) {
     habitRecipients_(d, x).forEach(function (rid) {
       if (src) {
         send_(rid, head);
-        tg_("copyMessage", { chat_id: rid, from_chat_id: src.chat, message_id: src.mid, reply_markup: { inline_keyboard: [[{ text: "✅ Tasdiqlash", callback_data: "hr:" + rowId + ":1" }, { text: "❌ Rad etish", callback_data: "hr:" + rowId + ":0" }]] } });
+        var cm = tg_("copyMessage", { chat_id: rid, from_chat_id: src.chat, message_id: src.mid, reply_markup: { inline_keyboard: [[{ text: "✅ Tasdiqlash", callback_data: "hr:" + rowId + ":1" }, { text: "❌ Rad etish", callback_data: "hr:" + rowId + ":0" }]] } });
+        if (cm && cm.ok && cm.result && cm.result.message_id) hrmAdd_(rowId, rid, cm.result.message_id);
       } else send_(rid, head + "\n\nIlovada ko'rib chiqing 👇", appBtn_("🚀 Ko'rib chiqish"));
     });
   } catch (e) { log_("vazifa xabar", String(e)); }
+}
+
+// Bot xabaridagi tasdiqlash tugmalarini kuzatish: ilovadan tasdiqlansa, botdagi tugmalar ham yangilanadi
+function hrmAdd_(rowId, chat, mid) {
+  var k = "hrm_" + rowId, cur = prop_(k); var a = cur ? JSON.parse(cur) : [];
+  a.push([String(chat), mid]); setProp_(k, JSON.stringify(a));
+}
+function hrmDone_(rowId, good, who) {
+  var k = "hrm_" + rowId, cur = prop_(k);
+  if (!cur) return;
+  try {
+    JSON.parse(cur).forEach(function (m) {
+      tg_("editMessageReplyMarkup", { chat_id: m[0], message_id: m[1], reply_markup: { inline_keyboard: [[{ text: (good ? "✅ Tasdiqlandi" : "❌ Rad etildi") + (who ? " · " + who : ""), callback_data: "noop" }]] } });
+    });
+  } catch (e) { log_("hrm", String(e)); }
+  PropertiesService.getScriptProperties().deleteProperty(k);
 }
 function hvMedia_(m) {
   if (m.video_note) return { kind: "video", fid: m.video_note.file_id, size: m.video_note.file_size, mime: "video/mp4" };
@@ -642,6 +660,7 @@ function onCallback_(cq) {
     if (!sess) return ans("Ruxsat yo'q");
     var good = p[2] === "1", res = habitReview_(sess, { id: p[1], ok: good });
     ans(res.ok ? (good ? "✅ Tasdiqlandi" : "❌ Rad etildi") : (res.message || "Amalga oshmadi"));
+    if (!res.ok && cq.message && /allaqachon/.test(res.message || "")) tg_("editMessageReplyMarkup", { chat_id: chat, message_id: cq.message.message_id, reply_markup: { inline_keyboard: [[{ text: "Allaqachon ko'rib chiqilgan", callback_data: "noop" }]] } });
     if (res.ok && cq.message) tg_("editMessageReplyMarkup", { chat_id: chat, message_id: cq.message.message_id, reply_markup: { inline_keyboard: [[{ text: good ? "✅ Tasdiqlandi" : "❌ Rad etildi", callback_data: "noop" }]] } });
     return;
   }
@@ -855,6 +874,7 @@ function save_(sess, patch) {
       if (patch.tasks) notifyTasks_(d, prevTasks);
       if (patch.orders) notifyOrders_(d, prevOrders);
       if (patch.att) smsAfterAtt_(d, patch.att);
+      if (patch.students) { try { paidSms_(d, prevStudents); } catch (e) { log_("sms to'lov qabul", String(e)); } }
       if (patch.students || patch.outbox) changed.push("students", "seq");
     }
     var uniq = changed.filter(function (k, i) { return changed.indexOf(k) === i; });
@@ -1784,6 +1804,29 @@ function monthEndSms_(d, now) {
   smsQueue_(items);
 }
 
+
+// To'lov qabul qilinganda ota-onaga SMS (yangi qo'shilgan to'lovlar uchun)
+function paidSms_(d, prev) {
+  var cfg = d.botCfg || {};
+  if (cfg.smsPay === false) return;
+  var old = {}; (prev || []).forEach(function (x) { old[x.id] = (x.payments || []).map(payKey_); });
+  var items = [];
+  d.students.forEach(function (x) {
+    if (x.left) return;
+    var had = (old[x.id] || []).slice();
+    (x.payments || []).forEach(function (p) {
+      var k = payKey_(p), i = had.indexOf(k);
+      if (i >= 0) { had.splice(i, 1); return; }
+      var amt = Number(p.amount) || 0; if (amt <= 0) return;
+      var to = smsPhone_(x.pphone) || smsPhone_(x.phone); if (!to) return;
+      var pm = payMon_(p), left = payLeft_(d, x), g = groupOf_(d, x.g);
+      var txt = shortName_(x.name) + " (" + g.name + "): " + (MON[Number(pm.slice(5, 7)) - 1] || "") + " uchun " + money_(amt) + " so'm to'lov qabul qilindi. " + (left > 0 ? "Qolgan qarz: " + money_(left) + " so'm." : "Rahmat!") + smsFooter_();
+      items.push({ route: routeFor_(d, x.g), phone: to, text: txt, kind: "paid", ref: "paid:" + x.id + ":" + k });
+    });
+  });
+  smsQueue_(items);
+}
+function payKey_(p) { return String(p.date || "") + "|" + String(Number(p.amount) || 0) + "|" + String(p.method || "") + "|" + String(p.month || ""); }
 // To'lov SMS'lari (dailyJob ichidan)
 function paySms_(d, day, mIdx, monthStart, remind, overdue) {
   var cfg = d.botCfg || {};
