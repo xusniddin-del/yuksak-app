@@ -300,6 +300,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
               </sc-for>
             </sc-if>
           </sc-if>
+          <button onClick="{{ grp.edit }}" style="height:48px;border-radius:16px;background:#2a3646;border:1px solid #33425a;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;width:100%"><i class="ph-bold ph-pencil-simple"></i>Guruhni tahrirlash</button>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
             <button onClick="{{ grp.archiveToggle }}" style="height:48px;border-radius:16px;background:#2a3646;border:1px solid #33425a;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px"><i class="{{ grp.archiveIcon }}"></i>{{ grp.archiveLabel }}</button>
             <button onClick="{{ grp.del }}" style="height:48px;border-radius:16px;background:rgba(232,65,74,0.9);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px"><i class="ph-bold ph-trash"></i>O'chirish</button>
@@ -1423,7 +1424,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <sc-if value="{{ is.shopAdmin }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:12px">
           <div style="background:#222c3a;color:#f2f5f8;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:none">
-            <div style="display:flex;align-items:center;gap:8px"><i class="ph-fill ph-gift" style="font-size:22px;color:#e8337f"></i><span style="font-size:16px;font-weight:800">Sovg'a qo'shish</span></div>
+            <div style="display:flex;align-items:center;gap:8px"><i class="ph-fill ph-gift" style="font-size:22px;color:#e8337f"></i><span style="font-size:16px;font-weight:800">{{ v2.shopAdmin.formTitle }}</span></div>
             <input placeholder="Sovg'a nomi, masalan: Brendli ruchka" value="{{ v2.shopAdmin.form.title }}" onChange="{{ v2.shopAdmin.onTitle }}" class="lt" style="height:42px;border-radius:12px;border:1px solid #33425a;padding:0 12px;font:inherit;font-size:14px;background:#1b2532;color:#f2f5f8;outline:none;min-width:0">
             <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
               <input inputMode="numeric" placeholder="Narxi (coin)" value="{{ v2.shopAdmin.form.price }}" onChange="{{ v2.shopAdmin.onPrice }}" class="lt" style="height:42px;border-radius:12px;border:1px solid #33425a;padding:0 12px;font:inherit;font-size:14px;background:#1b2532;color:#f2f5f8;outline:none;min-width:0">
@@ -1432,7 +1433,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
             <div style="display:flex;flex-wrap:wrap;gap:6px;background:#1b2532;border-radius:14px;padding:8px">
               <sc-for list="{{ v2.shopAdmin.icons }}" as="ic" hint-placeholder-count="10"><button onClick="{{ ic.pick }}" style="{{ ic.style }}">{{ ic.ic }}</button></sc-for>
             </div>
-            <button onClick="{{ v2.shopAdmin.add }}" style="height:46px;border-radius:13px;background:#5aa9f2;color:#fff;font-size:15px;font-weight:800">Do'konga qo'shish</button>
+            <button onClick="{{ v2.shopAdmin.add }}" style="height:46px;border-radius:13px;background:#5aa9f2;color:#fff;font-size:15px;font-weight:800">{{ v2.shopAdmin.addLabel }}</button>
+            <sc-if value="{{ v2.shopAdmin.editing }}" hint-placeholder-val="{{ false }}"><button onClick="{{ v2.shopAdmin.cancelEdit }}" style="height:40px;border-radius:13px;background:#2a3646;color:#fff;font-size:14px;font-weight:700">Bekor qilish</button></sc-if>
           </div>
           <span style="font-size:20px;font-weight:800;padding:6px 4px 0">Do'kondagi sovg'alar</span>
           <sc-if value="{{ v2.shopAdmin.hasItems }}" hint-placeholder-val="{{ true }}">
@@ -1440,6 +1442,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
               <div style="background:#222c3a;border-radius:18px;padding:12px;display:flex;align-items:center;gap:12px">
                 <span style="width:46px;height:46px;border-radius:14px;background:#2a3646;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">{{ i.icon }}</span>
                 <div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-size:15px;font-weight:800">{{ i.title }}</span><span style="font-size:12px;opacity:0.85">{{ i.meta }}</span></div>
+                <button onClick="{{ i.edit }}" title="Tahrirlash" style="width:36px;height:36px;border-radius:11px;background:rgba(90,169,242,0.18);color:#7cc4ff;font-size:16px"><i class="ph-bold ph-pencil-simple"></i></button>
                 <button onClick="{{ i.plus }}" title="+1 dona" style="width:36px;height:36px;border-radius:11px;background:rgba(79,206,127,0.16);color:#4fce7f;font-size:16px"><i class="ph-bold ph-plus"></i></button>
                 <button onClick="{{ i.remove }}" title="O'chirish" style="width:36px;height:36px;border-radius:11px;background:rgba(232,65,74,0.85);color:#fff;font-size:16px"><i class="ph-bold ph-trash"></i></button>
               </div>
@@ -2278,7 +2281,7 @@ const _mon = new Date(_now); _mon.setDate(_now.getDate() - ((_now.getDay() + 6) 
 // ILOVA VERSIYASI — har yangilanishda shu raqam va version.json dagi "v" birga oshiriladi.
 // Telefondagi ilova version.json da kattaroq raqam ko'rsa — «Yangilash» tugmasi chiqadi.
 const KB_ONLY = (() => { try { return window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(any-pointer: coarse)").matches && !("ontouchstart" in window); } catch (e) { return false; } })();
-const APP_VER = 31;
+const APP_VER = 32;
 const DAYS = ["Du", "Se", "Ch", "Pa", "Ju", "Sh"].map((short, i) => { const d = new Date(_mon); d.setDate(_mon.getDate() + i); return { short, num: d.getDate(), date: _iso(d), mon: MON_L[d.getMonth()] }; });
 const dayLabel = iso => { const d = DAYS.find(y => y.date === iso); if (d) return `${d.num}-${d.mon}`; if (!iso || !/^\d{4}-/.test(iso)) return iso || ""; return `${+iso.slice(8, 10)}-${MON_L[+iso.slice(5, 7) - 1]}`; };
 const WD_FULL = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
@@ -3213,6 +3216,7 @@ class Component extends DCLogic {
       schedule: () => { const l = this.state.lessons.find(x => x.g === G.id && x.date >= TODAY); this.setState({ screen: "schedule", stack: [], day: l ? l.date : TODAY }); },
       hw: () => this.setState({ screen: "homework", stack: [], hwFilter: "new" }),
       add: () => this.push("add", { form: emptyForm(G), editId: null }),
+      edit: () => this.push("groupNew", { editGid: G.id, ngTeacher: G.teacherId || "", ng: { name: G.name, course: G.course, newCourse: "", days: (G.days || []).includes("Du") ? "Du·Ch·Ju" : "Se·Pa·Sh", time: G.time || "14:00", room: G.room === "—" ? "" : (G.room || ""), level: G.level || LEVELS[0], fee: G.fee && G.fee !== "—" ? String(G.fee) : "" } }),
       del: () => GROUPS.length > 1 ? this.setState({ dialog: { mode: "delGroup", gid: G.id, notify: true } }) : this.flash("Oxirgi guruhni o'chirib bo'lmaydi")
     };
     const N = s.ng;
@@ -3228,14 +3232,27 @@ class Component extends DCLogic {
     const saveGroup = () => {
       if (!N.name.trim()) { this.flash("Guruh nomini kiriting"); return; }
       let course = courseOf(N.course);
+      if (!course && s.editGid) { const og = GROUPS.find(g => g.id === s.editGid); if (og) course = { name: og.course, icon: og.icon, c: og.c }; }
       if (N.course === NEW_COURSE) {
         if (!N.newCourse.trim()) { this.flash("Yangi kurs nomini kiriting"); return; }
         course = { name: N.newCourse.trim(), ...look }; COURSES.push(course);
       }
       const [h, m] = (N.time || "14:00").split(":").map(Number);
       const end = `${String(h + 1 + (m >= 30 ? 1 : 0)).padStart(2, "0")}:${String((m + 30) % 60).padStart(2, "0")}`;
-      const id = "g" + Date.now();
+      const id = s.editGid || "g" + Date.now();
       const days = N.days === "Du·Ch·Ju" ? ["Du", "Ch", "Ju"] : ["Se", "Pa", "Sh"];
+      if (s.editGid) {
+        const gi = GROUPS.findIndex(g => g.id === s.editGid);
+        if (gi < 0) { this.flash("Guruh topilmadi"); return; }
+        const old = GROUPS[gi], tid = this._role === "teacher" ? this._tid : (s.ngTeacher || null);
+        GROUPS[gi] = { ...old, name: N.name.trim(), course: course.name, icon: course.icon, c: course.c, days, time: N.time, end, room: N.room || "—", level: N.level, fee: N.fee ? money(toNum(N.fee)) : "—", teacherId: tid };
+        // kelgusi rejadagi darslarni yangi jadvalga moslaymiz (o'tgan va davomat olinganlari tegilmaydi)
+        const keep = x => !(x.g === id && x.status === "plan" && x.date >= TODAY && !(s.att && s.att[x.id]));
+        const kept = s.lessons.filter(keep);
+        const fresh = DAYS.filter(d => days.includes(d.short) && d.date >= TODAY && !kept.some(x => x.g === id && x.date === d.date)).map(d => ({ id: `${id}-${d.date}`, date: d.date, time: N.time, end, g: id, room: N.room || "—", status: "plan" }));
+        this.setState(st => ({ lessons: [...kept, ...fresh], ng: emptyNg(), editGid: null, screen: "group", groupId: id, stack: ["groups"], gv: (st.gv || 0) + 1 }));
+        this.flash(`"${N.name.trim()}" yangilandi`); return;
+      }
       GROUPS.push({ id, name: N.name.trim(), course: course.name, icon: course.icon, c: course.c, days, time: N.time, end, room: N.room || "—", level: N.level, fee: N.fee ? money(toNum(N.fee)) : "—", start: LBL.dnum, teacherId: this._role === "teacher" ? this._tid : (s.ngTeacher || null) });
       const newLessons = DAYS.filter(d => days.includes(d.short) && d.date >= TODAY).map((d, i) => ({ id: `${id}-${d.date}`, date: d.date, time: N.time, end, g: id, room: N.room || "—", status: "plan" }));
       this.setState(st => ({ lessons: [...st.lessons, ...newLessons], ng: emptyNg(), screen: "group", groupId: id, stack: ["groups"] }));
@@ -3833,7 +3850,7 @@ class Component extends DCLogic {
       home: ["USTOZIM APP", s.isDir ? "Direktor" : "Ustoz paneli"], groups: ["Guruhlarim", `${GROUPS.length} ta guruh · ${s.students.length} o'quvchi`],
       group: [G.name, `${daysLabel(G)} · ${G.time}`], student: ["O'quvchi", gById(X.g).name],
       schedule: ["Dars jadvali", `${MON_CAP}, ${WEEK_OF_MONTH}-hafta`], homework: ["Vazifalar", `${pendingHw} ta tekshirilmagan`], profile: ["Profil", "Ustoz"],
-      groupNew: ["Yangi guruh", "Kurs va jadvalni tanlang"], payment: ["To'lov qabul qilish", MON_CAP + " oyi"], report: ["Tahlil va prognoz", X.name], bot: ["Bot xabarlari", X.name], sms: ["Avto SMS", "Telefon SIM kartasi orqali"],
+      groupNew: [s.editGid ? "Guruhni tahrirlash" : "Yangi guruh", "Kurs va jadvalni tanlang"], payment: ["To'lov qabul qilish", MON_CAP + " oyi"], report: ["Tahlil va prognoz", X.name], bot: ["Bot xabarlari", X.name], sms: ["Avto SMS", "Telefon SIM kartasi orqali"],
       login: ["USTOZIM APP", "Kirish"], profileEdit: ["Profilni tahrirlash", "Ustoz"], profile: ["Profil", TT.name], s_home: ["Bosh sahifa", "O'quvchi"], s_hw: ["Vazifalarim", MEG.name], s_rank: ["Reyting", `${MEG.name} · coin`],
       p_home: ["Farzandim", ME.pname || "Ota-ona"], p_pay: ["To'lov", ME.name], p_msgs: ["Xabarlar", "Bot bildirishnomalari"],
       dash: ["Direktor paneli", `${MON_CAP} oyi`], teachers: ["Ustozlar", `${(s.teachers || []).length} ta ustoz`], shopAdmin: ["Coin do'koni", "Sovg'alar va so'rovlar"], s_shop: ["Do'kon", "Coinlarni sovg'aga almashtiring"],
@@ -3944,19 +3961,26 @@ class Component extends DCLogic {
       list: pendingOrders.map(o => ({ ...o, who: sNameOf(o.sid), group: gById((s.students.find(x => x.id === o.sid) || {}).g).name, approve: decide(o, true), reject: decide(o, false) })),
       openShop: () => this.push("shopAdmin")
     };
-    const SF = s.shopForm || { title: "", price: "", qty: "", icon: "🎁" };
+    const SF = s.shopForm || { title: "", price: "", qty: "", icon: "🎁", editId: null };
     const shopAdmin = {
       form: SF,
       onTitle: e => this.setState({ shopForm: { ...SF, title: e.target.value } }),
       onPrice: e => this.setState({ shopForm: { ...SF, price: e.target.value.replace(/\D/g, "") } }),
       onQty: e => this.setState({ shopForm: { ...SF, qty: e.target.value.replace(/\D/g, "") } }),
       icons: ["🎁", "🖊️", "📓", "🎧", "👕", "🍫", "🎮", "📚", "⌨️", "🏆"].map(ic => ({ ic, pick: () => this.setState({ shopForm: { ...SF, icon: ic } }), style: `width:40px;height:40px;border-radius:12px;font-size:20px;background:${SF.icon === ic ? "#5aa9f2" : "#2a3646"}` })),
+      formTitle: SF.editId ? "Sovg'ani tahrirlash" : "Sovg'a qo'shish", addLabel: SF.editId ? "Saqlash" : "Do'konga qo'shish", editing: !!SF.editId,
+      cancelEdit: () => this.setState({ shopForm: { title: "", price: "", qty: "", icon: "🎁", editId: null } }),
       add: () => {
         if (!SF.title.trim() || !toNum(SF.price)) { this.flash("Sovg'a nomi va narxini kiriting"); return; }
+        if (SF.editId) {
+          this.setState(st => ({ shop: st.shop.map(x => x.id === SF.editId ? { ...x, title: SF.title.trim(), price: toNum(SF.price), qty: toNum(SF.qty) || x.qty, icon: SF.icon } : x), shopForm: { title: "", price: "", qty: "", icon: "🎁", editId: null } }));
+          this.flash("Sovg'a yangilandi"); return;
+        }
         this.setState(st => ({ shop: [...(st.shop || []), { id: "i" + Date.now(), title: SF.title.trim(), price: toNum(SF.price), qty: toNum(SF.qty) || 1, icon: SF.icon }], shopForm: { title: "", price: "", qty: "", icon: "🎁" } }));
         this.flash("Sovg'a do'konga qo'shildi");
       },
       items: SHOP.map(i => ({ ...i, icon: i.icon || "🎁", meta: `${i.price} coin · ${leftOf(i)}/${i.qty} ta qoldi · ${doneCnt(i.id)} ta berilgan`,
+        edit: () => { this.setState({ shopForm: { title: i.title, price: String(i.price), qty: String(i.qty), icon: i.icon || "🎁", editId: i.id } }); setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 50); },
         plus: () => this.setState(st => ({ shop: st.shop.map(x => x.id === i.id ? { ...x, qty: (Number(x.qty) || 0) + 1 } : x) })),
         remove: () => this.setState(st => ({ shop: st.shop.map(x => x.id === i.id ? { ...x, hidden: true } : x) })) })),
       hasItems: SHOP.length > 0,
@@ -4460,7 +4484,7 @@ class Component extends DCLogic {
       logout: () => { this.doLogout(); this.setState({ screen: "login", stack: [], loginRole: null, pin: "" }); this.flash("Akkauntdan chiqdingiz"); },
       tabs: tabDefs.map(([k, label, icon]) => ({ label, icon, go: () => this.tab(k), iconCls: (scr === k ? "ph-fill " : "ph-bold ") + icon,
         style: `display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:54px;border-radius:27px;background:${scr === k ? "#33425a" : "transparent"};color:${scr === k ? "#5aa9f2" : "#e6ebf1"}` })),
-      pay, mainBtn: scr === "profileEdit" ? { show: true, label: "Saqlash", onClick: saveTeacher } : scr === "payment" ? { show: true, label: "To'lovni tasdiqlash", onClick: savePay } : scr === "groupNew" ? { show: true, label: "Guruhni yaratish", onClick: saveGroup } : scr === "add" ? { show: true, label: s.editId ? "O'zgarishlarni saqlash" : "O'quvchini saqlash", onClick: s.editId ? () => v3.saveEdit() : saveStudent } : scr === "attendance" ? { show: true, label: "Davomatni saqlash", onClick: saveAtt } : { show: false },
+      pay, mainBtn: scr === "profileEdit" ? { show: true, label: "Saqlash", onClick: saveTeacher } : scr === "payment" ? { show: true, label: "To'lovni tasdiqlash", onClick: savePay } : scr === "groupNew" ? { show: true, label: s.editGid ? "Saqlash" : "Guruhni yaratish", onClick: saveGroup } : scr === "add" ? { show: true, label: s.editId ? "O'zgarishlarni saqlash" : "O'quvchini saqlash", onClick: s.editId ? () => v3.saveEdit() : saveStudent } : scr === "attendance" ? { show: true, label: "Davomatni saqlash", onClick: saveAtt } : { show: false },
       jumps: [
         { label: "Kirish (rol + parol)", go: e => { e.preventDefault(); this.setState({ screen: "login", stack: [], loginRole: null, pin: "" }); } },
         { label: "Bosh sahifa", go: e => { e.preventDefault(); this.tab("home"); } },
@@ -4476,7 +4500,7 @@ class Component extends DCLogic {
       ].map((j, i) => i === 0 ? j : { ...j, go: e => { this.setState({ role: "teacher", loginRole: null, pin: "" }); j.go(e); } }),
       archivedGroups, hasArchived: archivedGroups.length > 0, archivedCount: archivedGroups.length, showArchive: s.showArchive,
       archiveCaret: s.showArchive ? "ph-bold ph-caret-up" : "ph-bold ph-caret-down", toggleArchive: () => this.setState({ showArchive: !s.showArchive }),
-      coinRules: RULES, coinGroups, coinRows, ng, openNewGroup: () => this.push("groupNew", { ng: emptyNg() }),
+      coinRules: RULES, coinGroups, coinRows, ng, openNewGroup: () => this.push("groupNew", { ng: emptyNg(), editGid: null, ngTeacher: "" }),
       railRef: this.railRef, hero, restToday, hasRest: restToday.length > 0, groupCards, gSort, pendingHw,
       noToday: today.length === 0, goSchedule: () => this.tab("schedule"),
       todayRows: today.map(l => { const st = l.status; const now = st === "now", plan = st === "plan";
