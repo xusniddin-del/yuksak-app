@@ -404,23 +404,26 @@ function habitRows_(date) {
   });
   return out;
 }
-function habitToday_(sess) {
-  if (sess.role !== "student") return { ok: false };
-  var d = readAll_(), x = findStudent_(d, sess.sid);
-  if (!x) return { ok: false };
-  if (!habitActive_(d, x)) return { ok: true, on: false };
+function habitList_(d, x) {
   var date = todayKey_(), hh = Number(Utilities.formatDate(new Date(), CFG.TZ, "H"));
   var mine = {}; habitRows_(date).filter(function (r) { return r.sid === String(x.id); }).forEach(function (r) { mine[r.slot] = r; });
-  var list = HABIT_TASKS.map(function (t) {
+  return HABIT_TASKS.map(function (t) {
     var r = mine[t.slot];
     var winOpen = t.when === "morning" ? (hh >= 4 && hh < 6) : true;
     var winClosed = t.when === "morning" ? hh >= 6 : hh >= 22;
     return {
       slot: t.slot, when: t.when, title: t.title, desc: t.desc, kind: t.kind, coin: t.coin, icon: t.icon,
-      status: r ? r.status : "yoq", canSend: !r && winOpen && !winClosed, closed: !r && winClosed, note: r ? r.note : ""
+      status: r ? r.status : "yoq", canSend: !r && winOpen && !winClosed, closed: !r && winClosed, note: r ? r.note : "",
+      open: winOpen && !winClosed
     };
   });
-  return { ok: true, on: true, list: list };
+}
+function habitToday_(sess) {
+  if (sess.role !== "student") return { ok: false };
+  var d = readAll_(), x = findStudent_(d, sess.sid);
+  if (!x) return { ok: false };
+  if (!habitActive_(d, x)) return { ok: true, on: false };
+  return { ok: true, on: true, list: habitList_(d, x) };
 }
 function habitSubmit_(sess, b) {
   if (sess.role !== "student") return { ok: false };
@@ -432,9 +435,15 @@ function habitSubmit_(sess, b) {
   if (!UPLOAD_MIME.test(mime)) return { ok: false, message: "Bu turdagi faylni yuborib bo'lmaydi" };
   var bytes = Utilities.base64Decode(m[2]);
   if (bytes.length > 12 * 1024 * 1024) return { ok: false, message: "Fayl 12 MB dan katta bo'lmasin" };
+  var r = habitSaveCore_(sess.sid, t, Utilities.newBlob(bytes, mime, "vazifa"));
+  if (r.ok) habitNotify_(r.d, r.x, t, r.id, null);
+  return { ok: r.ok, message: r.ok ? "Yuborildi! Ustoz ko'rib chiqadi." : r.message };
+}
+// Ilova ham, bot ham shu yerdan saqlaydi: oyna/holat tekshiruvi, Drive'ga yozish, jadvalga qator
+function habitSaveCore_(sid, t, blob) {
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
-    var d = readAll_(), x = findStudent_(d, sess.sid);
+    var d = readAll_(), x = findStudent_(d, sid);
     if (!x || !habitActive_(d, x)) return { ok: false, message: "Bu vazifa sizga yoqilmagan" };
     var now = new Date(), hh = Number(Utilities.formatDate(now, CFG.TZ, "H")), date = todayKey_();
     if (t.when === "morning" && (hh < 4 || hh >= 6)) return { ok: false, message: "Ertalabki vazifalar faqat 04:00–06:00 oralig'ida qabul qilinadi" };
@@ -442,19 +451,19 @@ function habitSubmit_(sess, b) {
     var exist = habitRows_(date).filter(function (r) { return r.sid === String(x.id) && r.slot === t.slot; })[0];
     if (exist && exist.status === "approved") return { ok: false, message: "Bu vazifa allaqachon tasdiqlangan" };
     var file;
-    try { file = folder_().createFile(Utilities.newBlob(bytes, mime, x.name + " — " + t.title)); }
+    try { blob.setName(x.name + " — " + t.title); file = folder_().createFile(blob); }
     catch (e) { log_("vazifa yuklash", String(e)); return { ok: false, message: "Yuklab bo'lmadi, birozdan keyin urining" }; }
-    var fid = file.getId(), sh = habitSheet_();
+    var fid = file.getId(), sh = habitSheet_(), id = exist ? exist.id : Utilities.getUuid().slice(0, 8);
     if (exist) sh.getRange(exist.row, 1, 1, HABIT_HDR.length).setValues([[exist.id, x.id, t.slot, date, t.kind, fid, "pending", 0, now, "", ""]]);
-    else sh.appendRow([Utilities.getUuid().slice(0, 8), x.id, t.slot, date, t.kind, fid, "pending", 0, now, "", ""]);
-    return { ok: true, message: "Yuborildi! Ustoz ko'rib chiqadi." };
+    else sh.appendRow([id, x.id, t.slot, date, t.kind, fid, "pending", 0, now, "", ""]);
+    return { ok: true, id: id, d: d, x: x };
   } finally { lock.releaseLock(); }
 }
 function habitPending_(sess) {
   if (sess.role === "student") return { ok: false };
   var d = readAll_(), gids = sess.role === "teacher" ? myGroupIds_(d, sess.tid) : null;
   var list = [];
-  habitRows_(todayKey_()).filter(function (r) { return r.status === "pending"; }).forEach(function (r) {
+  habitRows_().filter(function (r) { return r.status === "pending"; }).forEach(function (r) {
     var x = findStudent_(d, r.sid), t = habitTask_(r.slot);
     if (!x || !t) return;
     if (gids && gids.indexOf(x.g) < 0) return;
@@ -467,8 +476,8 @@ function habitReview_(sess, b) {
   var good = !!b.ok, id = String(b.id || "");
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
-    var d = readAll_(), date = todayKey_();
-    var r = habitRows_(date).filter(function (z) { return z.id === id; })[0];
+    var d = readAll_();
+    var r = habitRows_().filter(function (z) { return z.id === id; })[0];
     if (!r || r.status !== "pending") return { ok: false, message: "Topilmadi yoki allaqachon ko'rib chiqilgan" };
     var x = findStudent_(d, r.sid), t = habitTask_(r.slot);
     if (!x || !t) return { ok: false };
@@ -515,6 +524,137 @@ function habitDeadline_(when) {
 }
 function habitMorningCheck() { habitDeadline_("morning"); }
 function habitEveningCheck() { habitDeadline_("evening"); }
+
+// ===================== BOTDA VAZIFA YUBORISH =====================
+// O'quvchi botda "📋 Kundalik vazifalar" tugmasini bosadi → vazifani tanlaydi → tumaloq video / rasm / ovozli xabar yuboradi.
+// Bot qabul qiladi (ilovadagi bilan bir xil jadval va oyna), ustoz/direktorga faylni tasdiqlash tugmalari bilan yetkazadi.
+var HV_KIND = { video: "tumaloq video", photo: "rasm", voice: "ovozli xabar" };
+function stByTg_(d, from) { return d.students.filter(function (x) { return String(x.tg) === String(from) && !x.left; })[0]; }
+function stBtns_(d, x) {
+  var url = prop_("APP_URL"), rows = [];
+  if (url) rows.push([{ text: "🚀 Ilovani ochish", web_app: { url: url } }]);
+  if (habitActive_(d, x)) rows.push([{ text: "📋 Kundalik vazifalar", callback_data: "hv:list" }]);
+  return rows.length ? { reply_markup: { inline_keyboard: rows } } : {};
+}
+function habitRecipients_(d, x) {
+  var ids = [];
+  if (d.teacher && d.teacher.tgId) ids.push(String(d.teacher.tgId));
+  (d.teachers || []).forEach(function (tc) {
+    if (tc.tgId && ids.indexOf(String(tc.tgId)) < 0 && myGroupIds_(d, tc.id).indexOf(x.g) >= 0) ids.push(String(tc.tgId));
+  });
+  return ids;
+}
+// Yangi vazifa haqida direktor/ustozga xabar. src bo'lsa (botdan kelgan) — fayl o'zi ham tasdiqlash tugmalari bilan yuboriladi.
+function habitNotify_(d, x, t, rowId, src) {
+  try {
+    var head = "🔔 <b>Yangi vazifa</b>\n" + esc_(t.icon + " " + t.title) + "\n👤 " + esc_(x.name) + " (" + esc_(groupOf_(d, x.g).name || "") + ") · +" + t.coin + " coin";
+    habitRecipients_(d, x).forEach(function (rid) {
+      if (src) {
+        send_(rid, head);
+        tg_("copyMessage", { chat_id: rid, from_chat_id: src.chat, message_id: src.mid, reply_markup: { inline_keyboard: [[{ text: "✅ Tasdiqlash", callback_data: "hr:" + rowId + ":1" }, { text: "❌ Rad etish", callback_data: "hr:" + rowId + ":0" }]] } });
+      } else send_(rid, head + "\n\nIlovada ko'rib chiqing 👇", appBtn_("🚀 Ko'rib chiqish"));
+    });
+  } catch (e) { log_("vazifa xabar", String(e)); }
+}
+function hvMedia_(m) {
+  if (m.video_note) return { kind: "video", fid: m.video_note.file_id, size: m.video_note.file_size, mime: "video/mp4" };
+  if (m.video) return { kind: "video", fid: m.video.file_id, size: m.video.file_size, mime: "video/mp4" };
+  if (m.photo && m.photo.length) { var p = m.photo[m.photo.length - 1]; return { kind: "photo", fid: p.file_id, size: p.file_size, mime: "image/jpeg" }; }
+  if (m.voice) return { kind: "voice", fid: m.voice.file_id, size: m.voice.file_size, mime: "audio/ogg" };
+  if (m.audio) return { kind: "voice", fid: m.audio.file_id, size: m.audio.file_size, mime: /^audio\//.test(m.audio.mime_type || "") ? m.audio.mime_type : "audio/mpeg" };
+  return null;
+}
+function hvMenu_(chat, from, intro) {
+  var d = readAll_(), x = stByTg_(d, from);
+  if (!x) return askContact_(chat, "Vazifalarni yuborish uchun avval telefon raqamingizni tasdiqlang.");
+  if (!habitActive_(d, x)) return send_(chat, "Kundalik vazifalar sizga hozircha yoqilmagan.");
+  var list = habitList_(d, x), ST = { pending: "🕓", approved: "✅", rejected: "❌", missed: "🚨" };
+  var lines = [intro ? intro + "\n" : "", "📋 <b>Bugungi vazifalar</b>"], kb = [];
+  [["morning", "🌅 <b>Ertalab (04:00–06:00)</b>"], ["evening", "🌙 <b>Kechqurun (22:00 gacha)</b>"]].forEach(function (w) {
+    lines.push("\n" + w[1]);
+    list.filter(function (t) { return t.when === w[0]; }).forEach(function (t) {
+      var st = t.status === "yoq" ? (t.closed ? "🚨" : "⏳") : (ST[t.status] || "");
+      lines.push(st + " " + t.icon + " " + esc_(t.title) + " — " + HV_KIND[t.kind] + " (+" + t.coin + ")");
+      if (t.open && t.status !== "approved" && t.status !== "missed") kb.push([{ text: (t.status === "yoq" ? "" : "🔁 ") + t.icon + " " + t.title, callback_data: "hv:" + t.slot }]);
+    });
+  });
+  lines.push("\n⏳ yuborilmagan · 🕓 ko'rib chiqilmoqda · ✅ tasdiqlangan · ❌ rad etilgan (qayta yuboring) · 🚨 bajarilmagan");
+  lines.push(kb.length ? "\nYuborish uchun vazifani tanlang 👇" : "\nHozir yuborish mumkin bo'lgan vazifa yo'q.");
+  return send_(chat, lines.join("\n").replace(/^\n/, ""), kb.length ? { reply_markup: { inline_keyboard: kb } } : {});
+}
+function hvPick_(chat, from, slot) {
+  var d = readAll_(), x = stByTg_(d, from), t = habitTask_(slot);
+  if (!x || !t || !habitActive_(d, x)) return hvMenu_(chat, from);
+  var it = habitList_(d, x).filter(function (z) { return z.slot === slot; })[0];
+  if (!it || !it.open || it.status === "approved" || it.status === "missed") return hvMenu_(chat, from, "⚠️ Bu vazifa hozir qabul qilinmaydi.");
+  CacheService.getScriptCache().put("hv_" + from, slot, 900);
+  var how = t.kind === "video" ? "Endi <b>TUMALOQ video</b> yuboring.\n🎥 Yozish maydonidagi mikrofon belgisini bir marta bosib, kamera belgisiga o'tkazing, so'ng tugmani bosib turib yozing."
+    : t.kind === "photo" ? "Endi <b>rasm</b> yuboring.\n📎 tugmasi → Kamera yoki Galereya."
+    : "Endi <b>ovozli xabar</b> yuboring.\n🎤 tugmani bosib turib gapiring.";
+  return send_(chat, t.icon + " <b>" + esc_(t.title) + "</b>\n" + esc_(t.desc) + "\n\n" + how);
+}
+function onMedia_(m, chat, from) {
+  var d = readAll_(), x = stByTg_(d, from), me = hvMedia_(m);
+  if (!me) return;
+  if (!x) {
+    if (staffIds_(d).indexOf(from) >= 0) return;
+    if (d.students.some(function (k) { return !k.left && String(k.ptg) === from; })) return send_(chat, "Vazifalarni o'quvchining o'zi yuboradi.");
+    return askContact_(chat, "Vazifa yuborish uchun avval telefon raqamingizni tasdiqlang.");
+  }
+  if (!habitActive_(d, x)) return send_(chat, "Kundalik vazifalar sizga hozircha yoqilmagan.");
+  var cache = CacheService.getScriptCache(), list = habitList_(d, x), slot = cache.get("hv_" + from);
+  var ok = function (z) { return z.open && z.status !== "approved" && z.status !== "missed"; };
+  if (slot) {
+    var chosen = list.filter(function (z) { return z.slot === slot; })[0];
+    if (chosen && ok(chosen)) {
+      if (chosen.kind === me.kind) return hvAccept_(chat, from, x, habitTask_(slot), me, m.message_id);
+      return send_(chat, "⚠️ «" + esc_(chosen.title) + "» uchun <b>" + HV_KIND[chosen.kind] + "</b> kerak. Siz " + HV_KIND[me.kind] + " yubordingiz — to'g'risini yuboring.");
+    }
+  }
+  var cand = list.filter(function (z) { return ok(z) && z.kind === me.kind; });
+  var fresh = cand.filter(function (z) { return z.status === "yoq"; });
+  if (fresh.length === 1) return hvAccept_(chat, from, x, habitTask_(fresh[0].slot), me, m.message_id);
+  if (!cand.length) return hvMenu_(chat, from, "⚠️ Hozir " + HV_KIND[me.kind] + " talab qiladigan vazifa yo'q.");
+  me.mid = m.message_id;
+  cache.put("hm_" + from, JSON.stringify(me), 900);
+  return send_(chat, "Bu qaysi vazifa uchun?", { reply_markup: { inline_keyboard: (fresh.length ? fresh : cand).map(function (z) { return [{ text: z.icon + " " + z.title, callback_data: "hm:" + z.slot }]; }) } });
+}
+function hvAccept_(chat, from, x, t, me, mid) {
+  if (!t) return;
+  if (me.size && me.size > 12 * 1024 * 1024) return send_(chat, "⚠️ Fayl katta (12 MB gacha bo'lsin). Qisqaroq yozib qayta yuboring.");
+  var g = tg_("getFile", { file_id: me.fid }), blob;
+  if (!g || !g.ok || !g.result || !g.result.file_path) return send_(chat, "⚠️ Faylni olib bo'lmadi, qayta yuboring.");
+  try { blob = UrlFetchApp.fetch("https://api.telegram.org/file/bot" + prop_("BOT_TOKEN") + "/" + g.result.file_path, { muteHttpExceptions: true }).getBlob().setContentType(me.mime); }
+  catch (e) { log_("vazifa fayl", String(e)); return send_(chat, "⚠️ Faylni yuklab bo'lmadi, qayta yuboring."); }
+  var r = habitSaveCore_(x.id, t, blob);
+  if (!r.ok) return send_(chat, "⚠️ " + esc_(r.message));
+  var cache = CacheService.getScriptCache(); cache.remove("hv_" + from); cache.remove("hm_" + from);
+  send_(chat, "✅ <b>Qabul qilindi!</b>\n" + esc_(t.icon + " " + t.title) + "\nUstoz ko'rib chiqadi, natijani shu yerda yuboraman.");
+  habitNotify_(r.d, r.x, t, r.id, { chat: chat, mid: mid });
+}
+function onCallback_(cq) {
+  var from = String(cq.from.id), chat = cq.message && cq.message.chat ? cq.message.chat.id : cq.from.id, p = String(cq.data || "").split(":");
+  var ans = function (text) { tg_("answerCallbackQuery", { callback_query_id: cq.id, text: text || "" }); };
+  if (p[0] === "hr") {   // ustoz/direktor tasdiqlashi
+    var d = readAll_(), sess = null;
+    if (d.teacher && String(d.teacher.tgId) === from) sess = { role: "director" };
+    else { var tc = (d.teachers || []).filter(function (t) { return t.tgId && String(t.tgId) === from; })[0]; if (tc) sess = { role: "teacher", tid: tc.id }; }
+    if (!sess) return ans("Ruxsat yo'q");
+    var good = p[2] === "1", res = habitReview_(sess, { id: p[1], ok: good });
+    ans(res.ok ? (good ? "✅ Tasdiqlandi" : "❌ Rad etildi") : (res.message || "Amalga oshmadi"));
+    if (res.ok && cq.message) tg_("editMessageReplyMarkup", { chat_id: chat, message_id: cq.message.message_id, reply_markup: { inline_keyboard: [[{ text: good ? "✅ Tasdiqlandi" : "❌ Rad etildi", callback_data: "noop" }]] } });
+    return;
+  }
+  ans();
+  if (p[0] === "hv") return p[1] === "list" ? hvMenu_(chat, from) : hvPick_(chat, from, p[1]);
+  if (p[0] === "hm") {
+    var raw = CacheService.getScriptCache().get("hm_" + from);
+    if (!raw) return send_(chat, "Vaqt o'tib ketdi — faylni qayta yuboring.");
+    var dd = readAll_(), st = stByTg_(dd, from), t2 = habitTask_(p[1]), me = JSON.parse(raw);
+    if (!st || !t2 || t2.kind !== me.kind) return hvMenu_(chat, from);
+    return hvAccept_(chat, from, st, t2, me, me.mid);
+  }
+}
 
 function login_(b) {
   var d = readAll_();
@@ -1172,12 +1312,15 @@ function handleUpdate_(u) {
   if (cache.get(dk)) return;            // Telegram qayta yuborgan bo'lsa — takrorlamaymiz
   cache.put(dk, "1", 21600);
 
+  if (u.callback_query) return onCallback_(u.callback_query);
   var m = u.message;
   if (!m || !m.chat || m.chat.type !== "private") return;
   var chat = m.chat.id, from = String(m.from.id);
   var text = (m.text || "").trim();
 
   if (m.contact) return onContact_(m, chat, from);
+  if (m.video_note || m.video || m.photo || m.voice || m.audio) return onMedia_(m, chat, from);
+  if (/^\/vazifa/.test(text)) return hvMenu_(chat, from);
 
   if (/^\/start/.test(text)) return onStart_(chat, from, m.from);
   if (/^\/parol/.test(text)) {
@@ -1189,7 +1332,7 @@ function handleUpdate_(u) {
   }
   if (/^\/id/.test(text)) return send_(chat, "Sizning Telegram ID: <code>" + from + "</code>");
   if (/^\/ilova|^\/app/.test(text)) return send_(chat, "Ilovani ochish uchun tugmani bosing:", appBtn_());
-  return send_(chat, "Buyruqlar:\n/start — boshlash\n/parol — ilova parolini olish\n/ilova — ilovani ochish\n/id — Telegram ID", appBtn_());
+  return send_(chat, "Buyruqlar:\n/start — boshlash\n/vazifa — kundalik vazifalar\n/parol — ilova parolini olish\n/ilova — ilovani ochish\n/id — Telegram ID", appBtn_());
 }
 
 function onStart_(chat, from, user) {
@@ -1203,11 +1346,11 @@ function onStart_(chat, from, user) {
   var st = d.students.filter(function (x) { return String(x.tg) === from && !x.left; })[0];
   if (st) {
     if (st.botMsg === "pending") {
-      var r = send_(chat, welcomeText_(d, st), appBtn_());
+      var r = send_(chat, welcomeText_(d, st), stBtns_(d, st));
       if (r && r.ok) { st.botMsg = "sent"; writeKeys_(d, ["students"]); refreshViews_(d); }
       return;
     }
-    return send_(chat, "Xush kelibsiz, <b>" + esc_(st.name) + "</b>! Ilovani ochish uchun tugmani bosing.\nParolni unutgan bo'lsangiz: /parol", appBtn_());
+    return send_(chat, "Xush kelibsiz, <b>" + esc_(st.name) + "</b>! Ilovani ochish uchun tugmani bosing.\nParolni unutgan bo'lsangiz: /parol", stBtns_(d, st));
   }
   var kids = d.students.filter(function (x) { return String(x.ptg) === from && !x.left; });
   var fresh = kids.filter(function (k) { return !k.parentWelcomed; });
@@ -1236,7 +1379,7 @@ function onContact_(m, chat, from) {
   if (st) {
     st.tg = from;
     send_(chat, "✅ Raqamingiz tasdiqlandi.", rm);
-    var r = send_(chat, welcomeText_(d, st), appBtn_());
+    var r = send_(chat, welcomeText_(d, st), stBtns_(d, st));
     if (r && r.ok) st.botMsg = "sent";
     writeKeys_(d, ["students"]); refreshViews_(d);
     return;
@@ -1315,10 +1458,10 @@ function setup() {
   if (!token) throw new Error("Avval Project Settings → Script properties ga BOT_TOKEN qo'shing");
   var url = prop_("WEBAPP_URL") || ScriptApp.getService().getUrl();
   if (!url) throw new Error("Avval Deploy → New deployment → Web app qiling, keyin WEBAPP_URL ni Script properties ga yozing");
-  var r1 = tg_("setWebhook", { url: url, drop_pending_updates: true, allowed_updates: ["message"] });
+  var r1 = tg_("setWebhook", { url: url, drop_pending_updates: true, allowed_updates: ["message", "callback_query"] });
   var app = prop_("APP_URL");
   if (app) tg_("setChatMenuButton", { menu_button: { type: "web_app", text: "Ilova", web_app: { url: app } } });
-  tg_("setMyCommands", { commands: [{ command: "start", description: "Boshlash" }, { command: "parol", description: "Ilova parolini olish" }, { command: "ilova", description: "Ilovani ochish" }, { command: "id", description: "Telegram ID" }] });
+  tg_("setMyCommands", { commands: [{ command: "start", description: "Boshlash" }, { command: "parol", description: "Ilova parolini olish" }, { command: "ilova", description: "Ilovani ochish" }, { command: "vazifa", description: "Kundalik vazifalar" }, { command: "id", description: "Telegram ID" }] });
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === "dailyJob") ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger("dailyJob").timeBased().atHour(8).everyDays(1).inTimezone(CFG.TZ).create();
   ["habitMorningCheck", "habitEveningCheck"].forEach(function (fn) { ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === fn) ScriptApp.deleteTrigger(t); }); });
